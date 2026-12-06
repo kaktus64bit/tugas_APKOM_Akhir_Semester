@@ -1,0 +1,1442 @@
+﻿% * EMT untuk Statistika
+% Jalankan perintah persiapan berikut terlebih dahulu. Simpan berkas data yang disediakan dalam
+% folder notebook.
+% Keluaran lama dan referensi PNG yang tidak tersedia telah dibersihkan. Jalankan perintah untuk
+% menghasilkan kembali keluaran dan grafik.
+% Simulasi acak menghasilkan keluaran baru setiap kali dijalankan. Contoh keluaran menggunakan
+% berkas EMT4Statistika_demo_* untuk melindungi berkas yang disediakan.
+>maximamode off
+>changedir(home());
+>load over statistics;
+% 
+% Dalam notebook ini, kita mendemonstrasikan grafik, uji, dan distribusi statistika utama dalam
+% Euler.
+% 
+% Mari kita mulai dengan statistika deskriptif. Ini bukan pengantar statistika, sehingga
+% diperlukan pengetahuan dasar untuk memahami rinciannya.
+% 
+% Misalkan diperoleh hasil pengukuran berikut. Kita ingin menghitung rata-rata dan simpangan
+% baku hasil pengukuran.
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...
+>median(M), mean(M), dev(M),
+% Kita dapat menggambar diagram kotak dan kumis untuk data tersebut. Dalam contoh ini tidak ada
+% pencilan.
+>aspect(1.75); boxplot(M):
+% Kita menghitung probabilitas suatu nilai lebih besar dari 1005 dengan mengasumsikan bahwa
+% hasil pengukuran berasal dari distribusi normal.
+% 
+% Semua fungsi distribusi dalam Euler yang berakhiran ...dis menghitung fungsi distribusi
+% probabilitas kumulatif (CDF).
+% 
+% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% // latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% 
+% Kita mencetak hasil dalam persen dengan ketelitian dua digit menggunakan fungsi print.
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+% Pada contoh berikutnya, diasumsikan jumlah laki-laki dalam interval ukuran tertentu sebagai
+% berikut.
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+% Berikut grafik distribusinya.
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\/"):
+% Data mentah tersebut dapat dimasukkan ke dalam tabel.
+% 
+% Tabel merupakan salah satu cara menyimpan data statistika. Tabel kita berisi tiga kolom: batas
+% bawah interval, batas atas interval, dan jumlah laki-laki dalam interval tersebut.
+% 
+% Tabel dapat dicetak dengan judul kolom. Kita menggunakan vektor string untuk menentukan judul
+% tersebut.
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+% Untuk menghitung rata-rata dan statistik lainnya, kita perlu menghitung titik tengah setiap
+% interval. Dua kolom pertama tabel dapat digunakan untuk tujuan ini.
+% 
+% Simbol "|" digunakan untuk memisahkan kolom. Fungsi writetable digunakan untuk menulis tabel,
+% dengan opsi labc untuk menentukan judul kolom.
+>(T[,1]+T[,2])/2 // titik tengah setiap interval
+% Namun, lebih mudah menggunakan fungsi fold pada batas-batas interval dengan vektor [1/2,1/2].
+>M=fold(r,[0.5,0.5])
+% Sekarang kita dapat menghitung rata-rata dan simpangan baku sampel berdasarkan frekuensi yang
+% diberikan.
+>{m,d}=meandev(M,v); m, d,
+% Mari tambahkan distribusi normal pada diagram batang di atas. Rumus distribusi normal dengan
+% rata-rata m dan simpangan baku d adalah:
+% 
+% latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% // latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% 
+% Karena nilai-nilainya berada antara 0 dan 1, untuk menggambarkannya pada diagram batang,
+% nilainya harus dikalikan dengan 4 kali jumlah seluruh data.
+>plot2d("qnormal(x,m,d)*sum(v)*4", ...
+>  xmin=min(r),xmax=max(r),thickness=3,add=1):
+% * Tabel
+% 
+% Dalam folder notebook ini terdapat berkas yang berisi tabel hasil survei. Berikut empat baris
+% pertama berkas tersebut. Data berasal dari buku daring berbahasa Jerman "Einführung in die
+% Statistik mit R" karya A. Handl.
+>printfile("table.dat",4);
+% Tabel memuat tujuh kolom bilangan atau token (string). Kita ingin membaca tabel dari berkas.
+% Pertama, kita menentukan sendiri pemetaan tokennya.
+% 
+% Untuk itu, kita mendefinisikan himpunan token. Fungsi strtokens() menghasilkan vektor string
+% berisi token dari string yang diberikan.
+>mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");
+% Sekarang kita membaca tabel menggunakan pemetaan tersebut.
+% 
+% Argumen tok2, tok4, dan seterusnya merupakan pemetaan token pada kolom tabel. Argumen tersebut
+% tidak terdapat dalam daftar parameter readtable(), sehingga harus diberikan menggunakan ":=".
+>{MT,hd}=readtable("table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+% Untuk mencetak tabel, kita perlu menentukan himpunan token yang sama. Kita hanya mencetak
+% empat baris pertama.
+>writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+% Tanda titik "." menunjukkan nilai yang tidak tersedia.
+% 
+% Jika tidak ingin menentukan pemetaan token terlebih dahulu, kita cukup menentukan kolom yang
+% memuat token, bukan bilangan.
+>ctok=[2,4,5,7]; {MT,hd,tok}=readtable("table.dat",ctok=ctok);
+% Fungsi readtable() sekarang mengembalikan himpunan token.
+>tok
+% Tabel berisi data dari berkas dengan token yang telah dikonversi menjadi bilangan.
+% 
+% String khusus NA="." ditafsirkan sebagai nilai tidak tersedia (Not Available) dan diberi nilai
+% NAN (bukan bilangan) dalam tabel. Pemetaan ini dapat diubah melalui parameter NA dan NAval.
+>MT[1]
+% Berikut isi tabel dalam bentuk bilangan tanpa konversi kembali ke token.
+>writetable(MT,wc=5)
+% Untuk kemudahan, keluaran readtable() dapat dimasukkan ke dalam sebuah daftar.
+>Table={{readtable("table.dat",ctok=ctok)}};
+% Dengan menggunakan kolom token dan token yang dibaca dari berkas, kita dapat mencetak tabel.
+% Kita dapat menentukan ctok, tok, dan sebagainya, atau menggunakan daftar Table.
+>writetable(Table,ctok=ctok,wc=5);
+% Fungsi tablecol() mengembalikan nilai-nilai kolom tabel dengan melewati baris yang mengandung
+% NAN ("." dalam berkas), serta indeks yang berkaitan dengan nilai tersebut.
+>{c,i}=tablecol(MT,[5,6]);
+% Fungsi ini dapat digunakan untuk mengambil kolom dari tabel dan membentuk tabel baru.
+>j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok)
+% Dalam contoh ini, kita perlu mengambil tabel itu sendiri dari daftar Table.
+>MT=Table[1];
+% Fungsi tersebut juga dapat digunakan untuk menentukan rata-rata suatu kolom atau ukuran
+% statistika lainnya.
+>mean(tablecol(MT,6))
+% Fungsi getstatistics() mengembalikan elemen dalam vektor beserta frekuensinya. Kita
+% menerapkannya pada nilai "m" dan "f" pada kolom kedua tabel.
+>{xu,count}=getstatistics(tablecol(MT,2)); xu, count,
+% Kita dapat mencetak hasilnya dalam tabel baru.
+>writetable(count',labr=tok[xu])
+% Fungsi selecttable() mengembalikan tabel baru dengan nilai suatu kolom yang dipilih
+% berdasarkan vektor indeks. Pertama, kita mencari indeks dua nilai dalam tabel token.
+>v:=indexof(tok,["g","vg"])
+% Sekarang kita dapat memilih baris tabel yang mempunyai salah satu nilai dalam v pada kolom
+% kelima.
+>MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5);
+% Sekarang kita dapat mencetak tabel dengan nilai pada kolom kelima yang telah dipilih dan
+% diurutkan.
+>writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7);
+% Untuk analisis berikutnya, kita ingin menghubungkan dua kolom tabel. Oleh karena itu, kita
+% mengambil kolom 2 dan 4 serta mengurutkan tabel.
+>i=sortedrows(MT,[2,4]);  ...
+>  writetable(tablecol(MT[i],[2,4])',ctok=[1,2],tok=tok)
+% Dengan getstatistics(), kita juga dapat menghubungkan frekuensi pada dua kolom tabel.
+>MT24=tablecol(MT,[2,4]); ...
+>{xu1,xu2,count}=getstatistics(MT24[1],MT24[2]); ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2])
+% Tabel dapat ditulis ke dalam berkas.
+>filename="EMT4Statistika_demo_test.dat"; ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2],file=filename);
+% Kemudian kita dapat membaca tabel tersebut dari berkas.
+>{MT2,hd,tok2,hdr}=readtable(filename,>clabs,>rlabs); ...
+>writetable(MT2,labr=hdr,labc=hd)
+% Selanjutnya hapus berkas tersebut.
+>fileremove(filename);
+% * Distribusi
+% 
+% Dengan plot2d, distribusi data hasil percobaan dapat digambarkan dengan mudah.
+>p=normal(1,1000); // 1000 sampel acak p berdistribusi normal
+>plot2d(p,distribution=20,style="\/"); // gambarkan sampel acak p
+>plot2d("qnormal(x,0,1)",add=1): // tambahkan grafik distribusi normal standar
+% Perhatikan perbedaan antara diagram batang (sampel) dan kurva normal (distribusi teoretis).
+% Jalankan kembali tiga perintah untuk melihat hasil pengambilan sampel yang berbeda.
+% Berikut perbandingan 10 simulasi, masing-masing berisi 1000 nilai berdistribusi normal,
+% menggunakan diagram kotak. Diagram ini menunjukkan median, kuartil 25% dan 75%, nilai minimum
+% dan maksimum, serta pencilan.
+>p=normal(10,1000); boxplot(p):
+% Untuk menghasilkan bilangan bulat acak, Euler menyediakan intrandom. Mari simulasikan
+% pelemparan dadu dan gambarkan distribusinya.
+% 
+% Kita menggunakan fungsi getmultiplicities(v,x), yang menghitung berapa kali elemen v muncul
+% dalam x. Kemudian hasilnya digambarkan menggunakan columnsplot().
+>k=intrandom(1,6000,6);  ...
+>columnsplot(getmultiplicities(1:6,k));  ...
+>ygrid(1000,color=red):
+% Fungsi intrandom(n,m,k) menghasilkan bilangan bulat berdistribusi seragam dari 1 sampai k.
+% Distribusi bilangan bulat lain yang ditentukan dapat digunakan melalui randpint().
+% 
+% Pada contoh berikut, probabilitas untuk 1, 2, dan 3 berturut-turut adalah 0.4, 0.1, dan 0.5.
+>randpint(1,1000,[0.4,0.1,0.5]); getmultiplicities(1:3,%)
+% Euler dapat menghasilkan nilai acak dari berbagai distribusi lainnya. Lihat dokumentasi
+% referensinya.
+% 
+% Sebagai contoh, kita mencoba distribusi eksponensial. Variabel acak kontinu X dikatakan
+% berdistribusi eksponensial jika fungsi kepadatan probabilitasnya diberikan oleh
+%% latex: f_X(x)=\lambda e^{-\lambda x},\quad x>0,\quad \lambda>0,
+% // latex: f_X(x)=\lambda e^{-\lambda x},\quad x>0,\quad \lambda>0,
+%% dengan parameter
+%% latex: \lambda=\frac{1}{\mu},\quad \mu \text{ adalah rata-rata, dengan notasi } X \sim \text{Eksponensial}(\lambda).
+% // latex: \lambda=\frac{1}{\mu},\quad \mu \text{ adalah rata-rata, dengan notasi } X \sim \text{Eksponensial}(\lambda).
+>plot2d(randexponential(1,1000,2),>distribution):
+% Untuk banyak distribusi, Euler dapat menghitung fungsi distribusi dan fungsi inversnya.
+>plot2d("normaldis",-4,4): 
+% Berikut salah satu cara menggambarkan kuantil.
+>plot2d("qnormal(x,1,1.5)",-4,6);  ...
+>plot2d("qnormal(x,1,1.5)",a=2,b=5,>add,>filled):
+% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% // latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+%% Probabilitas berada dalam daerah hijau adalah sebagai berikut.
+>normaldis(5,1,1.5)-normaldis(2,1,1.5)
+% Nilai ini dapat dihitung secara numerik menggunakan integral berikut.
+%% latex: \int_2^5 \frac{1}{1.5\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{x-1}{1.5})^2}\ dx.
+% // latex: \int_2^5 \frac{1}{1.5\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{x-1}{1.5})^2}\ dx.
+>gauss("qnormal(x,1,1.5)",2,5)
+% Mari bandingkan distribusi binomial dengan distribusi normal yang mempunyai rata-rata dan
+% simpangan baku sama. Fungsi invbindis() melakukan interpolasi linear di antara nilai-nilai
+% bulat.
+>invbindis(0.95,1000,0.5), invnormaldis(0.95,500,0.5*sqrt(1000))
+% Fungsi qdis() merupakan fungsi kepadatan distribusi khi-kuadrat. Seperti biasa, Euler
+% memetakan vektor pada fungsi ini. Dengan demikian, kita dapat dengan mudah menggambarkan
+% distribusi khi-kuadrat dengan derajat kebebasan 5 hingga 30 sebagai berikut.
+>plot2d("qchidis(x,(5:5:50)')",0,50):
+% Euler mempunyai fungsi yang akurat untuk mengevaluasi distribusi. Mari periksa chidis()
+% menggunakan integral.
+% 
+% Penamaan fungsi dibuat konsisten. Sebagai contoh,
+% 
+% - fungsi distribusi khi-kuadrat adalah chidis(),
+% - fungsi inversnya adalah invchidis(),
+% - fungsi kepadatannya adalah qchidis().
+% 
+% Komplemen fungsi distribusi (ekor atas) adalah chicdis().
+>chidis(1.5,2), integrate("qchidis(x,2)",0,1.5)
+% * Distribusi Diskret
+% 
+% Untuk mendefinisikan distribusi diskret sendiri, kita dapat menggunakan metode berikut.
+% 
+% Pertama, tentukan fungsi distribusinya.
+>wd = 0|((1:6)+[-0.01,0.01,0,0,0,0])/6
+% Artinya, nilai acak i dihasilkan dengan probabilitas wd[i+1]-wd[i].
+% 
+% Distribusi ini hampir seragam. Mari definisikan pembangkit bilangan acak untuk distribusi
+% tersebut. Fungsi find(v,x) mencari nilai x dalam vektor v. Fungsi ini juga bekerja untuk x
+% berbentuk vektor.
+>function wrongdice (n,m) := find(wd,random(n,m))
+% Penyimpangannya sangat kecil sehingga hanya terlihat jika jumlah iterasi sangat banyak.
+>columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):
+% Berikut fungsi sederhana untuk memeriksa keseragaman distribusi nilai 1...K dalam v. Hasil
+% diterima apabila seluruh frekuensi memenuhi
+% 
+% latex: \left|f_i-\frac{1}{K}\right| < \frac{\delta}{\sqrt{n}}.
+% // latex: \left|f_i-\frac{1}{K}\right| < \frac{\delta}{\sqrt{n}}.
+>function checkrandom (v, delta=1) ...
+$  K=max(v); n=cols(v);
+$  fr=getmultiplicities(1:K,v);
+$  return max(abs(fr/n-1/K))<delta/sqrt(n);
+$  endfunction
+% Heuristik sederhana ini biasanya menolak pembangkit yang bias; hasilnya berbeda-beda menurut
+% sampel.
+>checkrandom(wrongdice(1,1000000))
+% Bandingkan dengan pembangkit bawaan. Heuristik ini juga dapat menolak pembangkit yang adil
+% secara kebetulan.
+>checkrandom(intrandom(1,1000000,6))
+% Kita dapat menghitung distribusi binomial. Fungsi binomialsum() mengembalikan probabilitas
+% paling banyak i keberhasilan dari n percobaan.
+>bindis(410,1000,0.4)
+% Fungsi beta invers digunakan untuk menghitung interval kepercayaan Clopper-Pearson bagi
+% parameter p. Tingkat bawaan dinyatakan dengan alpha.
+% 
+% Makna interval ini adalah bahwa jika p berada di luar interval, hasil pengamatan 410 dari 1000
+% merupakan kejadian yang jarang.
+>clopperpearson(410,1000)
+% Perintah berikut merupakan cara langsung untuk memperoleh hasil di atas. Namun, untuk n besar,
+% penjumlahan langsung kurang akurat dan lambat.
+>p=0.4; i=0:410; n=1000; sum(bin(n,i)*p^i*(1-p)^(n-i))
+% Sebagai tambahan, invbinsum() menghitung invers dari binomialsum().
+>invbindis(0.75,1000,0.4)
+% Dalam permainan Bridge, diasumsikan terdapat lima kartu yang belum diketahui (dari 52 kartu)
+% pada dua tangan (26 kartu). Mari hitung probabilitas pembagian yang lebih buruk daripada 3:2,
+% misalnya 0:5, 1:4, 4:1, atau 5:0.
+>2*hypergeomsum(1,5,13,26)
+% Tersedia pula simulasi distribusi multinomial.
+>randmultinomial(10,1000,[0.4,0.1,0.5])
+% * Visualisasi Data
+% 
+% Untuk menggambarkan data, kita menggunakan hasil pemilu Jerman sejak tahun 1990 berdasarkan
+% jumlah kursi.
+>BW := [ ...
+>1990,662,319,239,79,8,17; ...
+>1994,672,294,252,47,49,30; ...
+>1998,669,245,298,43,47,36; ...
+>2002,603,248,251,47,55,2; ...
+>2005,614,226,222,61,51,54; ...
+>2009,622,239,146,93,68,76; ...
+>2013,631,311,193,0,63,64];
+% Untuk partai-partai tersebut, kita menggunakan vektor string berisi nama partai.
+>P:=["CDU/CSU","SPD","FDP","Gr","Li"];
+% Mari tampilkan persentasenya dengan rapi.
+% 
+% Pertama, kita mengambil kolom yang diperlukan. Kolom 3 hingga 7 berisi kursi setiap partai,
+% kolom 2 berisi jumlah seluruh kursi, dan kolom pertama berisi tahun pemilu.
+>BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]';
+% Kemudian statistik dicetak dalam bentuk tabel. Nama partai digunakan sebagai judul kolom dan
+% tahun sebagai judul baris. Lebar kolom bawaan adalah wc=10, tetapi kita memilih tampilan yang
+% lebih rapat. Lebar kolom akan disesuaikan dengan judul bila diperlukan.
+>writetable(BT*100,wc=6,dc=0,>fixed,labc=P,labr=YT)
+% Perkalian matriks berikut menghasilkan jumlah persentase dua partai besar, yang menunjukkan
+% bahwa partai kecil semakin memperoleh kursi di parlemen hingga tahun 2009.
+>BT1:=(BT.[1;1;0;0;0])'*100
+% Tersedia juga grafik statistika sederhana. Kita menggunakannya untuk menampilkan garis dan
+% titik secara bersamaan. Alternatifnya adalah memanggil plot2d dua kali dengan >add.
+>statplot(YT,BT1,"b"):
+% Tentukan beberapa warna untuk setiap partai.
+>CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];
+% Sekarang kita dapat menggambarkan hasil pemilu 2009 dan perubahannya dalam satu gambar
+% menggunakan figure. Vektor kolom dapat ditambahkan pada setiap grafik.
+>figure(2,1);  ...
+>figure(1); columnsplot(BW[6,3:7],P,color=CP); ...
+>figure(2); columnsplot(BW[6,3:7]-BW[5,3:7],P,color=CP);  ...
+>figure(0):
+% Grafik data menggabungkan baris-baris data statistika dalam satu grafik.
+>J:=BW[,1]'; DP:=BW[,3:7]'; ...
+>dataplot(YT,BT',color=CP);  ...
+>labelbox(P,colors=CP,styles="[]",>points,w=0.2,x=0.3,y=0.4):
+% Diagram batang 3D menampilkan baris data statistika dalam bentuk batang. Kita memberikan label
+% untuk baris dan kolom. Parameter angle adalah sudut pandang.
+>columnsplot3d(BT,scols=P,srows=YT, ...
+>  angle=30°,ccols=CP):
+% Representasi lain adalah diagram mosaik. Perhatikan bahwa kolom diagram mewakili kolom
+% matriks. Karena label CDU/CSU cukup panjang, kita menggunakan jendela yang lebih kecil
+% daripada biasanya.
+>shrinkwindow(>smaller);  ...
+>mosaicplot(BT',srows=YT,scols=P,color=CP,style="#"); ...
+>shrinkwindow():
+% Kita juga dapat membuat diagram lingkaran. Karena partai berwarna hitam dan kuning membentuk
+% koalisi, urutan elemennya diubah.
+>i=[1,3,5,4,2]; piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):
+% Berikut jenis grafik lainnya.
+>starplot(normal(1,10)+4,lab=1:10,>rays):
+% Beberapa jenis grafik dalam plot2d cocok untuk statistika. Berikut diagram impuls data acak
+% yang berdistribusi seragam pada [0,1].
+>plot2d(makeimpulse(1:10,random(1,10)),>bar):
+% Namun, untuk data berdistribusi eksponensial, mungkin diperlukan grafik logaritmik.
+>logimpulseplot(1:10,-log(random(1,10))*10):
+% Fungsi columnsplot() lebih mudah digunakan karena hanya memerlukan vektor nilai. Selain itu,
+% label dapat ditentukan sesuai kebutuhan, sebagaimana telah diperlihatkan dalam tutorial ini.
+% 
+% Berikut penerapan lain, yaitu menghitung kemunculan karakter dalam kalimat dan menggambarkan
+% statistiknya.
+>v=strtochar("the quick brown fox jumps over the lazy dog"); ...
+>w=ascii("a"):ascii("z"); x=getmultiplicities(w,v); ...
+>cw=[]; for k=w; cw=cw|char(k); end; ...
+>columnsplot(x,lab=cw,width=0.05):
+% Sumbu koordinat juga dapat diatur secara manual.
+>n=10; p=0.4; i=0:n; x=bin(n,i)*p^i*(1-p)^(n-i); ...
+>columnsplot(x,lab=i,width=0.05,<frame,<grid); ...
+>yaxis(0,0:0.1:1,style="->",>left); xaxis(0,style="."); ...
+>label("p",0,0.25), label("i",11,0); ...
+>textbox(["Binomial distribution","with p=0.4"]):
+% Berikut cara menggambarkan frekuensi bilangan dalam suatu vektor.
+% 
+% Kita membuat vektor bilangan bulat acak dari 1 sampai 10.
+>v:=intrandom(1,10,10)
+% Kemudian ambil bilangan unik dalam v.
+>vu:=unique(v)
+% Gambarkan frekuensinya dalam diagram batang.
+>columnsplot(getmultiplicities(vu,v),lab=vu,style="/"):
+% Kita ingin mendemonstrasikan fungsi distribusi empiris nilai-nilai data.
+>x=normal(1,20);
+% Fungsi empdist(x,vs) memerlukan larik nilai yang terurut. Oleh karena itu, x harus diurutkan
+% terlebih dahulu.
+>xs=sort(x);
+% Kemudian kita menggambarkan distribusi empiris dan beberapa batang kepadatan dalam satu
+% gambar. Kali ini, grafik bergerigi digunakan sebagai pengganti diagram batang untuk distribusi
+% tersebut.
+>figure(2,1); ...
+>figure(1); plot2d("empdist",-4,4;xs); ...
+>figure(2); plot2d(histo(x,v=-4:0.2:4,<bar));  ...
+>figure(0):
+% Diagram pencar mudah dibuat dalam Euler dengan grafik titik biasa. Grafik berikut menunjukkan
+% bahwa X dan X+Y berkorelasi positif.
+>x=normal(1,100); plot2d(x,x+rotright(x),>points,style=".."):
+% Sering kali kita ingin membandingkan dua sampel dari distribusi berbeda. Hal ini dapat
+% dilakukan dengan diagram kuantil-kuantil (Q-Q).
+% 
+% Sebagai percobaan, kita membandingkan distribusi t-Student dengan distribusi normal.
+>x=randt(1,1000,5); y=randnormal(1,1000,mean(x),dev(x)); ...
+>plot2d("x",r=6,style="--",yl="normal",xl="student-t",>vertical); ...
+>plot2d(sort(x),sort(y),>points,color=red,style="x",>add):
+% Grafik memperlihatkan bahwa nilai berdistribusi normal cenderung lebih kecil secara absolut
+% pada bagian ekor ekstrem.
+% 
+% Jika dua sampel berbeda ukuran, kita dapat memperbesar sampel yang lebih kecil atau
+% memperkecil sampel yang lebih besar. Fungsi berikut cocok untuk keduanya. Fungsi ini mengambil
+% nilai kuantil dengan proporsi antara 0 dan 1.
+>function medianexpand (x,n) := median(x,p=linspace(0,1,n-1));
+% Mari bandingkan dua sampel dari distribusi yang sama.
+>x=random(1000); y=random(400); ...
+>plot2d("x",0,1,style="--"); ...
+>plot2d(sort(medianexpand(x,400)),sort(y),>points,color=red,style="x",>add):
+% * Regresi dan Korelasi
+% 
+% Regresi linear dapat dilakukan dengan fungsi polyfit() atau berbagai fungsi pencocokan
+% lainnya.
+% 
+% Sebagai permulaan, kita menentukan garis regresi untuk data dengan satu variabel penjelas
+% menggunakan polyfit(x,y,1).
+>x=1:10; y=[2,3,1,5,6,3,7,8,9,8]; writetable(x'|y',labc=["x","y"])
+% Kita ingin membandingkan pencocokan tanpa bobot dan dengan bobot. Pertama, tentukan koefisien
+% regresi linear.
+>p=polyfit(x,y,1)
+% Sekarang tentukan koefisien dengan bobot yang lebih menekankan nilai-nilai terakhir.
+>w="exp(-(x-10)^2/10)"; pw=polyfit(x,y,1,w=w(x))
+% Kita menampilkan titik data dan garis regresi dalam satu grafik, serta bobot yang digunakan
+% dalam grafik lainnya.
+>figure(2,1);  ...
+>figure(1); statplot(x,y,"b",xl="Regression"); ...
+>  plot2d("evalpoly(x,p)",>add,color=blue,style="--"); ...
+>  plot2d("evalpoly(x,pw)",5,10,>add,color=red,style="--"); ...
+>figure(2); plot2d(w,1,10,>filled,style="/",fillcolor=red,xl=w); ...
+>figure(0):
+% 
+% Pada contoh lain, kita membaca hasil survei mahasiswa dari berkas, meliputi usia mahasiswa,
+% usia orang tua, dan jumlah saudara kandung.
+% 
+% Tabel ini berisi "m" dan "f" pada kolom kedua. Variabel tok2 digunakan untuk menentukan
+% pemetaan yang sesuai, alih-alih membiarkan readtable() menentukan pemetaan tersebut.
+>{MS,hd}:=readtable("table1.dat",tok2:=["m","f"]);  ...
+>writetable(MS,labc=hd,tok2:=["m","f"]);
+% Bagaimana hubungan antara usia-usia tersebut? Gambaran awal dapat diperoleh dari diagram
+% pencar berpasangan.
+>scatterplots(tablecol(MS,3:5),hd[3:5]):
+% Terlihat bahwa usia ayah dan ibu saling berkaitan. Mari tentukan dan gambarkan garis
+% regresinya.
+>cs:=MS[,4:5]'; ps:=polyfit(cs[1],cs[2],1)
+% Model ini tampaknya kurang tepat. Garis regresinya adalah s=17+0.74t, dengan t usia ibu dan s
+% usia ayah. Selisih usia mungkin sedikit bergantung pada usia, tetapi diperkirakan tidak
+% sebesar itu.
+% 
+% Sebaliknya, kita menduga bentuk fungsi s=a+t. Nilai a adalah rata-rata s-t, yaitu rata-rata
+% selisih usia ayah dan ibu.
+>da:=mean(cs[2]-cs[1])
+% Mari gambarkan semuanya dalam satu diagram pencar.
+>plot2d(cs[1],cs[2],>points);  ...
+>plot2d("evalpoly(x,ps)",color=red,style=".",>add);  ...
+>plot2d("x+da",color=blue,>add):
+% Berikut diagram kotak kedua kelompok usia. Diagram ini hanya memperlihatkan bahwa usia
+% keduanya berbeda.
+>boxplot(cs,["mothers","fathers"]):
+% Menariknya, selisih median tidak sebesar selisih rata-rata.
+>median(cs[2])-median(cs[1])
+% Koefisien korelasi menunjukkan hubungan positif.
+>correl(cs[1],cs[2])
+% Korelasi peringkat merupakan ukuran kesesuaian urutan dalam kedua vektor. Nilainya juga cukup
+% positif.
+>rankcorrel(cs[1],cs[2])
+% * Membuat Fungsi Baru
+% 
+% Bahasa EMT tentu dapat digunakan untuk memprogram fungsi baru. Sebagai contoh, kita
+% mendefinisikan fungsi kemencengan (skewness).
+% 
+% latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+% // latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+% 
+% dengan m adalah rata-rata x.
+>function skew (x:vector) ...
+$m=mean(x);
+$return sqrt(cols(x))*sum((x-m)^3)/(sum((x-m)^2))^(3/2);
+$endfunction
+% Seperti terlihat, bahasa matriks memungkinkan implementasi yang sangat singkat dan efisien.
+% Mari coba fungsi tersebut.
+>data=normal(1,20); skew(data)
+% Berikut fungsi lain yang disebut koefisien kemencengan Pearson.
+>function skew1 (x) := 3*(mean(x)-median(x))/dev(x)
+>skew1(data)
+% * Simulasi Monte Carlo
+% 
+% Euler dapat digunakan untuk menyimulasikan kejadian acak. Kita telah melihat contoh sederhana
+% sebelumnya. Contoh berikut menyimulasikan 1000 percobaan pelemparan tiga dadu dan menentukan
+% distribusi jumlah mata dadu.
+>ds:=sum(intrandom(1000,3,6))';  fs=getmultiplicities(3:18,ds)
+% Sekarang kita dapat menggambarkannya.
+>columnsplot(fs,lab=3:18):
+% Menentukan distribusi teoretisnya tidak begitu mudah. Kita menggunakan rekursi yang lebih
+% lanjut untuk tujuan ini.
+% 
+% Fungsi berikut menghitung banyaknya cara bilangan k dapat dinyatakan sebagai jumlah n bilangan
+% dari 1 sampai m. Fungsi ini bekerja secara rekursif.
+>function map countways (k; n, m) ...
+$  if n==1 then return k>=1 && k<=m
+$  else
+$    sum=0; 
+$    loop 1 to m; sum=sum+countways(k-#,n-1,m); end;
+$    return sum;
+$  end;
+$endfunction
+% Berikut hasil untuk tiga pelemparan dadu.
+>countways(5:25,5,5)
+>cw=countways(3:18,3,6)
+% Kita menambahkan nilai harapan ke dalam grafik.
+>plot2d(cw/6^3*1000,>add); plot2d(cw/6^3*1000,>points,>add):
+% Pada simulasi lain, simpangan baku rata-rata n variabel acak normal standar adalah 1/sqrt(n).
+>longformat; 1/sqrt(10)
+% Mari periksa melalui simulasi. Kita menghasilkan 10000 vektor acak, masing-masing berisi 10
+% nilai.
+>M=normal(10000,10); dev(mean(M)')
+>plot2d(mean(M)',>distribution):
+% Median dari 10 bilangan acak normal standar mempunyai simpangan baku yang lebih besar.
+>dev(median(M)')
+% Karena lintasan acak dapat dihasilkan dengan mudah, kita dapat menyimulasikan proses Wiener.
+% Kita mengambil 1000 langkah dari 1000 proses. Selanjutnya, simpangan baku dan rata-rata
+% langkah ke-n digambarkan bersama nilai teoretis berwarna merah.
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); ...
+>t=(1:n)/n; figure(2,1); ...
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add); ...
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add); ...
+>figure(0):
+% * Uji Statistika
+% 
+% Uji merupakan alat penting dalam statistika. Euler menyediakan banyak uji. Uji tersebut
+% mengembalikan nilai-p yang digunakan untuk menentukan keputusan penolakan hipotesis nol.
+% 
+% Sebagai contoh, kita menguji keseragaman distribusi pelemparan dadu. Dari 600 pelemparan,
+% diperoleh nilai berikut, yang dimasukkan ke dalam uji khi-kuadrat.
+>chitest([90,103,114,101,103,89],dup(100,6)')
+% Uji khi-kuadrat juga mempunyai mode simulasi Monte Carlo untuk menguji statistik. Hasilnya
+% seharusnya hampir sama. Parameter >p menafsirkan vektor y sebagai vektor probabilitas.
+>chitest([90,103,114,101,103,89],dup(1/6,6)',>p,>montecarlo)
+% Nilai-p ini terlalu besar untuk menolak hipotesis distribusi seragam. Hal tersebut tidak
+% membuktikan bahwa dadu adil, tetapi kita tidak dapat menolak hipotesis itu.
+% 
+% Selanjutnya, kita menghasilkan 6000 pelemparan dadu, dengan frekuensi harapan 1000 untuk
+% setiap mata dadu, dan melakukan uji yang sama.
+>n=1000; t=intrandom(1,n*6,6); chitest(getmultiplicities(1:6,t),dup(n,6)')
+% Mari uji rata-rata 200 dengan uji t.
+>s=200+normal([1,100])*10; ...
+>ttest(mean(s),dev(s),100,200)
+% Fungsi ttest() memerlukan rata-rata, simpangan baku, jumlah data, serta rata-rata yang diuji.
+% 
+% Sekarang kita menguji apakah dua kelompok pengukuran memiliki rata-rata yang sama. Hipotesis
+% kesamaan rata-rata ditolak jika hasilnya <0.05.
+>tcomparedata(normal(1,10),normal(1,10))
+% Jika ditambahkan bias pada salah satu distribusi, penolakan akan lebih sering terjadi. Ulangi
+% simulasi beberapa kali untuk melihat pengaruhnya.
+>tcomparedata(normal(1,10),normal(1,10)+2)
+% Pada contoh berikut, kita menyimulasikan 20 pelemparan dadu sebanyak 100 kali dan menghitung
+% banyaknya mata dadu satu. Rata-rata yang diharapkan adalah 20/6=3.3.
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+% Sekarang kita membandingkan jumlah kemunculan mata dadu satu dengan distribusi binomial.
+% Pertama, gambarkan distribusinya.
+>plot2d(R,distribution=max(R)+1,even=1,style="\/"):
+>t=count(R,21);
+% Kemudian hitung nilai harapannya.
+>n=0:20; b=bin(20,n)*(1/6)^n*(5/6)^(20-n)*100;
+% Beberapa nilai perlu digabungkan agar kategori memiliki frekuensi harapan yang cukup besar.
+>t1=sum(t[1:2])|t[3:7]|sum(t[8:21]); ...
+>b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);
+% Uji khi-kuadrat menolak hipotesis bahwa distribusi data mengikuti distribusi binomial jika
+% hasilnya <0.05.
+>chitest(t1,b1)
+% Contoh berikut berisi hasil dua kelompok orang (misalnya laki-laki dan perempuan) yang memilih
+% satu dari enam partai.
+>A=[23,37,43,52,64,74;27,39,41,49,63,76];  ...
+>  writetable(A,wc=6,labr=["m","f"],labc=1:6)
+% Kita ingin menguji independensi pilihan partai terhadap jenis kelamin. Uji khi-kuadrat tabel
+% kontingensi digunakan untuk tujuan ini. Nilai-p terlalu besar untuk menolak independensi.
+% Jadi, berdasarkan data ini belum dapat dinyatakan bahwa pilihan partai bergantung pada jenis
+% kelamin.
+>tabletest(A)
+% Berikut tabel frekuensi harapan berdasarkan frekuensi pilihan yang diamati.
+>writetable(expectedtable(A),wc=6,dc=1,labr=["m","f"],labc=1:6)
+% Kita dapat menghitung koefisien kontingensi terkoreksi. Karena nilainya sangat dekat dengan 0,
+% data menunjukkan hubungan yang sangat lemah antara pilihan partai dan jenis kelamin.
+>contingency(A)
+% 
+% * Beberapa Uji Lainnya
+% 
+% Selanjutnya, kita menggunakan analisis varians (uji F) untuk menguji kesamaan rata-rata tiga
+% sampel data berdistribusi normal. Metode ini disebut ANOVA (analisis varians). Dalam Euler,
+% fungsi varanalysis() digunakan.
+>x1=[109,111,98,119,91,118,109,99,115,109,94]; mean(x1),
+>x2=[120,124,115,139,114,110,113,120,117]; mean(x2),
+>x3=[120,112,115,110,105,134,105,130,121,111]; mean(x3)
+>varanalysis(x1,x2,x3)
+% Artinya, hipotesis kesamaan rata-rata ditolak dengan nilai-p sekitar 1.3% pada hasil contoh
+% tersebut.
+% 
+% Terdapat pula uji median, yang membandingkan sampel berdasarkan median gabungan.
+>a=[56,66,68,49,61,53,45,58,54];
+>b=[72,81,51,73,69,78,59,67,65,71,68,71];
+>mediantest(a,b)
+% Uji kesamaan lainnya adalah uji peringkat. Uji ini lebih peka daripada uji median.
+>ranktest(a,b)
+% Pada contoh berikut, kedua distribusi mempunyai rata-rata yang sama.
+>ranktest(random(1,100),random(1,50)*3-1)
+% Sekarang mari simulasikan dua perlakuan a dan b yang diterapkan pada orang-orang berbeda.
+>a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];
+>b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];
+% Uji tanda digunakan untuk menentukan apakah a lebih baik daripada b.
+>signtest(a,b)
+% Nilai-p terlalu besar untuk menolak hipotesis bahwa a sama baiknya dengan b.
+% 
+% Uji Wilcoxon lebih peka daripada uji tanda, tetapi juga menggunakan besarnya selisih secara
+% kuantitatif.
+>wilcoxon(a,b)
+% Mari coba dua uji lainnya menggunakan deret data yang dibangkitkan.
+>wilcoxon(normal(1,20),normal(1,20)-1)
+>wilcoxon(normal(1,20),normal(1,20))
+% * Bilangan Acak
+% 
+% Berikut pengujian pembangkit bilangan acak. Euler menggunakan pembangkit yang sangat baik,
+% sehingga tidak diperkirakan terjadi masalah.
+% 
+% Pertama, kita menghasilkan sepuluh juta bilangan acak pada [0,1].
+>n:=10000000; r:=random(1,n);
+% Selanjutnya, kita menghitung jarak antara dua bilangan yang kurang dari 0.05.
+>a:=0.05; d:=differences(nonzeros(r<a));
+% Terakhir, kita menggambarkan frekuensi setiap jarak dan membandingkannya dengan nilai harapan.
+>m=getmultiplicities(1:100,d); plot2d(m); ...
+>  plot2d("n*(1-a)^(x-1)*a^2",color=red,>add):
+% Bersihkan data.
+>remvalue n;
+% 
+% * Pengantar bagi Pengguna R
+% 
+% EMT bukan pesaing R sebagai paket statistika. Namun, EMT juga menyediakan banyak prosedur dan
+% fungsi statistika, sehingga dapat memenuhi kebutuhan dasar. EMT dilengkapi paket numerik serta
+% sistem aljabar komputer.
+% 
+% Notebook ini ditujukan bagi pengguna yang mengenal R tetapi perlu mengetahui perbedaan sintaks
+% EMT dan R. Kita memberikan gambaran tentang hal-hal yang jelas maupun yang kurang jelas dan
+% perlu diketahui.
+% 
+% Selain itu, kita membahas cara pertukaran data antara kedua sistem.
+>//
+% Perhatikan bahwa materi ini masih dalam pengembangan.
+>//
+% * Sintaks Dasar
+% 
+% Hal pertama yang dipelajari dalam R adalah membuat vektor. Perbedaan utama dalam EMT adalah
+% operator : dapat menerima ukuran langkah. Selain itu, operator tersebut memiliki prioritas
+% rendah.
+>n=10; 0:n/20:n-1
+% Fungsi c() tidak tersedia. Vektor dapat digunakan untuk menggabungkan elemen.
+% 
+% Contoh berikut, seperti banyak contoh lainnya, berasal dari "Introduction to R" yang
+% disertakan dalam proyek R. Jika membaca PDF tersebut, Anda akan melihat bahwa tutorial ini
+% mengikuti alur buku tersebut.
+>x=[10.4, 5.6, 3.1, 6.4, 21.7]; [x,0,x]
+% Operator titik dua dengan ukuran langkah dalam EMT digantikan oleh fungsi seq() dalam R. Kita
+% dapat menulis fungsi tersebut dalam EMT.
+>function seq(a,b,c) := a:b:c; ...
+>seq(0,-0.1,-1)
+% Fungsi rep() dalam R tidak tersedia dalam EMT. Untuk masukan vektor, fungsi ini dapat ditulis
+% sebagai berikut.
+>function rep(x:vector,n:index) := flatten(dup(x,n)); ...
+>rep(x,2)
+% Perhatikan bahwa "=" atau ":=" digunakan untuk penugasan. Operator "->" digunakan untuk satuan
+% dalam EMT.
+>125km -> " miles"
+% Operator "<-" untuk penugasan dapat menimbulkan ambiguitas dalam R. Perintah berikut akan
+% membandingkan a dengan -4 dalam EMT.
+>a=2; a<-4
+% Dalam R, "a<-4<3" bekerja, tetapi "a<-4<-3" tidak. Ambiguitas serupa pernah muncul dalam EMT
+% dan telah diupayakan untuk dihilangkan secara bertahap.
+% 
+% EMT dan R memiliki vektor bertipe Boolean. Namun, dalam EMT, bilangan 0 dan 1 digunakan untuk
+% menyatakan salah dan benar. Dalam R, nilai benar dan salah juga dapat digunakan dalam
+% aritmetika biasa seperti pada EMT.
+>x<5, %*x
+% EMT menghasilkan pesan kesalahan atau NAN bergantung pada pengaturan "errors".
+>errors off; 0/0, isNAN(sqrt(-1)), errors on;
+% String dalam R dan EMT serupa. Keduanya mengikuti pengaturan lokal yang sedang digunakan,
+% bukan Unicode.
+% 
+% R menyediakan paket Unicode. Dalam EMT, string dapat berupa string Unicode. String Unicode
+% dapat dikonversi ke pengodean lokal dan sebaliknya. Selain itu, u"..." dapat memuat entitas
+% HTML.
+>u"&#169; Ren&eacute; Grothmann"
+% Contoh berikut mungkin ditampilkan dengan benar atau tidak pada sistem Anda, sebagai huruf A
+% dengan titik dan garis di atasnya. Hal ini bergantung pada font yang digunakan.
+>chartoutf([480])
+% Penggabungan string dilakukan dengan "+" atau "|". Penggabungan dapat menyertakan bilangan,
+% yang dicetak menggunakan format aktif.
+>"pi = "+pi
+% * Pengindeksan
+% 
+% Dalam kebanyakan kasus, pengindeksan bekerja seperti dalam R.
+% 
+% Namun, EMT menafsirkan indeks negatif dari bagian belakang vektor, sedangkan R menafsirkan
+% indeks negatif sebagai penghilangan elemen terkait dari x.
+>x, x[1:3], x[-2]
+% Perilaku R dapat diperoleh dalam EMT menggunakan drop().
+>drop(x,2)
+% Berbeda dengan R, vektor logika tidak diperlakukan secara khusus sebagai indeks dalam EMT.
+% Elemen bukan nol harus diambil terlebih dahulu.
+>x, x>5, x[nonzeros(x>5)]
+% Sama seperti R, vektor indeks dapat memuat pengulangan.
+>x[[1,2,2,1]]
+% Namun, pemberian nama pada indeks tidak tersedia dalam EMT. Dalam paket statistika, hal ini
+% sering diperlukan untuk memudahkan akses elemen vektor.
+% 
+% Untuk meniru perilaku tersebut, kita dapat mendefinisikan fungsi berikut.
+>function statsel (v,i,s) := v[indexof(s,i)]; ...
+>s=["first","second","third","fourth"]; statsel(x,["first","third"],s)
+% * Tipe Data
+% 
+% EMT mempunyai tipe data yang lebih tetap daripada R. Dalam R, terdapat vektor yang dapat
+% bertambah ukurannya. Anda dapat mendefinisikan vektor numerik kosong v dan menetapkan nilai
+% pada v[17]. Hal ini tidak dapat dilakukan dalam EMT.
+% 
+% Cara berikut agak tidak efisien.
+>v=[]; for i=1 to 10000; v=v|i; end;
+% EMT akan membentuk vektor dengan menambahkan i pada v di tumpukan memori, kemudian menyalin
+% vektor tersebut kembali ke variabel global v.
+% 
+% Cara yang lebih efisien adalah mendefinisikan ukuran vektor terlebih dahulu.
+>v=zeros(10000); for i=1 to 10000; v[i]=i; end;
+% Untuk mengubah tipe data dalam EMT, kita dapat menggunakan fungsi seperti complex().
+>complex(1:4)
+% Konversi ke string hanya dapat dilakukan untuk tipe data dasar. Format aktif digunakan dalam
+% penggabungan string sederhana. Namun, tersedia fungsi seperti print() atau frac().
+% 
+% Untuk vektor, kita dapat dengan mudah menulis fungsi sendiri.
+>function tostr (v) ...
+$s="[";
+$loop 1 to length(v);
+$   s=s+print(v[#],2,0);
+$   if #<length(v) then s=s+","; endif;
+$end;
+$return s+"]";
+$endfunction
+>tostr(linspace(0,1,10))
+% Untuk berkomunikasi dengan Maxima, tersedia fungsi convertmxm(), yang juga dapat digunakan
+% untuk memformat vektor sebagai keluaran.
+>convertmxm(1:10)
+% Untuk LaTeX, perintah tex dapat digunakan untuk memperoleh perintah LaTeX. Ini merupakan
+% ekspresi Maxima, berbeda dari perintah numerik Euler di atas.
+>maximamode on
+>tex([1,2,3],false)
+>maximamode off
+% * Faktor dan Tabel
+% 
+% Dalam pengantar R terdapat contoh mengenai faktor.
+% 
+% Berikut daftar wilayah dari 30 negara bagian.
+>austates = ["tas", "sa", "qld", "nsw", "nsw", "nt", "wa", "wa", ...
+>"qld", "vic", "nsw", "vic", "qld", "qld", "sa", "tas", ...
+>"sa", "nt", "wa", "vic", "qld", "nsw", "nsw", "wa", ...
+>"sa", "act", "nsw", "vic", "vic", "act"];
+% Misalkan tersedia data pendapatan yang bersesuaian untuk setiap negara bagian.
+>incomes = [60, 49, 40, 61, 64, 60, 59, 54, 62, 69, 70, 42, 56, ...
+>61, 61, 61, 58, 51, 48, 65, 49, 49, 41, 48, 52, 46, ...
+>59, 46, 58, 43];
+% Sekarang kita ingin menghitung rata-rata pendapatan pada setiap wilayah. Sebagai program
+% statistika, R menyediakan factor() dan tapply() untuk tujuan ini.
+% 
+% EMT dapat melakukannya dengan mencari indeks wilayah dalam daftar wilayah unik.
+>auterr=sort(unique(austates)); f=indexofsorted(auterr,austates)
+% Selanjutnya, kita dapat menulis fungsi perulangan sendiri untuk mengolah satu faktor saja.
+% 
+% Atau kita dapat meniru fungsi tapply() dengan cara berikut.
+>function map tappl (i; f$:call, cat, x) ...
+$u=sort(unique(cat));
+$f=indexof(u,cat);
+$return f$(x[nonzeros(f==indexof(u,i))]);
+$endfunction
+% Cara ini agak tidak efisien karena menghitung wilayah unik untuk setiap i, tetapi tetap dapat
+% digunakan.
+>tappl(auterr,"mean",austates,incomes)
+% Perhatikan bahwa cara tersebut bekerja untuk setiap vektor wilayah.
+>tappl(["act","nsw"],"mean",austates,incomes)
+% Paket statistika EMT mendefinisikan tabel seperti dalam R. Fungsi readtable() dan writetable()
+% dapat digunakan untuk masukan dan keluaran.
+% 
+% Dengan demikian, rata-rata pendapatan negara bagian pada setiap wilayah dapat dicetak dengan
+% tampilan yang mudah dibaca.
+>writetable(tappl(auterr,"mean",austates,incomes),labc=auterr,wc=7)
+% Kita juga dapat mencoba meniru perilaku R secara menyeluruh.
+% 
+% Faktor sebaiknya disimpan dalam sebuah koleksi bersama tipe dan kategorinya (negara bagian dan
+% wilayah dalam contoh ini). Dalam EMT, kita menambahkan indeks yang telah dihitung sebelumnya.
+>function makef (t) ...
+$## Data faktor
+$## Mengembalikan koleksi data t, data unik, dan indeks.
+$## Lihat: tapply
+$u=sort(unique(t));
+$return {{t,u,indexofsorted(u,t)}};
+$endfunction
+>statef=makef(austates);
+% Sekarang elemen ketiga koleksi akan memuat indeks tersebut.
+>statef[3]
+% Sekarang kita dapat meniru tapply() dengan cara berikut. Fungsi ini mengembalikan tabel dalam
+% bentuk koleksi data tabel dan judul kolom.
+>function tapply (t:vector,tf,f$:call) ...
+$## Membuat tabel data dan faktor
+$## tf : keluaran makef()
+$## Lihat: makef
+$uf=tf[2]; f=tf[3]; x=zeros(length(uf));
+$for i=1 to length(uf);
+$   ind=nonzeros(f==i);
+$   if length(ind)==0 then x[i]=NAN;
+$   else x[i]=f$(t[ind]);
+$   endif;
+$end;
+$return {{x,uf}};
+$endfunction
+% Di sini tidak banyak pemeriksaan tipe data yang ditambahkan. Satu-satunya tindakan pencegahan
+% menyangkut kategori (faktor) tanpa data. Namun, panjang t dan kebenaran koleksi tf seharusnya
+% juga diperiksa.
+% 
+% Tabel ini dapat dicetak menggunakan writetable().
+>writetable(tapply(incomes,statef,"mean"),wc=7)
+% * Larik
+% 
+% EMT hanya memiliki dua dimensi untuk larik. Tipe data tersebut disebut matriks. Namun, fungsi
+% untuk dimensi lebih tinggi atau pustaka C dapat ditulis untuk tujuan ini.
+% 
+% R memiliki larik dengan lebih dari dua dimensi. Dalam R, larik merupakan vektor dengan atribut
+% dimensi.
+% 
+% Dalam EMT, vektor adalah matriks dengan satu baris. Vektor dapat diubah menjadi matriks
+% menggunakan redim().
+>shortformat; X=redim(1:20,4,5)
+% Pengambilan baris, kolom, atau submatriks hampir sama seperti dalam R.
+>X[,2:3]
+% Namun, dalam R, beberapa indeks tertentu dalam vektor dapat diberi suatu nilai sekaligus.
+% Dalam EMT, hal yang sama dilakukan dengan perulangan.
+>function setmatrixvalue (M, i, j, v) ...
+$loop 1 to max(length(i),length(j),length(v))
+$   M[i{#},j{#}] = v{#};
+$end;
+$endfunction
+% Contoh ini menunjukkan bahwa matriks diteruskan melalui referensi dalam EMT. Jika tidak ingin
+% mengubah matriks asli M, Anda perlu menyalinnya di dalam fungsi.
+>setmatrixvalue(X,1:3,3:-1:1,0); X,
+% Perkalian luar (outer product) dalam EMT hanya dapat dilakukan antara vektor. Prosesnya
+% otomatis karena bahasa matriks. Satu vektor harus berupa vektor kolom dan lainnya berupa
+% vektor baris.
+>(1:5)*(1:5)'
+% Dalam PDF pengantar R, terdapat contoh yang menghitung distribusi ab-cd untuk a,b,c,d yang
+% dipilih secara acak dari 0 sampai n. Penyelesaian dalam R adalah membentuk matriks empat
+% dimensi dan menjalankan table() padanya.
+% 
+% Hal ini dapat dicapai dengan perulangan. Namun, perulangan kurang efisien dalam EMT maupun R.
+% Dalam EMT, perulangan dapat ditulis dalam C, yang merupakan solusi tercepat.
+% 
+% Namun, kita ingin meniru perilaku R. Untuk itu, hasil perkalian ab perlu diratakan menjadi
+% vektor dan dibentuk matriks ab-cd.
+>a=0:6; b=a'; p=flatten(a*b); q=flatten(p-p'); ...
+>u=sort(unique(q)); f=getmultiplicities(u,q); ...
+>statplot(u,f,"h"):
+% Selain menghitung banyak kemunculan secara tepat, EMT dapat menghitung frekuensi dalam vektor.
+>getfrequencies(q,-50:10:50)
+% Cara termudah untuk menggambarkannya sebagai distribusi adalah sebagai berikut.
+>plot2d(q,distribution=11):
+% Namun, frekuensi dalam interval terpilih juga dapat dihitung terlebih dahulu. Perintah berikut
+% menggunakan getfrequencies() secara internal.
+% 
+% Karena fungsi histo() mengembalikan frekuensi, nilainya perlu diskalakan agar integral di
+% bawah diagram batang sama dengan 1.
+>{x,y}=histo(q,v=-55:10:55); y=y/sum(y)/differences(x); ...
+>plot2d(x,y,>bar,style="/"):
+% * Daftar
+% 
+% EMT memiliki dua jenis daftar. Pertama adalah daftar global yang dapat diubah, dan kedua
+% adalah tipe daftar yang tidak dapat diubah. Di sini kita tidak membahas daftar global.
+% 
+% Tipe daftar yang tidak dapat diubah disebut koleksi dalam EMT. Perilakunya menyerupai struktur
+% dalam C, tetapi elemennya diberi nomor, bukan nama.
+>L={{"Fred","Flintstone",40,[1990,1992]}}
+% Saat ini elemen tidak mempunyai nama, meskipun nama dapat ditetapkan untuk keperluan khusus.
+% Elemen diakses menggunakan nomor.
+>(L[4])[2]
+% 
+% * Masukan dan Keluaran Berkas (Membaca dan Menulis Data)
+% 
+% Sering kali kita perlu mengimpor matriks data dari sumber lain ke EMT. Tutorial ini
+% menjelaskan berbagai cara melakukannya. Fungsi sederhana yang tersedia adalah writematrix()
+% dan readmatrix().
+% 
+% Mari demonstrasikan cara membaca dan menulis vektor bilangan real ke dalam berkas.
+>a=random(1,100); mean(a), dev(a),
+% Untuk menulis data ke berkas, kita menggunakan fungsi writematrix().
+% 
+% Karena materi pengantar ini kemungkinan berada dalam direktori yang tidak memberikan izin
+% tulis kepada pengguna, data ditulis ke direktori home pengguna. Untuk notebook sendiri, hal
+% ini tidak diperlukan karena berkas data akan ditulis ke direktori yang sama.
+>filename="EMT4Statistika_demo_test.dat";
+% Sekarang kita menulis vektor kolom a' ke dalam berkas. Dengan demikian, setiap baris berkas
+% memuat satu bilangan.
+>writematrix(a',filename);
+% Untuk membaca data, gunakan readmatrix().
+>a=readmatrix(filename)';
+% Kemudian hapus berkas.
+>fileremove(filename);
+>mean(a), dev(a),
+% Fungsi writematrix() atau writetable() dapat dikonfigurasi untuk pengaturan bahasa lain.
+% 
+% Sebagai contoh, jika menggunakan sistem Indonesia (pemisah desimal berupa koma), Excel
+% membutuhkan nilai dengan koma desimal yang dipisahkan oleh titik koma dalam berkas CSV (secara
+% bawaan, nilai dipisahkan koma). Berkas "EMT4Statistika_demo_test.csv" berikut akan muncul pada
+% folder aktif.
+>filename="EMT4Statistika_demo_test.csv"; ...
+>writematrix(random(5,3),file=filename,separator=",");
+% Sekarang berkas tersebut dapat dibuka langsung menggunakan Excel dengan pengaturan Indonesia.
+>fileremove(filename);
+% Kadang-kadang terdapat string yang berisi token seperti berikut.
+>s1:="f m m f m m m f f f m m f";  ...
+>s2:="f f f m m f f";
+% Untuk memecahnya menjadi token, kita menentukan vektor token.
+>tok:=["f","m"]
+% Kemudian kita dapat menghitung frekuensi kemunculan setiap token dalam string dan memasukkan
+% hasilnya ke dalam tabel.
+>M:=getmultiplicities(tok,strtokens(s1))_ ...
+>  getmultiplicities(tok,strtokens(s2));
+% Tulis tabel dengan judul berupa token.
+>writetable(M,labc=tok,labr=1:2,wc=8)
+% Untuk statistika, EMT dapat membaca dan menulis tabel.
+>file="EMT4Statistika_demo_test.dat"; open(file,"w"); ...
+>writeln("A,B,C"); writematrix(random(3,3)); ...
+>close();
+% Isi berkas terlihat seperti berikut.
+>printfile(file)
+% Dalam bentuk paling sederhana, fungsi readtable() dapat membaca berkas ini dan mengembalikan
+% koleksi nilai dan baris judul.
+>L=readtable(file,>list);
+% Koleksi ini dapat dicetak dengan writetable() ke notebook atau ke berkas.
+>writetable(L,wc=10,dc=5)
+% Matriks nilai merupakan elemen pertama L. Perhatikan bahwa mean() dalam EMT menghitung
+% rata-rata setiap baris matriks.
+>mean(L[1])
+>//
+% * Berkas CSV
+% 
+% Pertama, mari tulis matriks ke dalam berkas. Untuk keluaran, kita membuat berkas di direktori
+% kerja aktif.
+>file="EMT4Statistika_demo_test.csv";  ...
+>M=random(3,3); writematrix(M,file);
+% Berikut isi berkas tersebut.
+>printfile(file)
+% Berkas CSV ini dapat dibuka di Excel pada sistem berbahasa Inggris dengan klik ganda. Jika
+% menerima berkas seperti ini pada sistem Jerman, data perlu diimpor ke Excel dengan
+% memperhatikan pemisah desimal titik.
+% 
+% Pemisah desimal titik juga merupakan format bawaan EMT. Matriks dapat dibaca dari berkas
+% menggunakan readmatrix().
+>readmatrix(file)
+% Beberapa matriks dapat ditulis ke satu berkas. Perintah open() dapat membuka berkas untuk
+% penulisan dengan parameter "w". Parameter bawaan adalah "r" untuk membaca.
+>open(file,"w"); writematrix(M); writematrix(M'); close();
+% Matriks dipisahkan oleh baris kosong. Untuk membaca matriks, buka berkas dan panggil
+% readmatrix() beberapa kali.
+>open(file); A=readmatrix(); B=readmatrix(); A==B, close();
+% Dalam Excel atau program lembar kerja serupa, matriks dapat diekspor sebagai CSV (nilai
+% dipisahkan koma). Dalam Excel 2007, gunakan "Save As" dan "Other Formats", lalu pilih "CSV".
+% Pastikan tabel aktif hanya berisi data yang ingin diekspor.
+% 
+% Berikut contohnya.
+>printfile("excel-data.csv")
+% Seperti terlihat, sistem Jerman menggunakan titik koma sebagai pemisah nilai dan koma sebagai
+% pemisah desimal. Pengaturan ini dapat diubah dalam sistem atau Excel, tetapi tidak diperlukan
+% untuk membaca matriks ke EMT.
+% 
+% Cara termudah membacanya ke Euler adalah menggunakan readmatrix(). Semua koma diganti dengan
+% titik melalui parameter >comma. Untuk CSV berformat Inggris, cukup hilangkan parameter
+% tersebut.
+>M=readmatrix("excel-data.csv",>comma)
+% Mari gambarkan datanya.
+>plot2d(M'[1],M'[2:3],>points,color=[red,green]'):
+% Terdapat cara yang lebih mendasar untuk membaca data dari berkas. Berkas dapat dibuka dan
+% bilangan dibaca baris demi baris. Fungsi getvectorline() membaca bilangan dari satu baris
+% data. Secara bawaan, fungsi ini menggunakan pemisah desimal titik, tetapi koma juga dapat
+% digunakan dengan memanggil setdecimaldot(",") sebelum menggunakan fungsi tersebut.
+% 
+% Fungsi berikut merupakan contohnya. Fungsi berhenti pada akhir berkas atau ketika menemukan
+% baris kosong.
+>function myload (file) ...
+$open(file);
+$M=[];
+$repeat
+$   until eof();
+$   v=getvectorline(3);
+$   if length(v)>0 then M=M_v; else break; endif;
+$end;
+$close();
+$return M;
+$endfunction
+>myload(file)
+% Seluruh bilangan dalam berkas juga dapat dibaca menggunakan getvector().
+>open(file); v=getvector(10000); close(); redim(v[1:9],3,3)
+% Dengan demikian, vektor nilai dapat disimpan dengan mudah, satu nilai pada setiap baris, dan
+% kemudian dibaca kembali.
+>v=random(1000); mean(v)
+>writematrix(v',file); mean(readmatrix(file)')
+% * Menggunakan Tabel
+% 
+% Tabel dapat digunakan untuk membaca atau menulis data numerik. Sebagai contoh, kita menulis
+% tabel dengan judul baris dan kolom ke dalam berkas.
+>file="EMT4Statistika_demo_test.tab"; M=random(3,3);  ...
+>open(file,"w");  ...
+>writetable(M,separator=",",labc=["one","two","three"]);  ...
+>close(); ...
+>printfile(file)
+% Berkas ini dapat diimpor ke Excel.
+% 
+% Untuk membaca berkas dalam EMT, kita menggunakan readtable().
+>{M,headings}=readtable(file,>clabs); ...
+>writetable(M,labc=headings)
+% * Menganalisis Satu Baris Data
+% 
+% Setiap baris bahkan dapat dievaluasi secara manual. Misalkan terdapat baris dengan format
+% berikut.
+>line="2020-11-03,Tue,1'114.05"
+% Pertama, kita dapat memecah baris tersebut menjadi token.
+>vt=strtokens(line)
+% Kemudian setiap elemen baris dapat dievaluasi menggunakan metode evaluasi yang sesuai.
+>day(vt[1]),  ...
+>indexof(["mon","tue","wed","thu","fri","sat","sun"],tolower(vt[2])),  ...
+>strrepl(vt[3],"'","")()
+% Dengan ekspresi reguler, hampir semua informasi dapat diambil dari sebuah baris data.
+% 
+% Misalkan kita mempunyai baris berikut dalam dokumen HTML.
+>line="<tr><td>1145.45</td><td>5.6</td><td>-4.5</td><tr>"
+% Untuk mengambil data tersebut, gunakan ekspresi reguler yang mencari:
+% 
+% - tanda kurung sudut penutup >,
+% - string tanpa tanda kurung sudut dengan subkecocokan "(...)",
+% - tanda kurung sudut pembuka dan penutup menggunakan kecocokan terpendek,
+% - string lain tanpa tanda kurung sudut,
+% - serta tanda kurung sudut pembuka <.
+% 
+% Ekspresi reguler agak sulit dipelajari, tetapi sangat berguna.
+>{pos,s,vt}=strxfind(line,">([^<>]+)<.+?>([^<>]+)<");
+% Hasilnya adalah posisi kecocokan, string yang cocok, dan vektor string untuk subkecocokan.
+>for k=1:length(vt); vt[k](), end;
+% Berikut fungsi yang membaca semua unsur numerik di antara <td> dan </td>.
+>function readtd (line) ...
+$v=[]; cp=0;
+$repeat
+$   {pos,s,vt}=strxfind(line,"<td.*?>(.+?)</td>",cp);
+$   until pos==0;
+$   if length(vt)>0 then v=v|vt[1]; endif;
+$   cp=pos+strlen(s);
+$end;
+$return v;
+$endfunction
+>readtd(line+"<td>non-numerical</td>")
+% * Membaca Data dari Web
+% 
+% Situs web atau berkas dengan URL dapat dibuka dalam EMT dan dibaca baris demi baris.
+% 
+% Dalam contoh ini, kita membaca versi terkini dari situs EMT. Ekspresi reguler digunakan untuk
+% mencari "Version ..." pada judul.
+>function readversion () ...
+$urlopen("https://eumat.sourceforge.net/Programs/Changes.html");
+$result="Version heading not found";
+$loop 1 to 10000;
+$  if urleof() then break; endif;
+$  s=urlgetline();
+$  k=strfind(s,"Version ",1);
+$  if k>0 then
+$    j=strfind(s,"<",k);
+$    if j>k then result=substring(s,k,j-1); break; endif;
+$  endif;
+$end;
+$urlclose();
+$return result;
+$endfunction
+% Akses web bergantung pada koneksi internet dan dukungan TLS dalam EMT. Status bukan nol
+% menunjukkan kesalahan.
+>{webstatus,webresult}=errorlevel("readversion()"); webstatus, webresult,
+% * Masukan dan Keluaran Variabel
+% 
+% Variabel dapat ditulis dalam bentuk definisi Euler ke dalam berkas atau pada baris perintah.
+>writevar(pi,"mypi");
+% Sebagai percobaan, kita membuat berkas Euler dalam direktori kerja EMT.
+>file="EMT4Statistika_demo_test.e"; ...
+>writevar(random(2,2),"M",file); ...
+>printfile(file,3)
+% Sekarang berkas dapat dimuat. Berkas tersebut akan mendefinisikan matriks M.
+>load(file); show M,
+% Sebagai tambahan, jika writevar() digunakan pada variabel, fungsi ini akan mencetak definisi
+% variabel beserta namanya.
+>writevar(M); writevar(inch$)
+% Kita juga dapat membuka berkas baru atau menambahkan data pada berkas yang sudah ada. Dalam
+% contoh ini, data ditambahkan pada berkas yang telah dibuat sebelumnya.
+>open(file,"a"); ...
+>writevar(random(2,2),"M1"); ...
+>writevar(random(3,1),"M2"); ...
+>close();
+>load(file); show M1; show M2;
+% Untuk menghapus berkas, gunakan fileremove().
+>fileremove(file);
+% Vektor baris dalam berkas tidak memerlukan koma jika setiap bilangan berada pada baris baru.
+% Mari buat berkas semacam itu dengan menulis setiap baris satu per satu menggunakan writeln().
+>open(file,"w"); writeln("M = ["); ...
+>for i=1 to 5; writeln(""+random()); end; ...
+>writeln("];"); close(); ...
+>printfile(file)
+>load(file); M
+>
+
+% * LATIHAN TAMBAHAN STATISTIKA DENGAN EMT
+% Sembilan latihan berikut disusun berdasarkan topik tugas. Uraian teori ditulis secara mandiri;
+% buku khusus dari dosen tidak digunakan karena tidak tersedia. Referensi teknis: dokumentasi
+% EMT (https://eumat.sourceforge.net/reference/statistics.html) dan contoh pada notebook ini.
+% Jalankan secara berurutan. Semua perintah tambahan menggunakan kernel numerik Euler.
+% Simpan notebook dan berkas pendukung dalam folder yang sama. Nama variabel st... digunakan
+% untuk mengurangi benturan dengan contoh sebelumnya. Berkas keluaran latihan boleh ditimpa
+% saat latihan dijalankan ulang.
+>maximamode off
+>changedir(home());
+>load over statistics;
+>longformat;
+% * Latihan 1 - Penyimpanan data dalam matriks
+% (1) Uraian materi (teori)
+% Matriks data berukuran n x p memuat n observasi pada baris dan p variabel pada kolom.
+% Rata-rata aritmetika adalah jumlah seluruh nilai dibagi banyaknya nilai. Rata-rata per baris
+% menggambarkan prestasi setiap mahasiswa, sedangkan rata-rata per kolom menggambarkan mata kuliah.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% Lima mahasiswa A, B, C, D, E memiliki nilai Kalkulus, Geometri, dan Statistika sebagai berikut.
+% a. Simpan dalam matriks; b. tentukan ukuran; c. tampilkan nilai C; d. tampilkan nilai Statistika;
+% e. hitung rata-rata per mahasiswa dan mata kuliah; f. tambahkan kolom rata-rata.
+>stNilaiM=[80,75,85;75,80,78;90,85,92;70,78,74;85,88,90];
+>stNamaM=["A","B","C","D","E"]; stMK=["Kalkulus","Geometri","Statistika"];
+>writetable(stNilaiM,labc=stMK,labr=stNamaM)
+>size(stNilaiM)
+>stNilaiM[3]
+>stNilaiM[,3]
+>stRBaris=mean(stNilaiM); stRKolom=mean(stNilaiM')';
+>writetable(stRBaris,labr=stNamaM,labc=["Rata-rata"])
+>writetable(stRKolom,labc=stMK)
+>writetable(stNilaiM|stRBaris,labc=stMK|["Rata-rata"],labr=stNamaM)
+% (3) Penjelasan hasil penyelesaian
+% Matriks berukuran 5 x 3. Nilai C adalah 90, 85, 92. Nilai Statistika adalah 85, 78, 92, 74, 90.
+% Rata-rata mahasiswa A sampai E berturut-turut 80; 77,6667; 89; 74; 87,6667.
+% Rata-rata Kalkulus, Geometri, Statistika berturut-turut 80; 81,2; 83,8. Mahasiswa C memiliki
+% rata-rata tertinggi. Matriks dengan kolom rata-rata memiliki ukuran 5 x 4.
+% * Latihan 2 - Simulasi data acak
+% (1) Uraian materi (teori)
+% Distribusi uniform diskret memberi peluang yang sama pada setiap hasil. Distribusi normal
+% memiliki parameter rata-rata mu dan simpangan baku sigma. Untuk X~Binomial(n,p), E(X)=np
+% dan Var(X)=np(1-p). Distribusi eksponensial dengan rata-rata mu mempunyai peluang ekor
+% P(X>t)=exp(-t/mu). Frekuensi relatif merupakan perkiraan peluang berdasarkan sampel.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% a. Lempar dadu 6000 kali, ulangi tiga kali; bandingkan frekuensi dengan peluang 1/6.
+>stDadu=intrandom(3,6000,6); stFDadu=[];
+>for stI=1 to 3; stFDadu=stFDadu _ getmultiplicities(1:6,stDadu[stI]); end;
+>writetable(stFDadu,labc=1:6,labr=1:3)
+>writetable(stFDadu/6000,labc=1:6,labr=1:3,dc=5,>fixed)
+>columnsplot(stFDadu[1],lab=1:6); ygrid(1000,color=red):
+% b. Tiga simulasi normal, masing-masing 1000 data dengan mu=75 dan sigma=10.
+>stNormal=75+10*normal(3,1000);
+>writetable(mean(stNormal)|dev(stNormal),labc=["Rata-rata","Simpangan baku"],labr=1:3)
+>plot2d(stNormal[1],distribution=20,style="/"); plot2d("qnormal(x,75,10)",>add,color=red):
+>plot2d(stNormal[2],distribution=20,style="/"); plot2d("qnormal(x,75,10)",>add,color=red):
+>plot2d(stNormal[3],distribution=20,style="/"); plot2d("qnormal(x,75,10)",>add,color=red):
+% c. Tiga simulasi binomial, masing-masing 1000 percobaan, n=20 dan p=0,6.
+% Setiap baris matriks uniform adalah 20 percobaan Bernoulli; jumlah keberhasilan adalah binomial.
+>stBin=[]; for stI=1 to 3; stBin=stBin _ (sum(random(1000,20)<0.6)'); end;
+>writetable(mean(stBin)|dev(stBin)^2,labc=["Rata-rata","Varians sampel"],labr=1:3)
+>20*0.6, 20*0.6*0.4,
+% d. Tiga simulasi eksponensial masing-masing 1000 waktu tunggu dengan rata-rata 5 menit.
+% Metode transformasi invers: X=-5*ln(1-U), dengan U uniform pada [0,1).
+>stEks=-5*log(1-random(3,1000));
+>writetable(mean(stEks)|mean(stEks>10),labc=["Rata-rata","Proporsi > 10"],labr=1:3)
+>exp(-10/5)
+% (3) Penjelasan hasil penyelesaian
+% Dadu ideal memiliki frekuensi harapan 1000 per mata dadu. Hasil tiga simulasi tidak identik
+% karena variasi acak. Histogram normal berfluktuasi di sekitar kurva teoretis; rata-rata dan
+% simpangan baku mendekati 75 dan 10. Binomial mendekati rata-rata 12 dan varians 4,8.
+% Proporsi waktu tunggu melebihi 10 menit mendekati exp(-2)=0,135335 atau 13,53 persen.
+% Tekan Enter lagi pada pembentukan sampel, lalu jalankan tabel dan grafik setelahnya untuk
+% membandingkan hasil baru. Tidak ada satu hasil numerik tetap untuk simulasi acak.
+% * Latihan 3 - Membaca data dari berkas
+% (1) Uraian materi (teori)
+% Berkas teks dapat memuat data dipisahkan spasi; CSV menggunakan koma. Kolom kategori
+% dapat dikodekan dengan token numerik. Untuk analisis, data harus dibaca sesuai pemisah,
+% judul kolom, jenis variabel, dan urutan observasi. Harga historis bukan harga saat ini.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% a. Baca table1.dat; tampilkan judul kolom dan lima baris pertama; hitung rata-rata usia
+% mahasiswa, ibu, ayah, selisih usia ayah dan ibu, serta jumlah mahasiswa per jenis kelamin.
+>{stUmur,stHdUmur}=readtable("table1.dat",tok2:=["m","f"]);
+>stHdUmur
+>writetable(stUmur[1:5],labc=stHdUmur,tok2:=["m","f"])
+>mean(stUmur[,3:5]')'
+>mean((stUmur[,5]-stUmur[,4])')
+>stJk=getmultiplicities(1:2,stUmur[,2]'); writetable(stJk,labc=["Laki-laki","Perempuan"])
+% b. Baca GOOG.csv. Kolom tanggal disimpan sebagai nilai tanggal Euler; judul Adj Close
+% mengandung spasi, sehingga pemisah kolom ditentukan secara eksplisit sebagai koma.
+>{stSaham,stHdSaham}=readtable("GOOG.csv",separator=",",date=1);
+>stHdSaham
+>writetable(stSaham[1:5],labc=stHdSaham,date=1)
+>stClose=stSaham[,5]'; min(stClose), max(stClose), mean(stClose),
+>{stDate,stUrut}=sort(stSaham[,1]');
+>plot2d(1:cols(stClose),stClose[stUrut],xl="Urutan minggu",yl="Harga penutupan",title="GOOG - harga historis"):
+% (3) Penjelasan hasil penyelesaian
+% table1.dat berisi 20 responden. Rata-rata usia mahasiswa 24,95 tahun, ibu 53 tahun, ayah
+% 56,65 tahun; rata-rata selisih ayah dan ibu 3,65 tahun. Ada 11 laki-laki dan 9 perempuan.
+% GOOG.csv memuat 53 observasi. Harga penutupan minimum 1072,319946, maksimum 1644,410034,
+% dan rata-rata sekitar 1414,678296. Grafik mengikuti urutan waktu, bukan prediksi harga.
+% * Latihan 4 - Membaca data dari Internet
+% (1) Uraian materi (teori)
+% Dataset Iris mempunyai 150 observasi, empat pengukuran numerik dalam cm dan satu variabel
+% kategori spesies. Data publik dapat dibaca melalui URL. Diagram pencar membantu mengamati
+% hubungan dua variabel; korelasi tidak membuktikan hubungan sebab-akibat.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% a. Unduh CSV Iris dari repositori seaborn-data dengan urlopen dan urlgetline. Jika akses
+% HTTPS gagal, gunakan berkas latihan_iris_cadangan.csv yang disertakan (salinan data Iris
+% dari scikit-learn dengan nama kolom disesuaikan). Simpan berkas cadangan di folder notebook.
+% Sumber URL: https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv
+>function stUnduhIris () ...
+$urlopen("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv");
+$h=urlgetline();
+$if h!="sepal_length,sepal_width,petal_length,petal_width,species" then
+$  urlclose(); return 0;
+$endif;
+$open("latihan_iris_internet.csv","w"); writeln(h); n=0;
+$repeat
+$  until urleof();
+$  s=urlgetline();
+$  if length(strtokens(s,","))==5 then writeln(s); n=n+1; endif;
+$end;
+$close(); urlclose(); return n;
+$endfunction
+>{stWebErr,stWebN}=errorlevel("stUnduhIris()"); stWebErr, stWebN,
+>stIrisFile="latihan_iris_cadangan.csv";
+>if stWebErr==0 then if stWebN==150 then stIrisFile="latihan_iris_internet.csv"; endif; endif;
+>stIrisFile
+% b. Tampilkan lima baris pertama; c. jumlah observasi dan variabel; d. rata-rata panjang dan
+% lebar sepal; e. gambar diagram pencar panjang sepal terhadap panjang petal.
+>{stIris,stIrisHd,stIrisTok}=readtable(stIrisFile,separator=",",ctok=[5]);
+>writetable(stIris[1:5],labc=stIrisHd,ctok=[5],tok=stIrisTok)
+>size(stIris)
+>mean(stIris[,1]'), mean(stIris[,2]'),
+>plot2d(stIris[,1]',stIris[,3]',>points,style="o",xl="Panjang sepal (cm)",yl="Panjang petal (cm)"):
+>correl(stIris[,1]',stIris[,3]')
+% (3) Penjelasan hasil penyelesaian
+% Data Iris standar berukuran 150 x 5. Rata-rata panjang sepal sekitar 5,8433 cm dan lebar
+% sepal sekitar 3,0573 cm. Panjang sepal dan petal memiliki korelasi positif kuat, sekitar 0,872.
+% Apabila stIrisFile menunjukkan berkas cadangan, analisis dilakukan pada data lokal; pengambilan
+% langsung dari Internet belum berhasil dan perlu dicoba ulang saat koneksi tersedia.
+% * Latihan 5 - Statistika deskriptif
+% (1) Uraian materi (teori)
+% Frekuensi adalah banyaknya kemunculan nilai. Frekuensi relatif = frekuensi/n; frekuensi
+% kumulatif adalah penjumlahan frekuensi sampai nilai tertentu. Mean = sum(x)/n; median
+% adalah nilai tengah data terurut; modus adalah nilai dengan frekuensi terbesar.
+% Varians sampel = sum((x-mean)^2)/(n-1), simpangan baku = akar varians. Q1 dan Q3 diambil
+% sebagai median separuh bawah dan atas (untuk n genap). IQR=Q3-Q1, jangkauan=max-min,
+% CV=100*s/mean untuk data dengan rata-rata positif. Pencilan berada di luar Q1-1,5 IQR
+% hingga Q3+1,5 IQR. Konvensi kuartil dapat berbeda antar perangkat lunak.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% Diketahui nilai ujian 20 mahasiswa berikut. Hitung frekuensi, frekuensi relatif dan kumulatif,
+% rata-rata, median, modus, varians dan simpangan baku sampel, kuartil, jangkauan, IQR, CV,
+% dan pencilan berdasarkan aturan 1,5 IQR.
+>stX=[65,70,75,80,85,90,75,80,85,95,60,70,80,85,90,75,65,85,90,100];
+>stN=cols(stX); stU=unique(stX); stF=getmultiplicities(stU,stX);
+>stTabelF=stU'|stF'|(stF/stN)'|cumsum(stF)'|cumsum(stF/stN)';
+>writetable(stTabelF,labc=["Nilai","Frekuensi","Relatif","Kumulatif","Rel. kum."],dc=4,>fixed)
+>stMean=mean(stX); stMed=median(stX); stMode=stU[nonzeros(stF==max(stF))];
+>stMean, stMed, stMode,
+>stVar=sum((stX-stMean)^2)/(stN-1); stSD=sqrt(stVar); stVar, stSD,
+>stXs=sort(stX); stQ1=median(stXs[1:10]); stQ2=stMed; stQ3=median(stXs[11:20]);
+>stQ1, stQ2, stQ3,
+>stRange=max(stX)-min(stX); stIQR=stQ3-stQ1; stCV=100*stSD/stMean;
+>stRange, stIQR, stCV,
+>stLo=stQ1-1.5*stIQR; stHi=stQ3+1.5*stIQR; stLo, stHi,
+>stOut=nonzeros((stX<stLo)||(stX>stHi)); cols(stOut)
+% (3) Penjelasan hasil penyelesaian
+% Rata-rata dan median 80, modus 85 (4 kali), varians sampel 113,157895, simpangan baku
+% 10,637570, Q1=72,5, Q2=80, Q3=87,5. Jangkauan 40, IQR 15, CV sekitar 13,297 persen.
+% Batas pencilan 50 dan 110; tidak ada pencilan. Frekuensi relatif berjumlah 1, sedangkan
+% frekuensi kumulatif terakhir 20. Mean dan median sama, tetapi tidak menjamin distribusi normal.
+% * Latihan 6 - Visualisasi statistika
+% (1) Uraian materi (teori)
+% Diagram kotak merangkum kuartil, median, kumis dan pencilan; diagram batang membandingkan
+% kategori, diagram lingkaran menunjukkan proporsi, diagram bintang membandingkan indikator,
+% diagram impuls menunjukkan besaran di posisi diskret, histogram menunjukkan frekuensi
+% dalam interval. PDF menunjukkan kerapatan, sedangkan CDF menunjukkan P(X<=x). Diagram titik
+% memperlihatkan observasi, grafik garis menghubungkan urutan, dan regresi linear menaksir
+% hubungan y=a+bx dengan kuadrat terkecil. Korelasi Pearson r mengukur kekuatan hubungan
+% linear; R^2 mengukur bagian variasi y yang diterangkan model linear dengan intersep.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% a. Diagram kotak nilai ujian Latihan 5.
+>boxplot(stX,["Nilai ujian"]):
+% Median berada pada 80 dan tidak ada pencilan menurut batas 1,5 IQR.
+% b. Diagram batang jumlah mahasiswa lima program studi: 40,35,50,25,30.
+>stProdi=["Prodi A","Prodi B","Prodi C","Prodi D","Prodi E"]; stJml=[40,35,50,25,30];
+>columnsplot(stJml,lab=stProdi,color=blue):
+% Prodi C paling banyak (50), Prodi D paling sedikit (25).
+% c. Diagram lingkaran data yang sama.
+>100*stJml/sum(stJml)
+>piechart(stJml,lab=stProdi,color=[red,green,blue,yellow,lightgray]):
+% Prodi C menyumbang 27,78 persen dari total 180 mahasiswa.
+% d. Diagram bintang enam kompetensi dengan skor 80,75,90,85,70,95.
+>stKom=[80,75,90,85,70,95]; starplot(stKom,lab=["K1","K2","K3","K4","K5","K6"],>rays):
+% K6 memperoleh skor tertinggi dan K5 terendah.
+% e. Diagram impuls pengunjung tujuh hari: 25,40,35,50,45,60,70.
+>stVisit=[25,40,35,50,45,60,70]; plot2d(makeimpulse(1:7,stVisit),>bar,xl="Hari",yl="Pengunjung"):
+% Hari ketujuh paling ramai, hari pertama paling sepi.
+% f. Histogram nilai ujian dengan kelas lebar 10, tepi 55 sampai 105.
+>stEdges=55:10:105; stHF=getfrequencies(stX,stEdges); stHF,
+>plot2d(stEdges,stHF,>bar,xl="Nilai",yl="Frekuensi",title="Histogram nilai ujian"):
+% Kelas [85,95) memiliki frekuensi 7; kelas [75,85) memiliki frekuensi 6.
+% g. PDF distribusi normal dengan rata-rata 75 dan simpangan baku 10.
+>plot2d("qnormal(x,75,10)",35,115,xl="Nilai",yl="Kerapatan",title="PDF Normal"):
+% Kurva simetris dan memuncak pada 75; luas total di bawah kurva adalah 1.
+% h. CDF distribusi normal yang sama.
+>plot2d("normaldis(x,75,10)",35,115,xl="Nilai",yl="Probabilitas kumulatif",title="CDF Normal"):
+>normaldis(75,75,10)
+% Kurva meningkat dari mendekati 0 menuju 1; pada x=75, probabilitas kumulatif 0,5.
+% i. Diagram titik dengan susunan bertingkat untuk menampilkan pengulangan nilai.
+>stDotX=[]; stDotY=[]; ...
+>for stI=1 to cols(stU); stDotX=stDotX|(ones(1,stF[stI])*stU[stI]); stDotY=stDotY|(1:stF[stI]); end;
+>plot2d(stDotX,stDotY,>points,style="o",a=55,b=105,c=0,d=5,xl="Nilai",yl="Tingkat frekuensi"):
+% Nilai 85 memiliki tumpukan empat titik, tertinggi dibandingkan nilai lain.
+% j. Diagram garis jumlah pengunjung tujuh hari.
+>statplot(1:7,stVisit,"b",xl="Hari",yl="Pengunjung"):
+% Jumlah pengunjung cenderung meningkat, dengan penurunan pada hari 3 dan 5.
+% k. Regresi linear waktu belajar 1 sampai 8 jam dengan nilai 55,60,68,70,78,85,87,95.
+>stJam=1:8; stY=[55,60,68,70,78,85,87,95]; stReg=polyfit(stJam,stY,1); stReg,
+>stR=correl(stJam,stY); stR2=stR^2; stR, stR2,
+>plot2d(stJam,stY,>points,style="o",xl="Waktu belajar (jam)",yl="Nilai ujian"); ...
+>plot2d("evalpoly(x,stReg)",1,8,>add,color=red,thickness=2):
+% (3) Penjelasan hasil penyelesaian
+% Penjelasan setiap grafik ditulis langsung setelah perintah terkait. Regresi menghasilkan
+% y=49,357143+5,642857x, r=0,994754 dan R^2 sekitar 0,989535. Kenaikan satu jam berkaitan
+% dengan kenaikan nilai taksiran sekitar 5,64 poin. Hubungan linear sangat kuat pada sampel,
+% tetapi bukan bukti sebab-akibat dan tidak boleh diekstrapolasi sembarangan.
+% * Latihan 7 - Menampilkan tabel data frame
+% (1) Uraian materi (teori)
+% Data frame menyimpan beberapa variabel dengan tipe berbeda pada observasi yang sama.
+% Dalam EMT, tabel campuran dapat direpresentasikan sebagai koleksi matriks numerik,
+% judul kolom dan token kategori, lalu ditampilkan dengan writetable. Pemfilteran memilih
+% baris yang memenuhi syarat, pengurutan mengubah urutan baris, dan pengelompokan merangkum
+% data sesuai kategori.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% Data enam mahasiswa: Andi L 20 3,50; Budi L 21 3,25; Citra P 19 3,80;
+% Dewi P 20 3,65; Eka L 22 3,40; Fitri P 21 3,90.
+% a-b. Bentuk dan tampilkan data frame dengan kolom nama, jenis kelamin, usia dan IPK.
+>stNama=["Andi","Budi","Citra","Dewi","Eka","Fitri"]; stGender=["L","P"];
+>stDF=[1,1,20,3.50;2,1,21,3.25;3,2,19,3.80;4,2,20,3.65;5,1,22,3.40;6,2,21,3.90];
+>stHead=["Nama","Jenis kelamin","Usia","IPK"]; stFrame={{stDF,stHead}};
+>writetable(stFrame,tok1:=stNama,tok2:=stGender,wc=12,dc=2,>fixed)
+% c. Pilih mahasiswa dengan IPK lebih dari 3,50 (bukan lebih dari atau sama dengan).
+>stFilter=nonzeros(stDF[,4]'>3.50);
+>writetable(stDF[stFilter],labc=stHead,tok1:=stNama,tok2:=stGender,dc=2,>fixed)
+% d. Urutkan IPK secara menurun.
+>{stSortIPK,stIdx}=sort(-stDF[,4]');
+>writetable(stDF[stIdx],labc=stHead,tok1:=stNama,tok2:=stGender,dc=2,>fixed)
+% e. Rata-rata IPK berdasarkan jenis kelamin.
+>stIPK=stDF[,4]'; stJK=stDF[,2]';
+>mean(stIPK[nonzeros(stJK==1)]), mean(stIPK[nonzeros(stJK==2)]),
+% f. Tambahkan kategori prestasi: IPK minimal 3,50 adalah Tinggi, sisanya Sedang.
+>stKategori=1+(stDF[,4]>=3.50); stDF2=stDF|stKategori;
+>stFrame2={{stDF2,stHead|["Prestasi"]}};
+>writetable(stFrame2,tok1:=stNama,tok2:=stGender,tok5:=["Sedang","Tinggi"],wc=12,dc=2,>fixed)
+% (3) Penjelasan hasil penyelesaian
+% IPK >3,50 dimiliki Citra, Dewi dan Fitri. Urutan menurun: Fitri, Citra, Dewi, Andi,
+% Eka, Budi. Rata-rata IPK L sekitar 3,3833 dan P sekitar 3,7833. Andi, Citra, Dewi, Fitri
+% masuk kategori Tinggi. Budi dan Eka masuk kategori Sedang. Perbandingan ini hanya
+% mendeskripsikan enam mahasiswa, bukan kesimpulan inferensial tentang populasi.
+% * Latihan 8 - Uji statistika
+% (1) Uraian materi (teori)
+% Pengujian hipotesis menggunakan H0, H1, statistik uji dan p-value. Pada taraf alfa 0,05,
+% H0 ditolak jika p-value <0,05. Jika tidak, H0 gagal ditolak (bukan terbukti benar).
+% Uji t memerlukan observasi independen (atau pasangan independen pada uji berpasangan),
+% dengan asumsi normalitas yang relevan terutama untuk sampel kecil. Uji Welch tidak
+% mensyaratkan kesamaan varians. Uji chi-kuadrat independensi menggunakan frekuensi harapan
+% berdasarkan total baris dan kolom. Uji Pearson memerlukan hubungan linear serta asumsi
+% inferensial yang sesuai, termasuk tidak adanya pencilan ekstrem.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+>stAlpha=0.05;
+% a. Uji t satu sampel. Data 78,82,75,80,77,85,79,81,76,83. H0: mu=75; H1: mu!=75.
+>stA=[78,82,75,80,77,85,79,81,76,83]; stNA=cols(stA);
+>stTA=(mean(stA)-75)/(dev(stA)/sqrt(stNA)); stDFA=stNA-1;
+>stPA=2*(1-tdis(abs(stTA),stDFA)); stTA, stDFA, stPA,
+% b. Uji Welch dua sampel independen. H0: muA=muB; H1: muA!=muB.
+% Metode A: 75,80,78,85,82,79,88,84; metode B: 70,72,75,78,74,76,80,73.
+>stB1=[75,80,78,85,82,79,88,84]; stB2=[70,72,75,78,74,76,80,73];
+>stN1=cols(stB1); stN2=cols(stB2); stV1=dev(stB1)^2/stN1; stV2=dev(stB2)^2/stN2;
+>stTB=(mean(stB1)-mean(stB2))/sqrt(stV1+stV2);
+>stDFB=(stV1+stV2)^2/(stV1^2/(stN1-1)+stV2^2/(stN2-1));
+% Derajat bebas Welch tidak bulat. tdis pada EMT menerima derajat bebas bulat; agar
+% tidak membulatkan, gunakan integral distribusi t setelah substitusi t=sqrt(nu)*tan(theta).
+% p dua sisi = integral cos(theta)^(nu-1) dari atan(|t|/sqrt(nu)) sampai pi/2 dibagi integral
+% fungsi yang sama dari 0 sampai pi/2. Parameter nu diteruskan pada koleksi pemanggilan.
+>stWelchFun={{"cos(x)^(nu-1)",nu=stDFB}};
+>stPB=integrate(stWelchFun,atan(abs(stTB)/sqrt(stDFB)),pi/2)/integrate(stWelchFun,0,pi/2);
+>stTB, stDFB, stPB,
+% c. Uji t berpasangan satu sisi: H0: mu(sel. sesudah-sebelum)<=0; H1: mu(sel.)>0.
+>stPre=[60,65,70,68,72,75,66,70]; stPost=[70,75,78,80,85,82,76,79];
+>stD=stPost-stPre; stND=cols(stD); stTC=mean(stD)/(dev(stD)/sqrt(stND));
+>stDFC=stND-1; stPC=1-tdis(stTC,stDFC); mean(stD), stTC, stDFC, stPC,
+% d. Uji chi-kuadrat independensi jenis kelamin dan preferensi daring/luring.
+% H0: kedua variabel independen; H1: kedua variabel tidak independen.
+>stObs=[30,20;15,35];
+% Bentuk frekuensi harapan melalui fungsi EMT agar orientasi baris dan kolom tepat.
+>stExpected=expectedtable(stObs); writetable(stExpected,labc=["Daring","Luring"],labr=["L","P"])
+>stChi=sum(flatten((stObs-stExpected)^2/stExpected)); stDFChi=(rows(stObs)-1)*(cols(stObs)-1);
+>stPChi=chicdis(stChi,stDFChi); stChi, stDFChi, stPChi,
+% e. Uji korelasi Pearson waktu belajar dan nilai pada Latihan 6.
+% H0: rho=0; H1: rho!=0. t=r*sqrt((n-2)/(1-r^2)).
+>stNr=cols(stJam); stTr=stR*sqrt((stNr-2)/(1-stR^2)); stDFr=stNr-2;
+>stPr=2*(1-tdis(abs(stTr),stDFr)); stTr, stDFr, stPr,
+% Tabel ringkasan: 1=t satu sampel, 2=Welch, 3=t berpasangan, 4=chi-kuadrat, 5=Pearson.
+>stPV=[stPA,stPB,stPC,stPChi,stPr];
+>stUji=[stTA,stTB,stTC,stChi,stTr]'|[stDFA,stDFB,stDFC,stDFChi,stDFr]'|stPV'|(stPV'<stAlpha);
+>writetable(stUji,labc=["Statistik uji","Derajat bebas","p-value","Tolak H0"],labr=["t satu sampel","Welch","Berpasangan","Chi-kuadrat","Pearson"],wc=15)
+% (3) Penjelasan hasil penyelesaian
+% a. t=4,539867; df=9; p sekitar 0,001406. Tolak H0: rata-rata nilai berbeda dari 75.
+% b. t=3,528855; df=13,143816; p sekitar 0,003646. Tolak H0: rata-rata metode A dan B
+% berbeda signifikan; pada sampel ini metode A lebih tinggi. Uji yang digunakan adalah Welch.
+% c. t=14,254661; df=7; p sekitar 0,000000994 (satu sisi). Tolak H0: terdapat bukti
+% peningkatan nilai sesudah pelatihan pada sampel berpasangan.
+% d. Chi-kuadrat=9,090909; df=1; p sekitar 0,002569 (Pearson tanpa koreksi kontinuitas).
+% Tolak H0: terdapat hubungan jenis kelamin dan preferensi pada data survei.
+% e. r=0,994754; p sekitar 0,000000360. Tolak H0: terdapat korelasi linear positif signifikan.
+% Semua kesimpulan bergantung pada asumsi uji dan representativitas sampel.
+% * Latihan 9 - Menyimpan data dan hasil analisis
+% (1) Uraian materi (teori)
+% Data dan hasil analisis dapat disimpan dalam berkas teks, CSV, DAT, serta grafik PNG.
+% Pemeriksaan pembacaan ulang penting untuk memastikan jumlah baris, kolom dan nilai tetap
+% konsisten. Gunakan nama berkas khusus latihan agar berkas sumber tidak berubah.
+% (2) Penyelesaian masalah/soal menggunakan EMT
+% a. Simpan nilai mentah dalam CSV, satu kolom dengan judul.
+>writetable(stX',labc=["Nilai"],file="latihan_nilai.csv",separator=",",dc=0,>fixed)
+% b. Simpan tabel distribusi frekuensi dalam DAT dengan ketelitian cukup.
+>stFHd=["Nilai","Frek","Relatif","Kumulatif","RelKum"];
+>writetable(stTabelF,labc=stFHd,file="latihan_frekuensi.dat",wc=14,dc=6,>fixed)
+% c. Simpan ringkasan statistika deskriptif dalam TXT.
+>stRingkas=[stN,stMean,stMed,stMode[1],stVar,stSD,stQ1,stQ2,stQ3,stRange,stIQR,stCV,cols(stOut)]';
+>stRingkasLab=["N","Mean","Median","Modus","Varians","Simpangan_baku","Q1","Q2","Q3","Jangkauan","IQR","CV_persen","Pencilan"];
+>writetable(stRingkas,labr=stRingkasLab,labc=["Hasil"],file="latihan_hasil.txt",wc=18,dc=6,>fixed)
+% d. Simpan histogram sebagai PNG.
+>plot2d(stEdges,stHF,>bar,xl="Nilai",yl="Frekuensi",title="Histogram nilai ujian"):
+>savepng("latihan_histogram.png");
+% e. Baca kembali CSV dan DAT.
+>{stReadX,stReadXHd}=readtable("latihan_nilai.csv",separator=",");
+>{stReadF,stReadFHd}=readtable("latihan_frekuensi.dat");
+>writetable(stReadX,labc=stReadXHd)
+>writetable(stReadF,labc=stReadFHd)
+% f. Verifikasi ukuran dan selisih nilai dengan toleransi pembulatan 10^(-6).
+>size(stReadX), size(stReadF),
+>max(abs(flatten(stReadX-stX'))), max(abs(flatten(stReadF-stTabelF))),
+>max(abs(flatten(stReadX-stX')))<1e-6, max(abs(flatten(stReadF-stTabelF)))<1e-6,
+% (3) Penjelasan hasil penyelesaian
+% Berkas CSV berisi 20 nilai, DAT berisi 9 baris frekuensi, TXT berisi ringkasan statistika,
+% dan PNG berisi histogram. Hasil pembacaan ulang seharusnya berukuran 20 x 1 dan 9 x 5.
+% Selisih maksimum harus lebih kecil dari 10^(-6). Nilai 1 pada pemeriksaan terakhir
+% menunjukkan syarat terpenuhi. Empat berkas tersebut dihasilkan saat perintah dijalankan.
+% * Akhir latihan tambahan
+% Referensi teknis: Euler Math Toolbox, Statistics with Euler Math Toolbox; Elementary File
+% Input and Output; Plot Functions. https://eumat.sourceforge.net/reference/index.html
+% Data Iris: https://github.com/mwaskom/seaborn-data/blob/master/iris.csv
+% Data cadangan: scikit-learn, load_iris (dataset Iris klasik; nama kolom disesuaikan).
+% Buku Statistika yang disediakan dosen belum dapat diakses, sehingga tidak diklaim sebagai
+% sumber latihan atau uraian teori. Soal tambahan disusun sendiri berdasarkan topik tugas.

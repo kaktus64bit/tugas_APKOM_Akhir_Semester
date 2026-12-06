@@ -1,0 +1,2179 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>25030630087_EMT4Plot3D_Latihan_1-15_fixed</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">25030630087_EMT4Plot3D_Latihan_1-15_fixed</h1>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<h1 class="comment"><a name="Menggambar_Plot_3D_dengan_EMT">Menggambar Plot 3D dengan EMT</a></h1>
+<pre class="comment">This is an introduction to 3D plots in Euler. We need a 3D plot to visualize a function of two variables.
+
+Euler draws such functions using a sorting algorithm to hide parts in the background. In general, Euler uses a central
+projection. The default is from the positive x-y quadrant towards the origin x=y=z=0, but angle=0° looks from into the
+direction of the y-axis. The view angle and height can be changed.
+
+Euler can plot
+
+- surfaces with shading and level lines or level ranges,
+- clouds of points,
+- parametric curves,
+- implicit surfaces.
+
+A 3D plot of a function uses plot3d. The easiest way is to plot an expression in x and y. The parameter r set the range
+of the plot around (0,0).
+</pre>
+<pre class="prompt">&gt;aspect(1.5); plot3d("x^2+sin(y)",-5,5,0,6*pi):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-001.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("x^2+x*sin(y)",-5,5,0,6*pi):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-002.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Silakan lakukan modifikasi agar gambar "talang bergelombang" tersebut tidak lurus melainkan melengkung/melingkar, baik
+melingkar secara mendatar maupun melingkar turun/naik (seperti papan peluncur pada kolam renang. Temukan rumusnya.
+</pre>
+<h1 class="comment"><a name="Functions_of_two_Variables">Functions of two Variables</a></h1>
+<pre class="comment">For the graph of a function, use
+
+- a simple expression in x and y,
+- the name of a function of two variablesl
+- or data matrices.
+
+The default is a filled wire grid with different colors on both sides. Note that the default number of grid intervals is
+10, but the plot uses the default number of 40x40 rectangles to construct the surface. This can be changed.
+
+- n=40, n=[40,40]: number of grid lines in each direction
+- grid=10, grid=[10,10]: number of grid lines in each direction.
+
+We use the default n=40 and grid=10.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2"):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-003.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">User interaction is possible with the &gt;user parameter. The user can press the following keys.
+
+- left,right,up,down: turn the viewing angle
+- +,-: zoom in or out
+- a: produce an anaglyph (see below)
+- l: toggle turning the light source (see below)
+- space: reset to default
+- return: end interaction
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-x^2+y^2)",&gt;user, ...
+   title="Turn with the vector keys (press return to finish)"):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-004.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The plot range for functions can be specified with
+
+- a,b: the x-range
+- c,d: the y-range
+- r: a symmetric square around (0,0).
+- n: number of subintervals for the plot.
+
+There are some parameters to scale the function or change the look of the graph.
+
+fscale: scales to function values (default is &lt;fscale).
+scale: number or 1x2 vector to scale into x- and y-direction.
+frame: type of frame (default 1).
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-(x^2+y^2)/5)",r=10,n=80,fscale=4,scale=1.2,frame=3,&gt;user):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-005.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The view can be changed in many different ways.
+
+- distance: the viewing distance to the plot.
+- zoom: the zoom value.
+- angle: the angle to the negative y-axis in radians.
+- height: the height of the view in radians.
+
+The default values can be inspected or changed with the function view(). It returns the parameters in the order above.
+</pre>
+<pre class="prompt">&gt;view
+</pre>
+<pre class="output">[5,  2.6,  2,  0.4]
+</pre>
+<pre class="comment">A closer distance needs less zoom. The effect is more like a wide
+angle lens.
+
+In the following example, angle=0 and height=0 look from the negative
+y-axis. The axis labels for y are hidden in this case.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y",distance=3,zoom=1,angle=pi/2,height=0):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-006.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The plot looks always to the center of the plot cube. You can move the center with the center parameter.
+</pre>
+<pre class="prompt">&gt;plot3d("x^4+y^2",a=0,b=1,c=-1,d=1,angle=-20°,height=20°, ...
+   center=[0.4,0,0],zoom=5):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-007.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The plot is scaled to fit into a unit cube for viewing. So there is no need to change the distance or zoom depending on
+the size of the plot. The labels refer to the actual size, however.
+
+If you turn this off with scale=false, you need to take care, that the plot still fits into the plotting window, by
+changing the viewing distance or zoom, and moving the center.
+</pre>
+<pre class="prompt">&gt;plot3d("5*exp(-x^2-y^2)",r=2,&lt;fscale,&lt;scale,distance=13,height=50°, ...
+   center=[0,0,-2],frame=3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-008.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">A polar plot is also available. The parameter polar=true draws a polar plot. The function must still be a function of x and y. The
+parameter "fscale" scales the function with an own scale. Otherwise the function is scaled to fit into a cube.
+</pre>
+<pre class="prompt">&gt;plot3d("1/(x^2+y^2+1)",r=5,&gt;polar, ...
+ fscale=2,&gt;hue,n=100,zoom=4,&gt;contour,color=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-009.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;function f(r) := exp(-r/2)*cos(r); ...
+ plot3d("f(x^2+y^2)",&gt;polar,scale=[1,1,0.4],r=pi,frame=3,zoom=4):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-010.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The parameter rotate rotates a function in x around the x-axis.
+
+- rotate=1: Uses the x-axis
+- rotate=2: Uses the z-axis
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+1",a=-1,b=1,rotate=true,grid=5):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-011.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("x^2+1",a=-1,b=1,rotate=2,grid=5):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-012.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("sqrt(25-x^2)",a=0,b=5,rotate=1):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-013.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("x*sin(x)",a=0,b=6pi,rotate=2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-014.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Here is a plot with three functions.
+</pre>
+<pre class="prompt">&gt;plot3d("x","x^2+y^2","y",r=2,zoom=3.5,frame=3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-015.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Contour_Plots">Contour Plots</a></h1>
+<pre class="comment">For the plot, Euler adds grid lines. Instead it is possible to use level lines and a
+one-color hue or a spectral colored hue. Euler can draw the heights of functions on a
+plot with shading. In all 3D plots Euler can produce red/cyan anaglyphs.
+
+- &gt;hue: Turns on light shading instead of wires.
+- &gt;contour: Plots automatic contour lines on a plot.
+- level=... (or levels): A vector of values for the contour lines.
+
+The default is level="auto", which computes some level lines automatically. As you
+see in the plot, the levels are in fact ranges of levels.
+
+The default style can be changed. For the following contour plot, we use a finer grid
+fo 100x100 points, scale the function and the plot, and use different angle of view.
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-x^2-y^2)",r=2,n=100,level="thin", ...
+  &gt;contour,&gt;spectral,fscale=1,scale=1.1,angle=45°,height=20°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-016.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("exp(x*y)",angle=100°,&gt;contour,color=green):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-017.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The default shading uses a gray color. But a spectral range of colors is also available.
+
+- &gt;spectral: Used the default spectral scheme
+- color=...: Uses special colors or spectral schemes
+
+For the following plot, we use the default spectral scheme and increase the number of points to get a very smooth look.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",&gt;spectral,&gt;contour,n=100):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-018.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Instead of automatic level lines, we can also set values of the level lines. This will produce thin level lines instead
+of ranges of levels.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2-y^2",0,5,0,5,level=-1:0.1:1,color=redgreen):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-019.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">In the following plot, we use two very broad level bands from -0.1 to 1, and from 0.9 to 1. This is entered as a matrix
+with level bounds as columns.
+
+Moreover, we overlay a grid with 10 intervals in each direction.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^3",level=[-0.1,0.9;0,1], ...
+   &gt;spectral,angle=30°,grid=10,contourcolor=gray):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-020.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">In the following example, we plot the set, where
+</pre>
+<pre class="comment">We use a single thin line for the level line.
+</pre>
+<pre class="prompt">&gt;plot3d("x^y-y^x",level=0,a=0,b=6,c=0,d=6,contourcolor=red,n=100):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-021.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">It is possible to show a contour plane below the plot. A color and
+distance to the plot can be specified.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^4",&gt;cp,cpcolor=green,cpdelta=0.2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-022.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Here are a few more styles. We always turn off the frame, and use
+various color schemes for the plot and the grid.
+</pre>
+<pre class="prompt">&gt;figure(2,2); ...
+ expr="y^3-x^2"; ...
+ figure(1);  ...
+   plot3d(expr,&lt;frame,&gt;cp,cpcolor=spectral); ...
+ figure(2);  ...
+   plot3d(expr,&lt;frame,&gt;spectral,grid=10,cp=2); ...
+ figure(3);  ...
+   plot3d(expr,&lt;frame,&gt;contour,color=gray,nc=5,cp=3,cpcolor=greenred); ...
+ figure(4);  ...
+   plot3d(expr,&lt;frame,&gt;hue,grid=10,&gt;transparent,&gt;cp,cpcolor=gray); ...
+ figure(0):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-023.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">There are some other spectral schemes, numbered from 1 to 9. But you can also use the color=value, where value
+
+- spectral: for a range from blue to red
+- white: for a fainter range
+- yellowblue,purplegreen,blueyellow,greenred
+- blueyellow, greenpurple,yellowblue,redgreen
+</pre>
+<pre class="prompt">&gt;figure(3,3); ...
+ for i=1:9;  ...
+   figure(i); plot3d("x^2+y^2",spectral=i,&gt;contour,&gt;cp,&lt;frame,zoom=4);  ...
+ end; ...
+ figure(0):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-024.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The light source can be changed with l and the cursor keys during the user interaction. It can also be set with
+parameters.
+
+- light: a direction for the light
+- amb: ambient light between 0 and 1
+
+Note that the program does not make a difference between the sides of the plot. There are no shadows. For this you would
+need Povray.
+</pre>
+<pre class="prompt">&gt;plot3d("-x^2-y^2", ...
+   hue=true,light=[0,1,1],amb=0,user=true, ...
+   title="Press l and cursor keys (return to exit)"):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-025.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The color parameter changes the color of the surface. The color of the level lines can also be changed.
+</pre>
+<pre class="prompt">&gt;plot3d("-x^2-y^2",color=rgb(0.2,0.2,0),hue=true,frame=false, ...
+   zoom=3,contourcolor=red,level=-2:0.1:1,dl=0.01):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-026.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The color 0 gives a special rainbow effect.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2/(x^2+y^2+1)",color=0,hue=true,grid=10):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-027.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The surface can also be transparent.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",&gt;transparent,grid=10,wirecolor=red):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-028.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Implicit_Plots">Implicit Plots</a></h1>
+<pre class="comment">There are also implicit plots in three dimensions. Euler generates cuts through the objects. The features of plot3d
+include implicit plots. These plots show the zero set of a function in three variables.
+The solutions of
+</pre>
+<pre class="comment">can be visualized in cuts parallel to the x-y-, the x-z- and the y-z-plane.
+
+- implicit=1: cut parallel to the y-z-plane
+- implicit=2: cut parallel to the x-z-plane
+- implicit=4: cut parallel to the x-y-plane
+
+Add these values, if you like. In the example we plot
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^3+z*y-1",r=5,implicit=3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-029.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Parameter c=1 dan d=1 dimasukkan langsung ke fungsi agar tidak berbenturan dengan parameter plot3d.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;function bentukImplisit3D(x,y,z) := ((x^2+y^2-1)^2+(z^2-1)^2)*((y^2+z^2-1)^2+(x^2-1)^2)*((z^2+x^2-1)^2+(y^2-1)^2)-1;
+&gt;plot3d("bentukImplisit3D(x,y,z)",r=2,&lt;frame,implicit=1,&gt;user):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-030.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;plot3d("x^2+y^2+4*x*z+z^3",&gt;implicit,r=2,zoom=2.5):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-031.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Plotting_3D_Data">Plotting 3D Data</a></h1>
+<pre class="comment">Just as plot2d, plot3d accepts data. For 3D objects, you need to provide a matrix of x-, y- and z-values, or three
+functions or expressions fx(x,y), fy(x,y), fz(x,y).
+</pre>
+<pre class="comment">Since x,y,z are matrices, we assume that (t,s) run through a square grid. As a result, you can plot images of rectangles
+in space.
+
+You can use the Euler matrix language to produce the coordinates effectively.
+
+In the following example, we use a vector of t values and a column vector of s values to parameterize the surface of the
+ball. In the drawing we can mark regions, in our case the polar region.
+</pre>
+<pre class="prompt">&gt;t=linspace(0,2pi,180); s=linspace(-pi/2,pi/2,90)'; ...
+ x=cos(s)*cos(t); y=cos(s)*sin(t); z=sin(s); ...
+ plot3d(x,y,z,&gt;hue, ...
+ color=blue,&lt;frame,grid=[10,20], ...
+ values=s,contourcolor=red,level=[90°-24°;90°-22°], ...
+ scale=1.4,height=50°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-032.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Here is an example, which is the graph of a function.
+</pre>
+<pre class="prompt">&gt;t=-1:0.1:1; s=(-1:0.1:1)'; plot3d(t,s,t*s,grid=10):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-033.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">However, we can make all sorts of surfaces. Here is the same surface
+as a function
+</pre>
+<pre class="prompt">&gt;plot3d(t*s,t,s,angle=180°,grid=10):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-034.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">With more effort, we can produce many surfaces.
+
+In the following example we make a shaded view of a distorted ball. The usual coordinates for the ball are
+</pre>
+<pre class="comment">with
+</pre>
+<pre class="comment">We distored this with a factor
+</pre>
+<pre class="prompt">&gt;t=linspace(0,2pi,320); s=linspace(-pi/2,pi/2,160)'; ...
+ d=1+0.2*(cos(4*t)+cos(8*s)); ...
+ plot3d(cos(t)*cos(s)*d,sin(t)*cos(s)*d,sin(s)*d,hue=1, ...
+   light=[1,0,1],frame=0,zoom=5):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-035.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Of course, a point cloud is also possible. To plot point data in the space, we need three vectors for the coordinates of
+the points.
+
+The styles are just as in plot2d with points=true;
+</pre>
+<pre class="prompt">&gt;n=500;  ...
+   plot3d(normal(1,n),normal(1,n),normal(1,n),points=true,style="."):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-036.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">It is also possible to plot a curve in 3D. In this case, it is easier to precompute
+the points of the curve. For curves in the plane we use a sequence of coordinates and
+the parameter wire=true.
+</pre>
+<pre class="prompt">&gt;t=linspace(0,8pi,500); ...
+ plot3d(sin(t),cos(t),t/10,&gt;wire,zoom=3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-037.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;t=linspace(0,4pi,1000); plot3d(cos(t),sin(t),t/2pi,&gt;wire, ...
+ linewidth=3,wirecolor=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-038.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;X=cumsum(normal(3,100)); ...
+  plot3d(X[1],X[2],X[3],&gt;anaglyph,&gt;wire):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-039.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">EMT can also plot in anaglyph mode. To view such a plot, you need red/cyan glasses.
+</pre>
+<pre class="prompt">&gt; plot3d("x^2+y^3",&gt;anaglyph,&gt;contour,angle=30°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-040.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Often, a spectral color scheme is used for plots. This emphasizes the heights of the
+function.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2*y^3-y",&gt;spectral,&gt;contour,zoom=3.2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-041.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Euler can plot parameterized surfaces too, when the parameters are the x-, y-, and
+z-values of an image of a rectangular grid in the space.
+
+For the following demo, we setup u- and v- parameters, and generate space coordinates
+from these.
+</pre>
+<pre class="prompt">&gt;u=linspace(-1,1,10); v=linspace(0,2*pi,50)'; ...
+ X=(3+u*cos(v/2))*cos(v); Y=(3+u*cos(v/2))*sin(v); Z=u*sin(v/2); ...
+ plot3d(X,Y,Z,&gt;anaglyph,&lt;frame,&gt;wire,scale=2.3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-042.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Here is a more complicated example, which is majestic with red/cyan glasses.
+</pre>
+<pre class="prompt">&gt;u:=linspace(-pi,pi,160); v:=linspace(-pi,pi,400)';  ...
+ x:=(4*(1+.25*sin(3*v))+cos(u))*cos(2*v); ...
+ y:=(4*(1+.25*sin(3*v))+cos(u))*sin(2*v); ...
+  z=sin(u)+2*cos(3*v); ...
+ plot3d(x,y,z,frame=0,scale=1.5,hue=1,light=[1,0,-1],zoom=2.8,&gt;anaglyph):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-043.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Statistical_Plots">Statistical Plots</a></h1>
+<pre class="comment">Bar plots are possible too. For this, we have to provide
+
+- x: row vector with n+1 elements
+- y: column vector with n+1 elements
+- z: nxn matrix of values.
+
+z can be larger, but only nxn values will be used.
+
+In the example, we first compute the values. Then we adjust x and y, so that the vectors center at the values used.
+</pre>
+<pre class="prompt">&gt;x=-1:0.1:1; y=x'; z=x^2+y^2; ...
+ xa=(x|1.1)-0.05; ya=(y_1.1)-0.05; ...
+ plot3d(xa,ya,z,bar=true):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-044.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">It is possible to split the plot of a surface in two or more parts.
+</pre>
+<pre class="prompt">&gt;x=-1:0.1:1; y=x'; z=x+y; d=zeros(size(x)); ...
+ plot3d(x,y,z,disconnect=2:2:20):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-045.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">If load or generate a data matrix M from a file and need to plot it in
+3D you can either scale the matrix to [-1,1] with scale(M), or scale
+the matrix with &gt;zscale. This can be combined with individual scaling
+factors which are applied additionally.
+</pre>
+<pre class="prompt">&gt;i=1:20; j=i'; ...
+ plot3d(i*j^2+100*normal(20,20),&gt;zscale,scale=[1,1,1.5],angle=-40°,zoom=1.8):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-046.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;Z=intrandom(5,100,6); v=zeros(5,6); ...
+ loop 1 to 5; v[#]=getmultiplicities(1:6,Z[#]); end; ...
+ columnsplot3d(v',scols=1:5,ccols=[1:5]):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-047.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Permukaan_Benda_Putar">Permukaan Benda Putar</a></h1>
+<pre class="prompt">&gt;plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.3, ...
+ style="#",color=red,&lt;outline, ...
+ level=[-2;0],n=100):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-048.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Bersihkan nilai simbolik sebelum mendefinisikan persamaan hati.
+</pre>
+<pre class="prompt">&gt;maximamode on
+</pre>
+<pre class="output">Maxima mode is on (compatibility mode)
+</pre>
+<pre class="prompt">&gt;remvalue(x,y,r,a,ekspresi);
+&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;ekspresi &amp;= (x^2+y^2-1)^3-x^2*y^3; &amp;ekspresi
+</pre>
+<pre class="output">
+                          2    2     3    2  3
+                        (y  + x  - 1)  - x  y
+
+</pre>
+<pre class="comment">We wish to turn the heart curve around the y-axis. Here is the expression, which
+defines the heart:
+</pre>
+<pre class="comment">Next we set
+</pre>
+<pre class="comment">Fungsi simbolik &amp;= harus didefinisikan dalam mode Euler agar dapat digunakan secara numerik oleh bisect.
+</pre>
+<pre class="prompt">&gt;function fr(r,a) &amp;= ekspresi with [x=r*cos(a),y=r*sin(a)] | trigreduce; &amp;fr(r,a)
+</pre>
+<pre class="output">
+                                                         5
+             2     3   (sin(5 a) - sin(3 a) - 2 sin(a)) r
+           (r  - 1)  + -----------------------------------
+                                       16
+
+</pre>
+<pre class="comment">This allows to define a numerical function, which solves for r, if a is given. With
+that function we can plot the turned heart as a parametric surface.
+</pre>
+<pre class="prompt">&gt;function map f(a) := bisect("fr",0,2;a); ...
+ t=linspace(-pi/2,pi/2,100); r=f(t);  ...
+ s=linspace(pi,2pi,100)'; ...
+ plot3d(r*cos(t)*sin(s),r*cos(t)*cos(s),r*sin(t), ...
+ &gt;hue,&lt;frame,color=red,zoom=4,amb=0,max=0.7,grid=12,height=50°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-049.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The following is a 3D plot of the figure above rotated around the z-axis. We define
+the function, which describes the object.
+</pre>
+<pre class="udf">&gt;function f(x,y,z) ...
+ r=x^2+y^2;
+ return (r+z^2-1)^3-r*z^3;
+  endfunction
+</pre>
+<pre class="prompt">&gt;plot3d("f(x,y,z)", ...
+ xmin=0,xmax=1.2,ymin=-1.2,ymax=1.2,zmin=-1.2,zmax=1.4, ...
+ implicit=1,angle=-30°,zoom=2.5,n=[10,100,60],&gt;anaglyph):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-050.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Special_3D_Plots">Special 3D Plots</a></h1>
+<pre class="comment">The plot3d function is nice to have, but it does not satisfy all needs. Besides more basic routines, it is possible to get a
+framed plot of any object you like.
+
+Though Euler is not a 3D program, it can combine some basic objects. We try to visualize a paraboloid and its tangent.
+</pre>
+<pre class="udf">&gt;function myplot ...
+   y=-1:0.01:1; x=(-1:0.01:1)';
+   plot3d(x,y,0.2*(x-0.1)/2,&lt;scale,&lt;frame,&gt;hue, ..
+     hues=0.5,&gt;contour,color=orange);
+   h=holding(1);
+   plot3d(x,y,(x^2+y^2)/2,&lt;scale,&lt;frame,&gt;contour,&gt;hue);
+   holding(h);
+ endfunction
+</pre>
+<pre class="comment">Now framedplot() provides the frames, and sets the views.
+</pre>
+<pre class="prompt">&gt;framedplot("myplot",[-1,1,-1,1,0,1],height=0,angle=-30°, ...
+   center=[0,0,-0.7],zoom=3):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-051.png" width="432" height="288" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">In the same way, you can plot the contour plane manually. Note that plot3d() sets the window to fullwindow() by default, but
+plotcontourplane() assumes that.
+</pre>
+<pre class="prompt">&gt;x=-1:0.02:1.1; y=x'; z=x^2-y^4;
+&gt;function myplot (x,y,z) ...
+</pre>
+<pre class="udf">   zoom(2);
+   wi=fullwindow();
+   plotcontourplane(x,y,z,level="auto",&lt;scale);
+   plot3d(x,y,z,&gt;hue,&lt;scale,&gt;add,color=white,level="thin");
+   window(wi);
+   reset();
+ endfunction
+</pre>
+<pre class="prompt">&gt;myplot(x,y,z):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-052.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Animation">Animation</a></h1>
+<pre class="comment">Euler can use frames to pre-compute the animation.
+
+One function, which makes use of this technique is rotate. It can
+change the angle of view and redraw a 3D plot. The function calls
+addpage() for each new plot. Finally it animates the plots.
+
+Please study the source of rotate to see more details.
+</pre>
+<pre class="prompt">&gt;function testplot () := plot3d("x^2+y^3"); ...
+ rotate("testplot"); testplot():
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-053.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Menggambar_Povray">Menggambar Povray</a></h1>
+<pre class="comment">With the help of the Euler file povray.e, Euler can generate Povray files. The results are very nice to look at.
+
+You need to install Povray (32bit or 64bit) from http://www.povray.org/, and put the sub-directory "bin" of Povray into
+the environment path, or set the variable "defaultpovray" with full path pointing to "pvengine.exe".
+
+The Povray interface of Euler generates Povray files in the home directory of the user, and calls Povray to parse these
+files. The default file name is current.pov, and the default directory is eulerhome(), usually c:\Users\Username\Euler.
+Povray generates a PNG file, which can be loaded by Euler into a notebook. To clean up these files, use povclear().
+
+The pov3d function is in the same spirit as plot3d. It can generate the graph of a function f(x,y), or a surface with
+coordinates X,Y,Z in matrices, including optional level lines. This function starts the raytracer automatically, and
+loads the scene into the Euler notebook.
+
+Besides pov3d(), there are many functions, which generate Povray objects. These functions return strings, containing the
+Povray code for the objects. To use these functions, start the Povray file with povstart(). Then use writeln(...) to
+write the objects to the scene file. Finally, end the file with povend(). By default, the raytracer will start, and the
+PNG will be inserted into the Euler notebook.
+
+The object functions have a parameter called "look", which needs a string with Povray code for the texture and the finish
+of the object. The function povlook() can be used to produce this string. It has parameters for the color, the
+transparency, Phong Shading etc.
+
+Note that the Povray universe has another coordinate system. This interface translates all coordinates to the Povray
+system. So you can keep thinking in the Euler coordinate system with z pointing vertically upwards,a nd x,y,z axes in
+right hand sense.
+You need to load the povray file.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;load povray;
+</pre>
+<pre class="comment">Make sure, the Povray bin directory is in the path. If it is not edit the following variable so that it contains the path
+to the povray executable.
+</pre>
+<pre class="prompt">&gt;defaultpovray="E:\POPray\bin\pvengine64.exe"
+</pre>
+<pre class="output">E:\POPray\bin\pvengine64.exe
+</pre>
+<pre class="comment">For a first impression, we plot a simple function. The following command generates a povray file in your user directory,
+and runs Povray for ray tracing this file.
+
+If you start the following command, the Povray GUI should open, run the file, and close automatically. Due to security
+reasons, you will be asked, if you want to allow the exe file to run. You can press cancel to stop further questions. You
+may have to press OK in the Povray window to acknowledge the start-up dialog of Povray.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",zoom=2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-054.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;pov3d("x^2+y^2",zoom=3);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-055.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">We can make the function transparent and add another finish. We can
+also add level lines to the function plot.
+</pre>
+<pre class="prompt">&gt;pov3d("x^2+y^3",axiscolor=red,angle=-45°,&gt;anaglyph, ...
+   look=povlook(cyan,0.2),level=-1:0.5:1,zoom=3.8);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-056.png" width="450" height="450" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Sometimes it is necessary to prevent the scaling of the function, and scale the function by hand.
+
+We plot the set of points in the complex plane, where the product of the distances to 1 and -1 is equal to 1.
+</pre>
+<pre class="prompt">&gt;pov3d("((x-1)^2+y^2)*((x+1)^2+y^2)/40",r=2, ...
+   angle=-120°,level=1/40,dlevel=0.005,light=[-1,1,1],height=10°,n=50, ...
+   &lt;fscale,zoom=3.8);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-057.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Plotting_with_Coordinates">Plotting with Coordinates</a></h1>
+<pre class="comment">Instead of functions, we can plot with coordinates. As in plot3d, we need three matrices to define the object.
+
+In the example we turn a function around the z-axis.
+</pre>
+<pre class="prompt">&gt;function f(x) := x^3-x+1; ...
+ x=-1:0.01:1; t=linspace(0,2pi,50)'; ...
+ Z=x; X=cos(t)*f(x); Y=sin(t)*f(x); ...
+ pov3d(X,Y,Z,angle=40°,look=povlook(red,0.1),height=50°,axis=0,zoom=4,light=[10,5,15]);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-058.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">In the following example, we plot a damped wave. We generate the wave with the matrix language of Euler.
+
+We also show, how an additional object can be added to a pov3d scene. For the generation of objects, see the following
+examples. Note that plot3d scales the plot, so that it fits into the unit cube.
+</pre>
+<pre class="prompt">&gt;r=linspace(0,1,80); phi=linspace(0,2pi,80)'; ...
+ x=r*cos(phi); y=r*sin(phi); z=exp(-5*r)*cos(8*pi*r)/3;  ...
+ pov3d(x,y,z,zoom=6,axis=0,height=30°,add=povsphere([0.5,0,0.25],0.15,povlook(red)), ...
+   w=500,h=300);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-059.png" width="448" height="269" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">With the advanced shading method of Povray, very few points can
+produce very smooth surfaces. Only at the boundaries and in shadows
+the trick might become obvious.
+
+For this, we need to add normal vectors in each matrix point.
+Bersihkan nilai Maxima, lalu kembali ke Euler untuk ekspresi simbolik yang akan dievaluasi numerik.
+</pre>
+<pre class="prompt">&gt;maximamode on
+</pre>
+<pre class="output">Maxima mode is on (compatibility mode)
+</pre>
+<pre class="prompt">&gt;remvalue(x,y,Z,dx,dy,N,NX,NY,NZ);
+&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;Z &amp;= x^2*y^3
+</pre>
+<pre class="output">
+                                 2  3
+                                x  y
+
+</pre>
+<pre class="comment">The equation of the surface is [x,y,Z]. We compute the two derivatives
+to x and y of this and take the cross product as the normal.
+</pre>
+<pre class="prompt">&gt;dx &amp;= diff([x,y,Z],x); dy &amp;= diff([x,y,Z],y);
+</pre>
+<pre class="comment">We define the normal as the cross product of these derivatives, and
+define coordinate functions.
+</pre>
+<pre class="prompt">&gt;N &amp;= crossproduct(dx,dy); NX &amp;= N[1]; NY &amp;= N[2]; NZ &amp;= N[3]; N,
+</pre>
+<pre class="output">
+                               3       2  2
+                       [- 2 x y , - 3 x  y , 1]
+
+</pre>
+<pre class="comment">We use only 25 points.
+</pre>
+<pre class="prompt">&gt;x=-1:0.5:1; y=x';
+&gt;pov3d(x,y,Z(x,y),angle=10°, ...
+   xv=NX(x,y),yv=NY(x,y),zv=NZ(x,y),&lt;shadow);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-060.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The following is the Trefoil knot done by A. Busser in Povray. There
+is an improved version of this in the examples.
+
+  <a href="Examples\Trefoil Knot.html">Trefoil Knot</a>
+
+For a good look with not too many points, we add normal vectors here.
+We use Maxima to compute the normals for us. First, the three
+functions for the coordinates as symbolic expressions.
+Pisahkan ekspresi simbolik baru dari permukaan sebelumnya.
+</pre>
+<pre class="prompt">&gt;maximamode on
+</pre>
+<pre class="output">Maxima mode is on (compatibility mode)
+</pre>
+<pre class="prompt">&gt;remvalue(x,y,X,Y,Z,dx,dy,dn);
+&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;X &amp;= ((4+sin(3*y))+cos(x))*cos(2*y); ...
+ Y &amp;= ((4+sin(3*y))+cos(x))*sin(2*y); ...
+ Z &amp;= sin(x)+2*cos(3*y);
+</pre>
+<pre class="comment">Then the two derivative vectors to x and y.
+</pre>
+<pre class="prompt">&gt;dx &amp;= diff([X,Y,Z],x); dy &amp;= diff([X,Y,Z],y);
+</pre>
+<pre class="comment">Now the normal, which is the cross product of the two derivatives.
+</pre>
+<pre class="prompt">&gt;dn &amp;= crossproduct(dx,dy);
+</pre>
+<pre class="comment">We now evaluate all this numerically.
+</pre>
+<pre class="prompt">&gt;x:=linspace(-%pi,%pi,40); y:=linspace(-%pi,%pi,100)';
+</pre>
+<pre class="comment">The normal vectors are evaluations of the symbolic expressions dn[i]
+for i=1,2,3. The syntax for this is &amp;"expression"(parameters). This is
+an alternative to the method in the previous example, where we defined
+symbolic expressions NX, NY, NZ first.
+</pre>
+<pre class="prompt">&gt;pov3d(X(x,y),Y(x,y),Z(x,y),&gt;anaglyph,axis=0,zoom=5,w=450,h=350, ...
+   &lt;shadow,look=povlook(blue), ...
+   xv=&amp;"dn[1]"(x,y), yv=&amp;"dn[2]"(x,y), zv=&amp;"dn[3]"(x,y));
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-061.png" width="450" height="350" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">We can also generate a grid in 3D.
+</pre>
+<pre class="prompt">&gt;povstart(zoom=4); ...
+ x=-1:0.5:1; r=1-(x+1)^2/6; ...
+ t=(0°:30°:360°)'; y=r*cos(t); z=r*sin(t); ...
+ writeln(povgrid(x,y,z,d=0.02,dballs=0.05)); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-062.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">With povgrid(), curves are possible.
+</pre>
+<pre class="prompt">&gt;povstart(center=[0,0,1],zoom=3.6); ...
+ t=linspace(0,2,1000); r=exp(-t); ...
+ x=cos(2*pi*10*t)*r; y=sin(2*pi*10*t)*r; z=t; ...
+ writeln(povgrid(x,y,z,povlook(red))); ...
+ writeAxis(0,2,axis=3); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-063.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Povray_Objects">Povray Objects</a></h1>
+<pre class="comment">Above, we used pov3d to plot surfaces. The povray interface in Euler can also generate Povray objects. These objects are
+stored as strings in Euler, and need to be written to a Povray file.
+
+We start the output with povstart().
+</pre>
+<pre class="prompt">&gt;povstart(zoom=4);
+</pre>
+<pre class="comment">First we define the three cylinders, and store them in strings in Euler.
+
+The functions povx() etc. simply returns the vector [1,0,0], which could be used instead.
+</pre>
+<pre class="prompt">&gt;c1=povcylinder(-povx,povx,1,povlook(red)); ...
+ c2=povcylinder(-povy,povy,1,povlook(yellow)); ...
+ c3=povcylinder(-povz,povz,1,povlook(blue)); ...
+</pre>
+<pre class="comment">The strings contain Povray code, which we need not understand at that
+point.
+</pre>
+<pre class="prompt">&gt;c2
+</pre>
+<pre class="output">cylinder { &lt;0,0,-1&gt;, &lt;0,0,1&gt;, 1
+ texture { pigment { color rgb &lt;0.941176,0.941176,0.392157&gt; }  } 
+ finish { ambient 0.2 } 
+ }
+</pre>
+<pre class="comment">As you see, we added texture to the objects in three different colors.
+
+That is done by povlook(), which returns a string with the relevant
+Povray code. We can use the default Euler colors, or define our own
+color. We can also add transparency, or change the ambient light.
+</pre>
+<pre class="prompt">&gt;povlook(rgb(0.1,0.2,0.3),0.1,0.5)
+</pre>
+<pre class="output"> texture { pigment { color rgbf &lt;0.101961,0.2,0.301961,0.1&gt; }  } 
+ finish { ambient 0.5 } 
+
+</pre>
+<pre class="comment">Now we define an intersection object, and write the result to the
+file.
+</pre>
+<pre class="prompt">&gt;writeln(povintersection([c1,c2,c3]));
+</pre>
+<pre class="comment">The intersection of three cylinders is hard to visualize, if you never
+saw it before.
+</pre>
+<pre class="prompt">&gt;povend;
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-064.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">The following functions generate a fractal recursively.
+
+The first function shows, how Euler handles simple Povray objects. The
+function povbox() returns a string, containing the box coordinates,
+the texture and the finish.
+</pre>
+<pre class="prompt">&gt;function onebox(x,y,z,d) := povbox([x,y,z],[x+d,y+d,z+d],povlook());
+&gt;function fractal (x,y,z,h,n) ...
+</pre>
+<pre class="udf">  if n==1 then writeln(onebox(x,y,z,h));
+  else
+    h=h/3;
+    fractal(x,y,z,h,n-1);
+    fractal(x+2*h,y,z,h,n-1);
+    fractal(x,y+2*h,z,h,n-1);
+    fractal(x,y,z+2*h,h,n-1);
+    fractal(x+2*h,y+2*h,z,h,n-1);
+    fractal(x+2*h,y,z+2*h,h,n-1);
+    fractal(x,y+2*h,z+2*h,h,n-1);
+    fractal(x+2*h,y+2*h,z+2*h,h,n-1);
+    fractal(x+h,y+h,z+h,h,n-1);
+  endif;
+ endfunction
+</pre>
+<pre class="prompt">&gt;povstart(fade=10,&lt;shadow);
+&gt;fractal(-1,-1,-1,2,4);
+&gt;povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-065.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Differences allow cutting off one object from another. Like
+intersections, there are part of the CSG objects of Povray.
+</pre>
+<pre class="prompt">&gt;povstart(light=[5,-5,5],fade=10);
+</pre>
+<pre class="comment">For this demonstration, we define an object in Povray, instead of
+using a string in Euler. Definitions are written to the file
+immediately.
+
+A box coordinate of -1 just means [-1,-1,-1].
+</pre>
+<pre class="prompt">&gt;povdefine("mycube",povbox(-1,1));
+</pre>
+<pre class="comment">We can use this object in povobject(), which returns a string as
+usual.
+</pre>
+<pre class="prompt">&gt;c1=povobject("mycube",povlook(red));
+</pre>
+<pre class="comment">We generate a second cube, and rotate and scale it a bit.
+</pre>
+<pre class="prompt">&gt;c2=povobject("mycube",povlook(yellow),translate=[1,1,1], ...
+   rotate=xrotate(10°)+yrotate(10°), scale=1.2);
+</pre>
+<pre class="comment">Then we take the difference of the two objects.
+</pre>
+<pre class="prompt">&gt;writeln(povdifference(c1,c2));
+</pre>
+<pre class="comment">Now add three axes.
+</pre>
+<pre class="prompt">&gt;writeAxis(-1.2,1.2,axis=1); ...
+ writeAxis(-1.2,1.2,axis=2); ...
+ writeAxis(-1.2,1.2,axis=4); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-066.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Implicit_Functions">Implicit Functions</a></h1>
+<pre class="comment">Povray can plot the set where f(x,y,z)=0, just like the implicit parameter in plot3d. The results looks much better,
+however.
+
+The syntax for the functions is a bit different. You cannot use the output of Maxima or Euler expressions.
+</pre>
+<pre class="comment">POV-Ray tidak membaca variabel Euler c dan d. Gunakan c=0.1 (c^2=0.01) dan d=0.1 langsung dalam rumus.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;povstart(angle=70°,height=50°,zoom=4);
+&gt;writeln(povsurface("(pow(pow(x,2)+pow(y,2)-0.01,2)+pow(pow(z,2)-1,2))*(pow(pow(y,2)+pow(z,2)-0.01,2)+pow(pow(x,2)-1,2))*(pow(pow(z,2)+pow(x,2)-0.01,2)+pow(pow(y,2)-1,2))-0.1",povlook(red),povbox(-2,2,""),maxgradient=100));
+&gt;povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-067.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Jika POV-Ray masih melaporkan error, ulangi pembuatan scene dan jalankan povend(&lt;exit) agar pesan POV-Ray terlihat.
+</pre>
+<pre class="prompt">&gt;povstart(angle=25°,height=10°); 
+&gt;writeln(povsurface("pow(x,2)+pow(y,2)*pow(z,2)-1",povlook(blue),povbox(-2,2,"")));
+&gt;povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-068.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="prompt">&gt;povstart(angle=70°,height=50°,zoom=4);
+</pre>
+<pre class="comment">Create the implicit surface. Note the different syntax in the
+expression.
+</pre>
+<pre class="prompt">&gt;writeln(povsurface("pow(x,2)*y-pow(y,3)-pow(z,2)",povlook(green))); ...
+ writeAxes(); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-069.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Mesh_Object">Mesh Object</a></h1>
+<pre class="comment">In this example, we show how to create a mesh object, and draw it with additional information.
+
+We like to maximize xy under the condition x+y=1 and demonstrate the tangential touching of the level lines.
+</pre>
+<pre class="prompt">&gt;povstart(angle=-10°,center=[0.5,0.5,0.5],zoom=7);
+</pre>
+<pre class="comment">We cannot store the object in a string as before, since is too large. So we define the object in a Povray file using
+#declare. The function povtriangle() does this automatically. It can accept normal vectors just like pov3d().
+
+The following defines the mesh object, and writes it immediately into the file.
+</pre>
+<pre class="prompt">&gt;x=0:0.02:1; y=x'; z=x*y; vx=-y; vy=-x; vz=1;
+&gt;mesh=povtriangles(x,y,z,"",vx,vy,vz);
+</pre>
+<pre class="comment">Now we define two discs, which will be intersected with the surface.
+</pre>
+<pre class="prompt">&gt;cl=povdisc([0.5,0.5,0],[1,1,0],2); ...
+ ll=povdisc([0,0,1/4],[0,0,1],2);
+</pre>
+<pre class="comment">Write the surface minus the two discs.
+</pre>
+<pre class="prompt">&gt;writeln(povdifference(mesh,povunion([cl,ll]),povlook(green)));
+</pre>
+<pre class="comment">Write the two intersections.
+</pre>
+<pre class="prompt">&gt;writeln(povintersection([mesh,cl],povlook(red))); ...
+ writeln(povintersection([mesh,ll],povlook(gray)));
+</pre>
+<pre class="comment">Write a point at the maximum.
+</pre>
+<pre class="prompt">&gt;writeln(povpoint([1/2,1/2,1/4],povlook(gray),size=2*defaultpointsize));
+</pre>
+<pre class="comment">Add axes and finish.
+</pre>
+<pre class="prompt">&gt;writeAxes(0,1,0,1,0,1,d=0.015); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-070.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Anaglyphs_in_Povray">Anaglyphs in Povray</a></h1>
+<pre class="comment">To generate an anaglyph for a red/cyan glasses, Povray must run twice
+from different camera positions. It generates two Povray files and two
+PNG files, which are loaded with the function loadanaglyph().
+
+Of course, you need red/cyan glasses to view the following examples
+properly.
+
+The function pov3d() has a simple switch to generate anaglyphs.
+</pre>
+<pre class="prompt">&gt;pov3d("-exp(-x^2-y^2)/2",r=2,height=45°,&gt;anaglyph, ...
+   center=[0,0,0.5],zoom=3.5);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-071.png" width="450" height="450" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">If you create a scene with objects, you need to put the generation of
+the scene into a function, and run it twice with different values for
+the anaglyph parameter.
+</pre>
+<pre class="udf">&gt;function myscene ...
+   s=povsphere(povc,1);
+   cl=povcylinder(-povz,povz,0.5);
+   clx=povobject(cl,rotate=xrotate(90°));
+   cly=povobject(cl,rotate=yrotate(90°));
+   c=povbox([-1,-1,0],1);
+   un=povunion([cl,clx,cly,c]);
+   obj=povdifference(s,un,povlook(red));
+   writeln(obj);
+   writeAxes();
+ endfunction
+</pre>
+<pre class="comment">The function povanaglyph() does all this. The parameters are like in
+povstart() and povend() combined.
+</pre>
+<pre class="prompt">&gt;povanaglyph("myscene",zoom=4.5);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-072.png" width="450" height="450" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="Defining_own_Objects">Defining own Objects</a></h1>
+<pre class="comment">The povray interface of Euler contains a lot of objects. But you are
+not restricted to these. You can create own objects, which combine
+other objects, or are completely new objects.
+
+We demonstrate a torus. The Povray command for this is "torus". So we
+return a string with this command and its parameters. Note that the
+torus is always centered at the origin.
+Muat ulang pustaka POV-Ray sebelum contoh objek mandiri ini.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;load povray;
+&gt;defaultpovray="E:\POPray\bin\pvengine64.exe"
+</pre>
+<pre class="output">E:\POPray\bin\pvengine64.exe
+</pre>
+<pre class="udf">&gt;function povdonat (r1,r2,look="") ...
+   return "torus {"+r1+","+r2+look+"}";
+ endfunction
+</pre>
+<pre class="comment">Here is our first torus.
+</pre>
+<pre class="prompt">&gt;t1=povdonat(0.8,0.2)
+</pre>
+<pre class="output">torus {0.8,0.2}
+</pre>
+<pre class="comment">Let us use this object to create a second torus, translated and
+rotated.
+</pre>
+<pre class="prompt">&gt;t2=povobject(t1,rotate=xrotate(90°),translate=[0.8,0,0])
+</pre>
+<pre class="output">object { torus {0.8,0.2}
+ rotate 90 *x 
+ translate &lt;0.8,0,0&gt;
+ }
+</pre>
+<pre class="comment">Now we place these objects into a scene. For the look, we use Phong
+Shading.
+</pre>
+<pre class="prompt">&gt;povstart(center=[0.4,0,0],angle=0°,zoom=3.8,aspect=1.5); ...
+ writeln(povobject(t1,povlook(green,phong=1))); ...
+ writeln(povobject(t2,povlook(green,phong=1))); ...
+ povend(h=320,w=480);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-073.png" width="448" height="299" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">If rendering fails, recreate the scene and use povend(h=320,w=480,&lt;exit) to inspect the POV-Ray window.
+Here is a more elaborate example. We solve
+</pre>
+<pre class="comment">and show the feasible points and the optimum in a 3D plot.
+</pre>
+<pre class="prompt">&gt;A=[10,8,4;5,6,8;6,3,2;9,5,6];
+&gt;b=[10,10,10,10]';
+&gt;c=[1,1,1];
+</pre>
+<pre class="comment">First, let us check, if this example has a solution at all.
+</pre>
+<pre class="prompt">&gt;x=simplex(A,b,c,&gt;max,&gt;check)'
+</pre>
+<pre class="output">[0,  1,  0.5]
+</pre>
+<pre class="comment">Yes, it has.
+
+Next we define two objects. The first is the plane
+</pre>
+<pre class="udf">&gt;function oneplane (a,b,look="") ...
+   return povplane(a,b,look)
+ endfunction
+</pre>
+<pre class="comment">Then we define the intersection of all half spaces and a cube.
+</pre>
+<pre class="udf">&gt;function adm (A, b, r, look="") ...
+   ol=[];
+   loop 1 to rows(A); ol=ol|oneplane(A[#],b[#]); end;
+   ol=ol|povbox([0,0,0],[r,r,r]);
+   return povintersection(ol,look);
+ endfunction
+</pre>
+<pre class="comment">We can now plot the scene.
+</pre>
+<pre class="prompt">&gt;povstart(angle=120°,center=[0.5,0.5,0.5],zoom=3.5); ...
+ writeln(adm(A,b,2,povlook(green,0.4))); ...
+ writeAxes(0,1.3,0,1.6,0,1.5); ...
+</pre>
+<pre class="comment">The following is a circle around the optimum.
+</pre>
+<pre class="prompt">&gt;writeln(povintersection([povsphere(x,0.5),povplane(c,c.x')], ...
+   povlook(red,0.9)));
+</pre>
+<pre class="comment">And an error in the direction of the optimum.
+</pre>
+<pre class="prompt">&gt;writeln(povarrow(x,c*0.5,povlook(red)));
+</pre>
+<pre class="comment">We add text to the screen. Text is just a 3D object. We need to place
+and turn it according to our view.
+</pre>
+<pre class="prompt">&gt;writeln(povtext("Linear Problem",[0,0.2,1.3],size=0.05,rotate=5°)); ...
+ povend();
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-074.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="More_Examples">More Examples</a></h1>
+<pre class="comment">You can find some more examples for Povray in Euler in the following
+files.
+
+  <a href="Examples/Dandelin Spheres.html">Examples/Dandelin Spheres</a>
+  <a href="Examples/Donat Math.html">Examples/Donat Math</a>
+  <a href="Examples/Trefoil Knot.html">Examples/Trefoil Knot</a>
+  <a href="Examples/Optimization by Affine Scaling.html">Examples/Optimization by Affine Scaling</a>
+</pre>
+<h1 class="comment"><a name="LATIHAN_TOPIK_1–15:_VISUALISASI_GRAFIK_3D_DENGAN_EMT">LATIHAN TOPIK 1–15: VISUALISASI GRAFIK 3D DENGAN EMT</a></h1>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="comment">Daftar latihan:
+1. Ekspresi Langsung
+2. Variabel Ekspresi
+3. Fungsi Numerik
+4. Fungsi Simbolik
+5. Data x, y, z dalam Ruang 3D
+6. Grafik 3D Interaktif dan Animasi
+7. Fungsi Parametrik 3D
+8. Fungsi Implisit 3D
+9. Titik pada Ruang 3D
+10. Tampilan, Warna, dan Sudut Pandang Grafik 3D
+11. Kontur dan Bidang Kontur Permukaan 3D
+12. Grafik 3D dalam Modus Anaglif
+13. Diagram Batang Tiga Dimensi
+14. Permukaan Benda Putar
+15. Grafik 3D dengan POV-Ray di EMT
+
+Bagian ini memuat lima belas latihan yang telah disusun pada notebook sumber.
+Setiap latihan terdiri atas uraian materi, penyelesaian dengan EMT, serta penjelasan hasil.
+Jalankan setiap perintah menggunakan ENTER dan simpan hasil plot di EMT.
+Hasil yang dijelaskan merupakan hasil matematis yang diharapkan; grafik harus diperiksa setelah eksekusi.
+</pre>
+<h1 class="comment"><a name="LATIHAN_01_—_EKSPRESI_LANGSUNG">LATIHAN 01 — EKSPRESI LANGSUNG</a></h1>
+<pre class="comment">Grafik fungsi dua variabel menggunakan ekspresi langsung.
+</pre>
+<h1 class="comment"><a name="1.1_Uraian_Materi_(Teori)">1.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Fungsi dua variabel mengaitkan setiap pasangan (x,y) di domain D dengan tepat satu bilangan real z.
+Grafiknya adalah himpunan titik (x,y,z) dengan z=f(x,y). Perintah plot3d("...") menerima
+rumus yang mengandung x dan y secara langsung, tanpa perlu mendefinisikan variabel baru.
+</pre>
+<h1 class="comment"><a name="1.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">1.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">1.2.a Contoh soal (Kalkulus multivariabel)
+
+Gambarkan permukaan z=cos(x)sin(y) pada bidang x-y dengan batas -pi sampai pi.
+Tentukan kisaran nilai z serta jelaskan gelombang dan titik ekstrem permukaan.
+
+1.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;plot3d("cos(x)*sin(y)",a=-pi,b=pi,c=-pi,d=pi,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-075.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">1.2.c Contoh variasi dan hubungan dengan persamaan panas (opsional)
+
+Fungsi u(x,y,t)=exp(-2t)cos(x)sin(y) memenuhi persamaan panas dua dimensi
+u_t=u_xx+u_yy apabila koefisien difusi panas sama dengan 1.
+</pre>
+<pre class="comment">Gambar pada t=1. Bandingkan tinggi gelombangnya dengan permukaan pada t=0.
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-2)*cos(x)*sin(y)",a=-pi,b=pi,c=-pi,d=pi,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-076.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="1.3_Penjelasan_Hasil_Penyelesaian">1.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">1.3.a Hasil contoh utama
+
+Permukaan bergelombang pada arah x dan y karena cos(x) dan sin(y) bersifat periodik.
+Karena -1&lt;=cos(x)&lt;=1 dan -1&lt;=sin(y)&lt;=1, nilai fungsi berada pada interval [-1,1].
+Sebagai contoh, f(0,pi/2)=1 dan f(0,-pi/2)=-1. Perpotongan dengan bidang z=0
+terjadi jika cos(x)=0 atau sin(y)=0. Parameter hue menambahkan gradasi pencahayaan.
+Gambar dihasilkan langsung oleh EMT sesudah kode dijalankan; simpan hasilnya dalam notebook.
+
+1.3.b Penjelasan hasil variasi
+
+Penjelasan variasi: bentuk dan letak puncak tidak berubah, tetapi amplitudo turun
+dari 1 menjadi e^(-2), kira-kira 0.1353. Perubahan ini menggambarkan peluruhan suhu.
+
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_02_—_VARIABEL_EKSPRESI">LATIHAN 02 — VARIABEL EKSPRESI</a></h1>
+<pre class="comment">Grafik fungsi dua variabel dengan rumus dalam variabel ekspresi.
+</pre>
+<h1 class="comment"><a name="2.1_Uraian_Materi_(Teori)">2.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Variabel ekspresi adalah variabel yang menyimpan teks/string rumus, misalnya "cos(x)*sin(y)".
+plot3d kemudian mengambil teks tersebut untuk membentuk permukaan. Perbedaannya dari
+subtopik 1 hanya cara menyimpan rumus; bentuk grafik tetap sama selama rumus dan domain sama.
+</pre>
+<h1 class="comment"><a name="2.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">2.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">2.2.a Contoh soal
+
+Simpan fungsi z=cos(x)sin(y) di dalam variabel rumusGelombang,
+kemudian gambarkan grafiknya pada domain [-pi,pi] x [-pi,pi].
+
+2.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;rumusGelombang="cos(x)*sin(y)";
+&gt;plot3d(rumusGelombang,a=-pi,b=pi,c=-pi,d=pi,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-077.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">2.2.c Variasi: kalikan amplitudo permukaan dengan faktor 2.
+</pre>
+<pre class="prompt">&gt;rumusGelombang="2*cos(x)*sin(y)";
+&gt;plot3d(rumusGelombang,a=-pi,b=pi,c=-pi,d=pi,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-078.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="2.3_Penjelasan_Hasil_Penyelesaian">2.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">2.3.a Hasil contoh utama
+
+Hasil plot sama dengan subtopik 1: permukaan sinusoidal dengan nilai z dalam [-1,1].
+Manfaat variabel ekspresi: rumus bisa dipakai lagi tanpa mengetik ulang pada setiap plot.
+Untuk membuktikan bahwa variabel dapat diedit, jalankan variasi berikut.
+
+2.3.b Penjelasan hasil variasi
+
+Hasil variasi: tinggi maksimum menjadi 2 dan minimum menjadi -2, sedangkan
+letak puncak, lembah, serta pola gelombang tetap sama.
+
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_03_—_FUNGSI_NUMERIK">LATIHAN 03 — FUNGSI NUMERIK</a></h1>
+<pre class="comment">Grafik fungsi dua variabel dengan definisi fungsi numerik.
+</pre>
+<h1 class="comment"><a name="3.1_Uraian_Materi_(Teori)">3.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Fungsi numerik menerima input angka x dan y, lalu menghitung suatu nilai f(x,y).
+Definisi function nama(x,y) := ... membuat fungsi yang dapat dihitung untuk nilai tertentu.
+Untuk memplot fungsi yang telah didefinisikan, plot3d menerima nama fungsi sebagai string.
+</pre>
+<h1 class="comment"><a name="3.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">3.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">3.2.a Contoh soal
+
+Definisikan g(x,y)=cos(x)sin(y) sebagai fungsi numerik, periksa nilai g(0,pi/2),
+dan tampilkan grafik permukaannya pada [-pi,pi] x [-pi,pi].
+
+3.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;function gelombangNumerik(x,y) := cos(x)*sin(y);
+&gt;gelombangNumerik(0,pi/2)
+</pre>
+<pre class="output">1
+</pre>
+<pre class="comment">Hasil yang diharapkan untuk pemanggilan fungsi: 1.
+</pre>
+<pre class="prompt">&gt;plot3d("gelombangNumerik",a=-pi,b=pi,c=-pi,d=pi,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-079.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="3.3_Penjelasan_Hasil_Penyelesaian">3.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">3.3.a Hasil contoh utama
+
+Grafik yang muncul identik dengan subtopik 1 dan plot pertama subtopik 2.
+Berbeda dengan variabel ekspresi yang menyimpan teks, fungsi numerik dapat
+dievaluasi secara langsung, misalnya g(0,pi/2)=1 dan g(0,0)=0.
+Pendekatan ini sesuai untuk fungsi yang digunakan berulang kali atau menerima parameter.
+
+3.3.b Kesimpulan perbandingan
+
+Cara 1: plot3d("cos(x)*sin(y)") memasukkan rumus secara langsung.
+Cara 2: rumusGelombang="cos(x)*sin(y)" menyimpan rumus dalam variabel ekspresi.
+Cara 3: function gelombangNumerik(x,y) := ... mendefinisikan fungsi yang bisa dihitung.
+Ketiganya memvisualisasikan permukaan matematika yang sama jika rumus dan domainnya sama.
+Untuk laporan akhir, ambil tangkapan layar hasil di EMT dan tempelkan pada dokumen Word.
+
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_04_—_FUNGSI_SIMBOLIK">LATIHAN 04 — FUNGSI SIMBOLIK</a></h1>
+<pre class="comment">Grafik fungsi dua variabel dengan definisi fungsi simbolik.
+</pre>
+<h1 class="comment"><a name="4.1_Uraian_Materi_(Teori)">4.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Fungsi simbolik didefinisikan menggunakan operator &amp;=, sehingga rumusnya
+dapat diproses oleh Maxima dan dipakai untuk perhitungan maupun pembuatan grafik.
+Perintah plot3d menggambar permukaan dari nilai fungsi pada setiap pasangan (x,y).
+Sebagai contoh, dipilih model peluruhan suhu yang melibatkan fungsi eksponensial
+dan kosinus. Di sini y mewakili waktu t, sedangkan x menyatakan posisi.
+</pre>
+<pre class="comment">Model ini menyelesaikan persamaan panas satu dimensi u_t=u_xx dengan
+koefisien difusi 1. Besaran u adalah selisih suhu dari keadaan setimbang.
+</pre>
+<h1 class="comment"><a name="4.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">4.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">4.2.a Contoh soal (Kalkulus dan persamaan panas)
+
+Definisikan u(x,y)=exp(-y)*cos(x) sebagai fungsi simbolik. Gambarkan permukaannya
+pada -pi&lt;=x&lt;=pi dan 0&lt;=y&lt;=4. Tentukan u(0,0) dan u(0,1), serta jelaskan
+pengaruh waktu terhadap amplitudo grafik. Periksa bahwa u_y=u_xx.
+
+4.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;&amp;remvalue(x,y);
+&gt;function panasSimbolik(x,y) &amp;= exp(-y)*cos(x);
+&gt;panasSimbolik(0,0)
+</pre>
+<pre class="output">1
+</pre>
+<pre class="prompt">&gt;panasSimbolik(0,1)
+</pre>
+<pre class="output">0.367879441171
+</pre>
+<pre class="comment">Hasil yang diharapkan: u(0,0)=1 dan u(0,1)=e^(-1), sekitar 0.3679.
+</pre>
+<pre class="prompt">&gt;plot3d("panasSimbolik",a=-pi,b=pi,c=0,d=4,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-080.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Jalankan perintah plot3d di EMT untuk menghasilkan grafik dan menyimpannya.
+Untuk memeriksa hubungan persamaan panas secara simbolik, hitung turunan berikut.
+</pre>
+<pre class="prompt">&gt;maximamode on
+</pre>
+<pre class="output">Maxima mode is on (compatibility mode)
+</pre>
+<pre class="prompt">&gt;remvalue(x,y);
+&gt;diff(panasSimbolik(x,y),y)
+</pre>
+<pre class="output">
+                                      - y
+                            - cos(x) E
+
+</pre>
+<pre class="prompt">&gt;diff(panasSimbolik(x,y),x,2)
+</pre>
+<pre class="output">
+                                      - y
+                            - cos(x) E
+
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="comment">Kedua hasil turunan diharapkan sama, yaitu -exp(-y)*cos(x).
+
+4.2.c Variasi: peluruhan lebih cepat
+
+Jika koefisien difusi diubah menjadi 2, penyelesaian u_t=2*u_xx dengan
+kondisi awal cos(x) adalah u(x,t)=exp(-2t)*cos(x).
+</pre>
+<pre class="prompt">&gt;function panasSimbolikCepat(x,y) &amp;= exp(-2*y)*cos(x);
+&gt;plot3d("panasSimbolikCepat",a=-pi,b=pi,c=0,d=4,n=60,&gt;hue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-081.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="4.3_Penjelasan_Hasil_Penyelesaian">4.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">4.3.a Hasil contoh utama
+
+Pada y=0, penampang grafik berbentuk gelombang kosinus dengan amplitudo 1.
+Pada y=1, amplitudo berkurang menjadi e^(-1), sekitar 0.3679, dan pada y=4
+menjadi e^(-4), sekitar 0.0183. Posisi puncak dan lembah tidak berubah,
+tetapi seluruh permukaan semakin mendekati bidang z=0 seiring waktu.
+Hasil turunan u_y=u_xx menunjukkan bahwa model ini memenuhi persamaan panas.
+Nilai negatif pada grafik menunjukkan suhu di bawah titik setimbang.
+
+4.3.b Penjelasan hasil variasi
+
+Pada y=1, amplitudo menjadi e^(-2), sekitar 0.1353. Bandingkan dengan
+grafik sebelumnya: bentuk gelombang tetap sama, tetapi peredamannya lebih cepat.
+Jalankan kedua grafik di EMT agar perbedaannya terlihat pada hasil plot 3D.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_05_—_DATA_X,_Y,_Z_DALAM_RUANG_3D">LATIHAN 05 — DATA X, Y, Z DALAM RUANG 3D</a></h1>
+<pre class="comment">Menggambar permukaan 3D menggunakan data koordinat x, y, dan z.
+</pre>
+<h1 class="comment"><a name="5.1_Uraian_Materi_(Teori)">5.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Data dalam ruang tiga dimensi dinyatakan sebagai pasangan tiga koordinat (x,y,z).
+Untuk menggambar permukaan, nilai x dan y disusun sebagai vektor baris dan
+vektor kolom, sehingga seluruh pasangan pada kisi dapat digunakan menghitung z.
+Perintah plot3d(x,y,z) menerima data koordinat ini; pada contoh di bawah,
+t menyatakan koordinat x, s menyatakan koordinat y, dan t*s menyatakan z.
+</pre>
+<h1 class="comment"><a name="5.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">5.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">5.2.a Contoh soal (Kalkulus multivariabel)
+
+Buatlah permukaan z=xy menggunakan tiga kumpulan data koordinat (x,y,z),
+bukan memasukkan string rumus "x*y" ke plot3d. Tentukan nilai z di keempat
+titik sudut domain dan jelaskan mengapa permukaan disebut bidang pelana.
+
+5.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;t=-1:0.1:1;
+&gt;s=(-1:0.1:1)';
+&gt;plot3d(t,s,t*s,grid=10):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-082.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Perintah t membentuk vektor baris berisi nilai x dari -1 sampai 1.
+Transpos (') pada s mengubahnya menjadi vektor kolom berisi nilai y.
+Perkalian t*s menghasilkan matriks nilai z=xy untuk setiap titik pada kisi.
+Jalankan plot3d di EMT untuk melihat permukaan 3D dan simpan hasilnya.
+
+5.2.c Variasi: perubahan skala ketinggian
+
+Kalikan semua nilai z dengan 2 untuk membandingkan bentuk permukaan.
+</pre>
+<pre class="prompt">&gt;plot3d(t,s,2*t*s,grid=10):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-083.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="5.3_Penjelasan_Hasil_Penyelesaian">5.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">5.3.a Hasil contoh utama
+
+Grafik z=xy disebut paraboloid hiperbolik atau permukaan pelana.
+Di titik asal (0,0,0), permukaan naik pada satu arah dan turun pada arah lain.
+Sepanjang y=x, nilai z=x^2 membentuk parabola yang terbuka ke atas.
+Sepanjang y=-x, nilai z=-x^2 membentuk parabola yang terbuka ke bawah.
+Nilai z di (1,1) dan (-1,-1) adalah 1, sedangkan di (1,-1) dan (-1,1)
+adalah -1. Pada sumbu x atau sumbu y, nilai z=0.
+Dengan demikian, titik asal bukan maksimum atau minimum lokal, melainkan
+titik pelana. Penggunaan data t, s, dan t*s membedakan topik ini dari
+penulisan ekspresi fungsi secara langsung pada subtopik 1.
+
+5.3.b Penjelasan hasil variasi
+
+Bentuk pelana dan letak titik asal tetap sama, sedangkan nilai z maksimum
+pada domain naik dari 1 menjadi 2 dan nilai minimumnya turun dari -1
+menjadi -2. Perhatikan perubahan skala vertikal pada kedua grafik.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_06_—_GRAFIK_3D_INTERAKTIF_DAN_ANIMASI">LATIHAN 06 — GRAFIK 3D INTERAKTIF DAN ANIMASI</a></h1>
+<pre class="comment">Membuat permukaan tiga dimensi yang dapat diputar secara manual dan dianimasikan.
+</pre>
+<h1 class="comment"><a name="6.1_Uraian_Materi_(Teori)">6.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Grafik 3D interaktif memungkinkan pengamat mengganti sudut pandang tanpa
+mengubah rumus fungsi. Pada EMT, opsi &gt;user membuka mode interaktif.
+Gunakan tombol panah kiri/kanan/atas/bawah untuk memutar sudut pandang,
+tombol + atau - untuk memperbesar atau memperkecil tampilan, tombol spasi
+untuk kembali ke tampilan awal, dan ENTER untuk mengakhiri interaksi.
+Animasi berbeda dengan interaksi manual: perintah rotate("namaFungsi")
+mengubah sudut pandang secara bertahap, menggambar sejumlah bingkai,
+kemudian memainkan rangkaian bingkai itu sebagai animasi.
+Contoh ini memakai permukaan pelana dari topik 5, tetapi menuliskan
+persamaannya langsung agar setiap perintah pada topik 6 dapat dijalankan sendiri.
+</pre>
+<h1 class="comment"><a name="6.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">6.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">6.2.a Contoh soal (visualisasi Kalkulus multivariabel)
+
+Gambarkan permukaan pelana z=xy secara interaktif. Putar grafik untuk
+mengamati bahwa penampang y=x terbuka ke atas, sedangkan penampang y=-x
+terbuka ke bawah. Selanjutnya buat animasi rotasi dari permukaan yang sama.
+
+6.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+6.2.b.1 Grafik interaktif: sesudah jendela grafik muncul, tekan tombol panah
+beberapa kali, lalu akhiri mode interaktif dengan ENTER.
+</pre>
+<pre class="prompt">&gt;plot3d("x*y",a=-2,b=2,c=-2,d=2,grid=10,&gt;user):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-084.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">6.2.b.2 Animasi: definisikan fungsi penggambar terlebih dahulu, kemudian
+panggil rotate untuk membuat dan memainkan bingkai rotasi.
+</pre>
+<pre class="prompt">&gt;function plotPelana () := plot3d("x*y",a=-2,b=2,c=-2,d=2,grid=10); ...
+ rotate("plotPelana"); plotPelana():
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-085.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Kedua contoh menggunakan permukaan yang sama; perbedaannya terletak pada
+cara sudut pandang diubah. Jalankan perintah-perintah tersebut di EMT.
+
+6.2.c Variasi: permukaan pelana dengan ketinggian diperbesar
+
+Bandingkan visualisasi interaktif z=xy dan z=2xy pada domain yang sama.
+</pre>
+<pre class="prompt">&gt;plot3d("2*x*y",a=-2,b=2,c=-2,d=2,grid=10,&gt;user):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-086.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="6.3_Penjelasan_Hasil_Penyelesaian">6.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">6.3.a Hasil contoh utama
+
+Pada grafik interaktif, tombol panah mengubah arah pandang, bukan nilai
+x, y, atau z. Ketika grafik diputar, bentuk pelana terlihat lebih jelas:
+permukaan naik pada arah y=x karena z=x^2, tetapi turun pada arah y=-x
+karena z=-x^2. Titik (0,0,0) tetap merupakan titik pelana.
+Pada animasi, EMT menampilkan rangkaian tampilan dari sudut berbeda.
+Animasi rotasi bukan perubahan bentuk permukaan terhadap waktu:
+persamaan z=xy tetap sama untuk semua bingkai.
+Untuk laporan, simpan beberapa gambar dari sudut pandang berbeda dan
+jelaskan bahwa gambar statis tidak dapat memperlihatkan gerak animasinya.
+
+6.3.b Penjelasan hasil variasi
+
+Ketika koefisien berubah dari 1 menjadi 2, ketinggian dan kedalaman
+menjadi dua kali lipat, tetapi titik pelana dan arah cekung penampang
+tidak berubah. Putar kedua grafik untuk membandingkan kemiringannya.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_07_—_FUNGSI_PARAMETRIK_3D">LATIHAN 07 — FUNGSI PARAMETRIK 3D</a></h1>
+<pre class="comment">Menggambar kurva ruang berbentuk heliks dengan tiga fungsi parameter.
+</pre>
+<h1 class="comment"><a name="7.1_Uraian_Materi_(Teori)">7.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Kurva parametrik dalam ruang dinyatakan oleh tiga fungsi dari parameter t,
+yaitu x=x(t), y=y(t), dan z=z(t). Setiap nilai t menunjukkan satu titik
+pada kurva. Pada heliks, pasangan (x,y) bergerak melingkar, sedangkan
+koordinat z berubah secara teratur sehingga kurva naik sepanjang sumbu z.
+</pre>
+<h1 class="comment"><a name="7.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">7.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">7.2.a Contoh soal (Kalkulus parametrik)
+
+Gambarkan heliks berjari-jari 1 dengan dua putaran penuh. Tentukan
+titik awal, titik akhir, dan pertambahan ketinggian setiap putaran.
+
+7.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;t7=linspace(0,4*pi,400);
+&gt;plot3d(cos(t7),sin(t7),t7/(2*pi),&gt;wire,linewidth=3,wirecolor=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-087.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Vektor t7 berisi 400 nilai parameter. Opsi &gt;wire meminta EMT
+menggambar kurva, bukan permukaan yang terbentang pada suatu kisi.
+
+7.2.c Variasi: menambah jumlah putaran menjadi empat
+
+Perpanjang domain parameter sampai 8*pi dengan rumus yang sama.
+</pre>
+<pre class="prompt">&gt;t7=linspace(0,8*pi,800);
+&gt;plot3d(cos(t7),sin(t7),t7/(2*pi),&gt;wire,linewidth=3,wirecolor=blue):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-088.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="7.3_Penjelasan_Hasil_Penyelesaian">7.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">7.3.a Hasil contoh utama
+
+Identitas cos(t)^2+sin(t)^2=1 menjamin proyeksi kurva ke bidang x-y
+berupa lingkaran satuan. Titik awal saat t=0 adalah (1,0,0), sedangkan
+titik akhir saat t=4*pi adalah (1,0,2). Setiap kenaikan t sebesar 2*pi
+menghasilkan satu putaran dan kenaikan z sebesar 1. Karena x dan y
+berulang tetapi z terus bertambah, grafik berbentuk spiral ruang.
+Grafik ini adalah kurva satu dimensi di ruang 3D, bukan permukaan 3D.
+
+7.3.b Penjelasan hasil variasi
+
+Heliks sekarang mempunyai empat putaran dan mencapai z=4.
+Jari-jari serta pertambahan tinggi per putaran tetap sama.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_08_—_FUNGSI_IMPLISIT_3D">LATIHAN 08 — FUNGSI IMPLISIT 3D</a></h1>
+<pre class="comment">Menggambar irisan permukaan bola yang didefinisikan oleh persamaan implisit.
+</pre>
+<h1 class="comment"><a name="8.1_Uraian_Materi_(Teori)">8.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Permukaan implisit merupakan himpunan titik (x,y,z) yang memenuhi
+F(x,y,z)=0. Berbeda dengan grafik z=f(x,y), persamaan implisit tidak
+harus dipecahkan menjadi satu nilai z untuk setiap pasangan (x,y).
+Persamaan x^2+y^2+z^2=R^2 menggambarkan bola berjari-jari R yang
+berpusat pada titik asal. EMT dapat memperlihatkannya melalui irisan
+sejajar bidang koordinat dengan parameter implicit.
+</pre>
+<h1 class="comment"><a name="8.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">8.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">8.2.a Contoh soal (Geometri analitik ruang)
+
+Gambarkan himpunan titik yang memenuhi x^2+y^2+z^2=4 dan jelaskan
+bentuk irisan permukaan apabila z bernilai konstan.
+
+8.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2+z^2-4",r=2.5,implicit=7):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-089.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">implicit=1 menampilkan irisan sejajar bidang y-z; implicit=2
+irisan sejajar bidang x-z; implicit=4 irisan sejajar bidang x-y.
+Jumlah 1+2+4=7 meminta ketiga keluarga irisan sekaligus.
+Opsi ini menggambar irisan permukaan, bukan membuat bola padat.
+
+8.2.c Variasi: bola berjari-jari 3
+
+Ubah konstanta 4 menjadi 9 dan sesuaikan batas tampilan menjadi 3.5.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2+z^2-9",r=3.5,implicit=7):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-090.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="8.3_Penjelasan_Hasil_Penyelesaian">8.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">8.3.a Hasil contoh utama
+
+Pada penampang z=c, persamaan menjadi x^2+y^2=4-c^2.
+Untuk -2&lt;c&lt;2, penampang merupakan lingkaran berjari-jari
+sqrt(4-c^2). Ketika c=0, lingkaran paling besar berjari-jari 2.
+Pada c=2 atau c=-2, penampang menyusut menjadi satu titik.
+Tidak ada titik permukaan apabila |c|&gt;2. Irisan pada bidang x-z
+dan y-z mengikuti prinsip serupa karena persamaannya simetris.
+Grafik EMT diharapkan memperlihatkan rangkaian irisan melingkar.
+</pre>
+<pre class="comment">8.3.b Penjelasan hasil variasi
+
+Radius meningkat dari 2 menjadi 3; pusat bola tetap (0,0,0).
+Bandingkan diameter penampang terbesar pada kedua grafik.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_09_—_TITIK_PADA_RUANG_3D">LATIHAN 09 — TITIK PADA RUANG 3D</a></h1>
+<pre class="comment">Menggambar beberapa titik terpisah berdasarkan tiga koordinatnya.
+</pre>
+<h1 class="comment"><a name="9.1_Uraian_Materi_(Teori)">9.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Titik pada ruang tiga dimensi mempunyai koordinat (x,y,z).
+Ketiga bilangan menunjukkan posisi sepanjang tiga sumbu yang saling
+tegak lurus. Berbeda dengan topik 5, input sekarang berisi titik-titik
+terpisah, bukan data kisi yang digabung menjadi permukaan.
+</pre>
+<h1 class="comment"><a name="9.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">9.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">9.2.a Contoh soal (Geometri analitik)
+
+Gambarkan titik A, B, dan C pada ruang 3D. Tentukan jarak tiap titik
+dari titik asal O(0,0,0), lalu jelaskan kedudukannya relatif terhadap sumbu.
+
+9.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;xp=[1,-1,0];
+&gt;yp=[2,1,-2];
+&gt;zp=[3,2,1];
+&gt;plot3d(xp,yp,zp,points=true,style="."):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-091.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Ketiga vektor mempunyai tiga elemen. Elemen dengan indeks sama
+membentuk satu titik. EMT menampilkan penanda titik, sedangkan
+nama A, B, dan C dicocokkan dari urutan data di atas.
+
+9.2.c Variasi: refleksi terhadap bidang y-z
+
+Refleksi terhadap bidang y-z mengubah x menjadi -x, sedangkan
+koordinat y dan z tetap. Bandingkan dengan grafik pertama.
+</pre>
+<pre class="prompt">&gt;plot3d(-xp,yp,zp,points=true,style="."):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-092.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="9.3_Penjelasan_Hasil_Penyelesaian">9.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">9.3.a Hasil contoh utama
+
+Titik A berada pada x&gt;0,y&gt;0,z&gt;0; B memiliki x&lt;0,y&gt;0,z&gt;0;
+dan C berada pada bidang y-z karena x=0. Jarak dari O diperoleh
+dengan rumus d=sqrt(x^2+y^2+z^2).
+Oleh karena itu OA=sqrt(14), OB=sqrt(6), dan OC=sqrt(5).
+Titik-titik berdiri sendiri dan tidak dihubungkan menjadi permukaan.
+Opsi points=true menghindari interpretasi ketiga vektor sebagai kisi.
+</pre>
+<pre class="comment">9.3.b Penjelasan hasil variasi
+
+A berpindah ke (-1,2,3), B ke (1,1,2), dan C tetap (0,-2,1).
+Jarak setiap titik dari O tidak berubah akibat refleksi.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_10_—_TAMPILAN,_WARNA,_DAN_SUDUT_PANDANG_GRAFIK_3D">LATIHAN 10 — TAMPILAN, WARNA, DAN SUDUT PANDANG GRAFIK 3D</a></h1>
+<pre class="comment">Mengatur cara melihat permukaan paraboloid tanpa mengubah rumusnya.
+</pre>
+<h1 class="comment"><a name="10.1_Uraian_Materi_(Teori)">10.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Graf fungsi z=f(x,y) memiliki sifat matematis yang tetap, tetapi
+penampilannya dapat diatur melalui cahaya, warna, garis kisi,
+sudut horizontal (angle), sudut vertikal (height), serta zoom.
+Pilihan tersebut mengubah penyajian visual, bukan lokasi titik
+pada permukaan atau nilai fungsi yang dihitung.
+</pre>
+<h1 class="comment"><a name="10.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">10.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">10.2.a Contoh soal (Kalkulus multivariabel)
+
+Tampilkan paraboloid z=x^2+y^2 dengan dua pengaturan visual yang
+berbeda. Bandingkan warna, garis kisi, dan arah pengamatan.
+
+10.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+10.2.b.1 Tampilan dengan pencahayaan dan kisi permukaan.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",a=-2,b=2,c=-2,d=2,&gt;hue,grid=12,angle=30°,height=20°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-093.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">10.2.b.2 Tampilan dengan skema warna spektral dan sudut pandang berbeda.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",a=-2,b=2,c=-2,d=2,&gt;spectral,grid=12,angle=60°,height=45°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-094.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">10.2.c Variasi: warna permukaan dan garis kontur
+
+Ubah warna dasar menjadi biru dan tambahkan garis ketinggian.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",a=-2,b=2,c=-2,d=2,color=blue,&gt;contour,angle=45°,height=30°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-095.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="10.3_Penjelasan_Hasil_Penyelesaian">10.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">10.3.a Hasil contoh utama
+
+Kedua plot adalah paraboloid eliptik yang terbuka ke atas dengan
+titik minimum di (0,0,0). Perpotongan dengan bidang z=c,
+untuk c&gt;=0, menghasilkan lingkaran x^2+y^2=c.
+Pada kedua gambar, titik tertinggi dalam domain kotak berada di
+sudut-sudut (x,y)=(+/-2,+/-2) dengan z=8.
+Perbedaan warna dan sudut pandang tidak mengubah persamaan fungsi.
+
+10.3.b Penjelasan hasil variasi
+
+Garis kontur menunjukkan kumpulan titik dengan nilai z yang sama,
+sedangkan pilihan warna hanya memengaruhi tampilan grafik.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_11_—_KONTUR_DAN_BIDANG_KONTUR_PERMUKAAN_3D">LATIHAN 11 — KONTUR DAN BIDANG KONTUR PERMUKAAN 3D</a></h1>
+<pre class="comment">Menampilkan garis ketinggian dan proyeksinya pada bidang di bawah grafik.
+</pre>
+<h1 class="comment"><a name="11.1_Uraian_Materi_(Teori)">11.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Kurva kontur fungsi dua variabel merupakan himpunan titik (x,y)
+yang memiliki nilai fungsi konstan, yaitu f(x,y)=c. Pada permukaan
+Gaussian, garis-garis kontur berbentuk lingkaran yang berpusat di O.
+EMT mendukung &gt;contour untuk garis kontur pada permukaan dan &gt;cp
+untuk menampilkan bidang kontur di bawah permukaan.
+</pre>
+<h1 class="comment"><a name="11.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">11.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">11.2.a Contoh soal (Kalkulus multivariabel)
+
+Gambarkan permukaan Gaussian dan kurva kontur pada level z=0.2,
+0.4, 0.6, dan 0.8. Kemudian tambahkan bidang kontur bawahnya.
+
+11.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+11.2.b.1 Garis-garis kontur pada permukaan.
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-x^2-y^2)",r=2,n=80,&gt;contour,&gt;spectral,level=0.2:0.2:0.8):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-096.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">11.2.b.2 Proyeksi kontur ke sebuah bidang di bawah permukaan.
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-x^2-y^2)",r=2,n=80,&gt;contour,&gt;cp,cpcolor=green,cpdelta=0.2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-097.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">11.2.c Variasi: mengubah warna dan jarak bidang kontur
+</pre>
+<pre class="prompt">&gt;plot3d("exp(-x^2-y^2)",r=2,n=80,&gt;cp,cpcolor=red,cpdelta=0.3,angle=45°,height=25°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-098.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="11.3_Penjelasan_Hasil_Penyelesaian">11.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">11.3.a Hasil contoh utama
+
+Permukaan membentuk bukit yang puncaknya z=1 ketika x=y=0.
+Jika posisi semakin jauh dari pusat, nilai z menurun mendekati nol.
+Untuk 0&lt;c&lt;=1, persamaan kontur z=c sama dengan
+x^2+y^2=-ln(c); jari-jarinya adalah sqrt(-ln(c)).
+Level yang semakin tinggi memiliki lingkaran kontur lebih kecil.
+Bidang kontur membantu memperlihatkan posisi horizontal dari
+cincin-cincin ketinggian tanpa mengubah bentuk bukit itu sendiri.
+</pre>
+<pre class="comment">11.3.b Penjelasan hasil variasi
+
+cpcolor memilih warna bidang kontur; cpdelta mengatur jarak
+relatif bidang itu terhadap rentang ketinggian permukaan.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_12_—_GRAFIK_3D_DALAM_MODUS_ANAGLIF">LATIHAN 12 — GRAFIK 3D DALAM MODUS ANAGLIF</a></h1>
+<pre class="comment">Menampilkan efek kedalaman stereoskopik menggunakan dua warna.
+</pre>
+<h1 class="comment"><a name="12.1_Uraian_Materi_(Teori)">12.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Anaglif merupakan teknik menampilkan dua proyeksi objek dari
+sudut pandang mata kiri dan kanan, umumnya menggunakan warna
+merah dan sian. Dengan kacamata merah-sian, kedua tampilan dapat
+diolah sebagai kesan kedalaman. Opsi &gt;anaglyph tersedia di plot3d.
+Fitur ini mengubah cara melihat grafik, bukan persamaan matematikanya.
+</pre>
+<h1 class="comment"><a name="12.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">12.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">12.2.a Contoh soal (Visualisasi permukaan kuadratik)
+
+Gambarkan paraboloid hiperbolik z=x^2-y^2 dalam modus anaglif.
+Jelaskan arah lengkungan pada bidang y=0 dan x=0.
+
+12.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2-y^2",a=-2,b=2,c=-2,d=2,&gt;anaglyph,&gt;contour,angle=30°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-099.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Untuk menilai efek kedalaman, gunakan kacamata merah-sian.
+Tanpa kacamata khusus, gambar tetap dapat tampak sebagai
+dua warna yang bergeser dan tidak perlu terlihat seperti objek padat.
+
+12.2.c Variasi: tampilan anaglif dengan garis rangka
+</pre>
+<pre class="prompt">&gt;plot3d("x^2-y^2",a=-2,b=2,c=-2,d=2,&gt;anaglyph,&gt;wire,angle=60°):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-100.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="12.3_Penjelasan_Hasil_Penyelesaian">12.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">12.3.a Hasil contoh utama
+
+Jika y=0, diperoleh z=x^2: penampang berupa parabola yang
+terbuka ke atas. Jika x=0, diperoleh z=-y^2: penampang berupa
+parabola yang terbuka ke bawah. Titik asal merupakan titik pelana.
+Perbedaan dua proyeksi pada keluaran anaglif memberi kesan
+kedalaman, tetapi nilai maksimum dan minimum tidak berubah:
+pada domain [-2,2] x [-2,2], nilainya berturut-turut 4 dan -4.
+
+12.3.b Penjelasan hasil variasi
+
+Opsi &gt;wire menonjolkan garis-garis kerangka, sementara angle
+mengubah sudut pandang. Bandingkan keluaran dengan plot pertama.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_13_—_DIAGRAM_BATANG_TIGA_DIMENSI">LATIHAN 13 — DIAGRAM BATANG TIGA DIMENSI</a></h1>
+<pre class="comment">Menyajikan data nilai pada sebuah kisi sebagai batang vertikal.
+</pre>
+<h1 class="comment"><a name="13.1_Uraian_Materi_(Teori)">13.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Diagram batang 3D merupakan visualisasi data diskret dengan
+tinggi setiap batang sebanding nilai z pada pasangan (x,y).
+Agar EMT membuat batang pada lokasi pusat yang benar, diperlukan
+nilai tepi kisi x dan y yang jumlah elemennya satu lebih banyak
+daripada banyaknya nilai di tiap arah pada matriks z.
+Berbeda dengan grafik permukaan, setiap batang mewakili satu sel data.
+</pre>
+<h1 class="comment"><a name="13.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">13.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">13.2.a Contoh soal (Statistika dan fungsi dua variabel)
+
+Hitung matriks data z=x^2+y^2 pada kisi berjarak 0.5 dan
+gambarkan nilainya sebagai diagram batang tiga dimensi.
+Tentukan nilai tertinggi dan terendah dalam data tersebut.
+
+13.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;x=-1:0.5:1;
+&gt;y=x';
+&gt;z=x^2+y^2;
+&gt;xa=(x|1.5)-0.25;
+&gt;ya=(y_1.5)-0.25;
+&gt;plot3d(xa,ya,z,bar=true):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-101.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">x dan y masing-masing memiliki 5 koordinat pusat; matriks z berukuran 5x5.
+Penambahan koordinat tepi menghasilkan vektor 6 elemen pada tiap arah.
+Setiap batang mengikuti nilai matriks z pada satu sel kisi.
+
+13.2.c Variasi: semua tinggi batang menjadi dua kali lipat
+</pre>
+<pre class="prompt">&gt;plot3d(xa,ya,2*z,bar=true):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-102.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="13.3_Penjelasan_Hasil_Penyelesaian">13.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">13.3.a Hasil contoh utama
+
+Data z tidak negatif. Nilai terkecil adalah 0 ketika x=y=0,
+sedangkan nilai terbesar adalah 2 pada keempat pasangan sudut
+(+/-1,+/-1). Semakin jauh titik kisi dari pusat, semakin besar
+tinggi batangnya. Hasilnya berupa 25 batang diskret, bukan
+paraboloid halus, walaupun keduanya berasal dari fungsi yang sama.
+
+13.3.b Penjelasan hasil variasi
+
+Nilai minimum tetap 0 dan maksimum menjadi 4; posisi dasar
+batang tidak berubah. Bandingkan skala sumbu vertikal kedua diagram.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_14_—_PERMUKAAN_BENDA_PUTAR">LATIHAN 14 — PERMUKAAN BENDA PUTAR</a></h1>
+<pre class="comment">Menggambar permukaan bola dengan memutar setengah lingkaran.
+</pre>
+<h1 class="comment"><a name="14.1_Uraian_Materi_(Teori)">14.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Permukaan benda putar dibentuk dengan memutar kurva pada bidang
+mengelilingi suatu sumbu. Bila kurva y=f(x), y&gt;=0, diputar
+mengelilingi sumbu x, setiap titik menghasilkan lingkaran
+berjari-jari f(x). Seluruh lintasan putarnya membentuk suatu
+permukaan di ruang. Pada EMT, parameter rotate=1 memilih sumbu x.
+</pre>
+<h1 class="comment"><a name="14.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">14.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">14.2.a Contoh soal (Kalkulus integral dan geometri)
+
+Putar setengah lingkaran atas yang berjari-jari 2 terhadap sumbu x.
+Tentukan persamaan permukaan dan jari-jari benda putar tersebut.
+
+14.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+</pre>
+<pre class="prompt">&gt;plot3d("sqrt(4-x^2)",a=-2,b=2,rotate=1,grid=16):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-103.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">EMT memperlakukan nilai fungsi sebagai jarak radial terhadap sumbu x.
+Seluruh sudut rotasi menghasilkan keliling lingkaran pada tiap x.
+
+14.2.c Variasi: permukaan bola berjari-jari 3
+</pre>
+<pre class="prompt">&gt;plot3d("sqrt(9-x^2)",a=-3,b=3,rotate=1,grid=16):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-104.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="14.3_Penjelasan_Hasil_Penyelesaian">14.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">14.3.a Hasil contoh utama
+
+Untuk posisi x tetap, penampang tegak lurus sumbu x
+berupa lingkaran dengan radius sqrt(4-x^2). Jika koordinat
+kedua arah radial disebut y dan z, maka y^2+z^2=4-x^2.
+Akibatnya seluruh permukaan memenuhi x^2+y^2+z^2=4,
+yaitu bola berjari-jari 2 berpusat di (0,0,0).
+Di x=0 radius penampang adalah 2, sedangkan di x=+/-2
+penampang mengecil menjadi titik ujung bola.
+</pre>
+<pre class="comment">14.3.b Penjelasan hasil variasi
+
+Mengubah 4 menjadi 9 memperbesar radius bola dari 2 menjadi 3.
+Bandingkan diameter dan luas permukaan kedua benda putar.
+
+</pre>
+<h1 class="comment"><a name="LATIHAN_15_—_GRAFIK_3D_DENGAN_POV-RAY_DI_EMT">LATIHAN 15 — GRAFIK 3D DENGAN POV-RAY DI EMT</a></h1>
+<pre class="comment">Membandingkan plot biasa dengan hasil perenderan ray tracing.
+</pre>
+<h1 class="comment"><a name="15.1_Uraian_Materi_(Teori)">15.1 Uraian Materi (Teori)</a></h1>
+<pre class="comment">Perintah plot3d menggambar permukaan melalui fasilitas grafik EMT.
+POV-Ray adalah perender berbasis ray tracing yang dapat memberikan
+pencahayaan, bayangan, serta penampilan bahan yang lebih realistis.
+EMT menyediakan antarmuka povray.e dengan perintah pov3d.
+Program POV-Ray harus terpasang dan dapat dijalankan oleh EMT.
+</pre>
+<h1 class="comment"><a name="15.2_Penyelesaian_Masalah/Soal_Menggunakan_EMT">15.2 Penyelesaian Masalah/Soal Menggunakan EMT</a></h1>
+<pre class="comment">15.2.a Contoh soal (Visualisasi matematis)
+
+Gambarkan paraboloid z=x^2+y^2 menggunakan plot3d terlebih dahulu,
+lalu render fungsi yang sama memakai POV-Ray. Jelaskan perbedaan hasil
+dari sudut pencahayaan, kehalusan, dan media keluaran.
+
+15.2.b Penyelesaian menggunakan EMT
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+15.2.b.1 Grafik standar EMT.
+</pre>
+<pre class="prompt">&gt;plot3d("x^2+y^2",r=2,zoom=2):
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-105.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">15.2.b.2 Pastikan POV-Ray terpasang dan path programnya telah dikonfigurasi.
+Jika instalasi tidak ditemukan, sesuaikan variabel defaultpovray
+dengan lokasi executable pada komputer Anda sebelum menjalankan pov3d.
+</pre>
+<pre class="prompt">&gt;maximamode off
+</pre>
+<pre class="output">Maxima mode is off
+</pre>
+<pre class="prompt">&gt;load povray;
+&gt;defaultpovray="E:\POPray\bin\pvengine64.exe"
+</pre>
+<pre class="output">E:\POPray\bin\pvengine64.exe
+</pre>
+<pre class="prompt">&gt;pov3d("x^2+y^2",r=2,zoom=3);
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-106.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<pre class="comment">Perintah pov3d meminta POV-Ray merender gambar; proses dapat meminta
+izin menjalankan aplikasi eksternal. Hasil tidak otomatis muncul
+apabila POV-Ray belum terpasang atau konfigurasi path belum benar.
+
+15.2.c Variasi: sudut kamera dan bahan permukaan pada POV-Ray
+</pre>
+<pre class="prompt">&gt;pov3d("x^2+y^2",r=2,zoom=3,angle=40°,height=30°,look=povlook(blue,0.2));
+</pre>
+<p class="image">
+<img class="euler" src="images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-107.png" width="448" height="448" alt="25030630087_EMT4Plot3D_Latihan_1-15_fixed" />
+</p>
+<h1 class="comment"><a name="15.3_Penjelasan_Hasil_Penyelesaian">15.3 Penjelasan Hasil Penyelesaian</a></h1>
+<pre class="comment">15.3.a Hasil contoh utama
+
+Kedua gambar merepresentasikan paraboloid eliptik yang sama:
+titik puncak (0,0,0), terbuka ke atas, dan z&gt;=0.
+Perbedaan ada pada proses visualisasinya. plot3d membuat tampilan
+grafis langsung di EMT, sedangkan pov3d menggunakan perenderan
+POV-Ray dengan model pencahayaan dan material yang berbeda.
+Efek warna atau bayangan tidak mengubah persamaan z=x^2+y^2.
+Simpan hasil kedua grafik dari EMT untuk perbandingan dalam laporan.
+
+15.3.b Penjelasan hasil variasi
+
+Parameter angle dan height mengubah sudut pandang, sedangkan povlook
+mengatur tampilan bahan. Jalankan bila POV-Ray siap digunakan.
+
+Referensi teknis penggunaan perintah: tutorial resmi Euler Math Toolbox,
+  <a href="https://eumat.sourceforge.net/Programs/03%20-%203D%20Graphics.html">https://eumat.sourceforge.net/Programs/03%20-%203D%20Graphics.html</a>
+  <a href="https://eumat.sourceforge.net/Programs/03%20-%20Povray%20in%20Euler.html">https://eumat.sourceforge.net/Programs/03%20-%20Povray%20in%20Euler.html</a>
+</pre>
+</body>
+</html>

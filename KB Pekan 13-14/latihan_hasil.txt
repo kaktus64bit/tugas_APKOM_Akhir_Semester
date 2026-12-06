@@ -1,0 +1,14 @@
+                               Hasil
+                 N         20.000000
+              Mean         80.000000
+            Median         80.000000
+             Modus         85.000000
+           Varians        113.157895
+    Simpangan_baku         10.637570
+                Q1         72.500000
+                Q2         80.000000
+                Q3         87.500000
+         Jangkauan         40.000000
+               IQR         15.000000
+         CV_persen         13.296962
+          Pencilan          0.000000

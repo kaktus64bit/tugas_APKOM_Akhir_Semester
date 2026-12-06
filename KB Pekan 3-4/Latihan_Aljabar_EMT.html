@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>Latihan Aljabar Menggunakan EMT</title>
+<LINK REL="stylesheet" TYPE="text/css" HREF="euler.css">
+</head>
+
+<body>
+<h1 class="title">Latihan Aljabar Menggunakan EMT</h1>
+<p class="comment">Jalankan perintah untuk menghasilkan jawaban simbolik dan grafik.
+</p>
+<h1 class="comment"><a name="Subtopik_1:_Menyederhanakan_Bentuk_Aljabar">Subtopik 1: Menyederhanakan Bentuk Aljabar</a></h1>
+<p class="comment">Latihan R.2 (Nomor 46-50)
+</p>
+<p class="comment">Uraian materi: Pangkat dengan basis yang sama dijumlahkan ketika dikalikan dan dikurangkan ketika dibagi. Pangkat negatif menyatakan kebalikan. Variabel yang berada dalam penyebut harus tidak nol.
+</p>
+<p class="comment">1. Soal (Nomor 46):
+</p>
+<pre class="prompt">&gt;$ratsimp((4*n^(-1))^2*(2*n^3)^3)
+</pre>
+<pre class="output">
+                                     7
+                                128 n
+
+</pre>
+<p class="comment">Penjelasan: Koefisien menjadi 16 kali 8, sedangkan pangkat n menjadi -2 + 9 = 7.
+</p>
+<p class="comment">2. Soal (Nomor 47):
+</p>
+<pre class="prompt">&gt;$ratsimp((2*x^(-3)*y^7/z^(-1))^3)
+</pre>
+<pre class="output">
+                                  21  3
+                               8 y   z
+                               --------
+                                   9
+                                  x
+
+</pre>
+<p class="comment">Penjelasan: Pembagian dengan z berpangkat -1 setara dengan perkalian dengan z. Seluruh pangkat kemudian dikalikan 3.
+</p>
+<p class="comment">3. Soal (Nomor 48):
+</p>
+<pre class="prompt">&gt;$ratsimp((3*x^5*y^(-8)/z^(-2))^4)
+</pre>
+<pre class="output">
+                                  20  8
+                              81 x   z
+                              ---------
+                                  32
+                                 y
+
+</pre>
+<p class="comment">Penjelasan: Pangkat 4 diterapkan pada koefisien dan semua variabel; pangkat negatif y dipindahkan ke penyebut.
+</p>
+<p class="comment">4. Soal (Nomor 49):
+</p>
+<pre class="prompt">&gt;$ratsimp((24*a^10*b^(-8)*c^7/(12*a^6*b^(-3)*c^5))^(-5))
+</pre>
+<pre class="output">
+                                  25
+                                 b
+                              ----------
+                                  20  10
+                              32 a   c
+
+</pre>
+<p class="comment">Penjelasan: Pecahan dalam kurung disederhanakan menjadi 2 kali a pangkat 4, b pangkat -5, dan c pangkat 2. Pangkat -5 membalik pecahan.
+</p>
+<p class="comment">5. Soal (Nomor 50):
+</p>
+<pre class="prompt">&gt;$ratsimp((125*p^12*q^(-14)*r^22/(25*p^8*q^6*r^(-15)))^(-4))
+</pre>
+<pre class="output">
+                                  80
+                                 q
+                             ------------
+                                  16  148
+                             625 p   r
+
+</pre>
+<p class="comment">Penjelasan: Koefisien dalam kurung menjadi 5 dan pangkat p, q, r masing-masing 4, -20, 37. Pangkat -4 menghasilkan bentuk akhir.
+</p>
+<h2 class="comment">Grafik Soal 5</h2>
+<p class="comment">Gambarkan grafik fungsi berikut.
+Untuk grafik 2D, tetapkan p = 1 dan r = 1, dengan q sebagai variabel bebas (x pada EMT).
+</p>
+<pre class="prompt">&gt;plot2d("x^80/625",0.8,1.05); insimg(20);
+</pre>
+<p class="comment">Penjelasan grafik: Pada interval positif yang ditampilkan, grafik meningkat dan semakin curam ketika q bertambah. Bentuk awal mensyaratkan q tidak nol.
+</p>
+<h1 class="comment"><a name="Subtopik_2:_Menjabarkan_Polinomial">Subtopik 2: Menjabarkan Polinomial</a></h1>
+<p class="comment">Latihan R.3 (Nomor 20-24)
+</p>
+<p class="comment">Uraian materi: Penjabaran polinomial menggunakan sifat distributif: setiap suku pada faktor pertama dikalikan dengan setiap suku pada faktor kedua, kemudian suku sejenis dijumlahkan.
+</p>
+<p class="comment">1. Soal (Nomor 20):
+</p>
+<pre class="prompt">&gt;$expand((z+4)*(z-2))
+</pre>
+<pre class="output">
+                              2
+                             z  + 2 z - 8
+
+</pre>
+<p class="comment">Penjelasan: Suku linear -2z dan 4z dijumlahkan menjadi 2z, dengan konstanta -8.
+</p>
+<p class="comment">2. Soal (Nomor 21):
+</p>
+<pre class="prompt">&gt;$expand((x+6)*(x+3))
+</pre>
+<pre class="output">
+                             2
+                            x  + 9 x + 18
+
+</pre>
+<p class="comment">Penjelasan: Suku linear 3x dan 6x dijumlahkan menjadi 9x, dengan konstanta 18.
+</p>
+<p class="comment">3. Soal (Nomor 22):
+</p>
+<pre class="prompt">&gt;$expand((a-8)*(a-1))
+</pre>
+<pre class="output">
+                              2
+                             a  - 9 a + 8
+
+</pre>
+<p class="comment">Penjelasan: Suku linear -a dan -8a menjadi -9a, dengan konstanta 8.
+</p>
+<p class="comment">4. Soal (Nomor 23):
+</p>
+<pre class="prompt">&gt;$expand((2*a+3)*(a+5))
+</pre>
+<pre class="output">
+                              2
+                           2 a  + 13 a + 15
+
+</pre>
+<p class="comment">Penjelasan: Perkalian menghasilkan 2a kuadrat, 10a, 3a dan 15; suku linear menjadi 13a.
+</p>
+<p class="comment">5. Soal (Nomor 24):
+</p>
+<pre class="prompt">&gt;$expand((3*b+1)*(b-2))
+</pre>
+<pre class="output">
+                               2
+                            3 b  - 5 b - 2
+
+</pre>
+<p class="comment">Penjelasan: Perkalian menghasilkan 3b kuadrat, -6b, b dan -2; suku linear menjadi -5b.
+</p>
+<h2 class="comment">Grafik Soal 5</h2>
+<p class="comment">Gambarkan grafik fungsi berikut.
+Variabel b diganti dengan x dalam perintah plot2d.
+</p>
+<pre class="prompt">&gt;plot2d("3*x^2-5*x-2",-2,4); insimg(20);
+</pre>
+<p class="comment">Penjelasan grafik: Grafik adalah parabola terbuka ke atas. Grafik memotong sumbu horizontal pada b = -1/3 dan b = 2. Bentuk awal dan bentuk hasil penjabaran memiliki grafik yang sama.
+</p>
+<h1 class="comment"><a name="Subtopik_3:_Pemfaktoran">Subtopik 3: Pemfaktoran</a></h1>
+<p class="comment">Latihan R.4 (Nomor 47-51)
+</p>
+<p class="comment">Uraian materi: Pemfaktoran mengubah bentuk jumlah atau selisih menjadi perkalian faktor. Selisih dua kuadrat dapat ditulis sebagai hasil kali jumlah dan selisih kedua bentuk. Faktor persekutuan dikeluarkan terlebih dahulu.
+</p>
+<p class="comment">1. Soal (Nomor 47):
+</p>
+<pre class="prompt">&gt;$factor(z^2-81)
+</pre>
+<pre class="output">
+                           (z - 9) (z + 9)
+
+</pre>
+<p class="comment">Penjelasan: Karena 81 adalah kuadrat dari 9, digunakan rumus selisih dua kuadrat.
+</p>
+<p class="comment">2. Soal (Nomor 48):
+</p>
+<pre class="prompt">&gt;$factor(m^2-4)
+</pre>
+<pre class="output">
+                           (m - 2) (m + 2)
+
+</pre>
+<p class="comment">Penjelasan: Karena 4 adalah kuadrat dari 2, faktor yang diperoleh adalah m dikurangi 2 dan m ditambah 2.
+</p>
+<p class="comment">3. Soal (Nomor 49):
+</p>
+<pre class="prompt">&gt;$factor(16*x^2-9)
+</pre>
+<pre class="output">
+                         (4 x - 3) (4 x + 3)
+
+</pre>
+<p class="comment">Penjelasan: Kedua suku adalah kuadrat dari 4x dan 3.
+</p>
+<p class="comment">4. Soal (Nomor 50):
+</p>
+<pre class="prompt">&gt;$factor(4*z^2-81)
+</pre>
+<pre class="output">
+                         (2 z - 9) (2 z + 9)
+
+</pre>
+<p class="comment">Penjelasan: Kedua suku adalah kuadrat dari 2z dan 9.
+</p>
+<p class="comment">5. Soal (Nomor 51):
+</p>
+<pre class="prompt">&gt;$factor(6*x^2-6*y^2)
+</pre>
+<pre class="output">
+                         - 6 (y - x) (y + x)
+
+</pre>
+<p class="comment">Penjelasan: Faktor persekutuan 6 dikeluarkan, kemudian selisih x kuadrat dan y kuadrat difaktorkan.
+</p>
+<h2 class="comment">Grafik Soal 5</h2>
+<p class="comment">Gambarkan grafik fungsi berikut.
+Untuk grafik 2D, tetapkan y = 1 sehingga bentuk menjadi fungsi satu variabel x.
+</p>
+<pre class="prompt">&gt;plot2d("6*x^2-6",-3,3); insimg(20);
+</pre>
+<p class="comment">Penjelasan grafik: Grafik berbentuk parabola terbuka ke atas, memotong sumbu horizontal di x = -1 dan x = 1, serta memiliki titik minimum (0,-6). Kedua akar berasal dari faktor x-1 dan x+1.
+</p>
+<h1 class="comment"><a name="Subtopik_4:_Menyelesaikan_Persamaan_Kuadrat">Subtopik 4: Menyelesaikan Persamaan Kuadrat</a></h1>
+<p class="comment">Latihan R.5 (Nomor 35-39)
+</p>
+<p class="comment">Uraian materi: Persamaan kuadrat memiliki bentuk umum a*x^2 + b*x + c = 0 dengan a tidak nol. Jika dapat difaktorkan, sifat perkalian nol menentukan akar-akar persamaan. Akar kembar terjadi apabila kedua faktor linear sama.
+</p>
+<p class="comment">1. Soal (Nomor 35):
+</p>
+<pre class="prompt">&gt;$solve(x^2+3*x-28=0,x)
+</pre>
+<pre class="output">
+                           [x = 4, x = - 7]
+
+</pre>
+<p class="comment">Penjelasan: Faktornya adalah (x+7) dan (x-4), sehingga terdapat dua akar berbeda.
+</p>
+<p class="comment">2. Soal (Nomor 36):
+</p>
+<pre class="prompt">&gt;$solve(y^2-4*y-45=0,y)
+</pre>
+<pre class="output">
+                           [y = 9, y = - 5]
+
+</pre>
+<p class="comment">Penjelasan: Faktornya adalah (y-9) dan (y+5), sehingga terdapat dua akar berbeda.
+</p>
+<p class="comment">3. Soal (Nomor 37):
+</p>
+<pre class="prompt">&gt;$solve(x^2+5*x=0,x)
+</pre>
+<pre class="output">
+                           [x = - 5, x = 0]
+
+</pre>
+<p class="comment">Penjelasan: Faktor x dikeluarkan sehingga salah satu akar adalah nol dan akar lain adalah -5.
+</p>
+<p class="comment">4. Soal (Nomor 38):
+</p>
+<pre class="prompt">&gt;$solve(t^2+6*t=0,t)
+</pre>
+<pre class="output">
+                           [t = - 6, t = 0]
+
+</pre>
+<p class="comment">Penjelasan: Faktor t dikeluarkan sehingga akar-akarnya adalah nol dan -6.
+</p>
+<p class="comment">5. Soal (Nomor 39):
+</p>
+<pre class="prompt">&gt;$solve(y^2+6*y+9=0,y)
+</pre>
+<pre class="output">
+                              [y = - 3]
+
+</pre>
+<p class="comment">Penjelasan: Persamaan merupakan kuadrat sempurna (y+3)^2 = 0, sehingga terdapat akar kembar y = -3.
+</p>
+<h2 class="comment">Grafik Soal 5</h2>
+<p class="comment">Gambarkan grafik fungsi berikut.
+Variabel y diganti dengan x dalam perintah plot2d; sumbu horizontal x mewakili y pada soal.
+</p>
+<pre class="prompt">&gt;plot2d("x^2+6*x+9",-7,1); insimg(20);
+</pre>
+<p class="comment">Penjelasan grafik: Grafik berbentuk parabola terbuka ke atas dengan titik puncak (-3,0). Grafik hanya menyinggung sumbu horizontal pada y = -3, sesuai dengan akar kembar persamaan.
+</p>
+</body>
+</html>
