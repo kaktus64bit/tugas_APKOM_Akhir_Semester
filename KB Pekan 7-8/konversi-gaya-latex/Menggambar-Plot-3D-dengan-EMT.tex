@@ -1,0 +1,2351 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{url}
+
+\renewcommand{\figurename}{Gambar}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\urlstyle{same}
+
+\newenvironment{emtblock}{%
+  \par\addvspace{4pt}\begingroup
+  \leftskip=10pt\rightskip=0pt plus 1fil\parindent=0pt\parskip=0pt
+  \ttfamily\fontsize{8.3}{10.3}\selectfont
+}{\par\endgroup\addvspace{3pt}}
+\newcommand\emtline[1]{\noindent\hangindent=12pt\hangafter=1\strut#1\par}
+\newcommand\emtplot[2]{%
+  \par\nopagebreak[4]\smallskip
+  \noindent\makebox[\textwidth][c]{\begin{minipage}[b]{#2}\centering
+    \includegraphics[width=\linewidth,height=53mm,keepaspectratio]{#1}\par
+    \vspace{4pt}{\small\refstepcounter{figure}\figurename~\thefigure\par}
+  \end{minipage}}\par\addvspace{5pt}
+}
+
+\newsavebox{\emtmathbox}
+\newcommand\emtformula[2]{%
+  \[
+  \sbox{\emtmathbox}{$\displaystyle #2$}%
+  \ifdim\wd\emtmathbox>\linewidth
+    \typeout{EMT display #1 scaled from \the\wd\emtmathbox}%
+    \resizebox{\linewidth}{!}{\usebox{\emtmathbox}}%
+  \else
+    \usebox{\emtmathbox}%
+  \fi
+  \]
+}
+
+
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfcatalog{/Lang (id-ID)}
+
+\pdfinfo{/Title (Menggambar Plot 3D dengan EMT) /Author (Hanifa Arya Nurdiansyah)}
+
+\title{Menggambar Plot 3D dengan EMT}
+\date{}
+
+\author{Nama: Hanifa Arya Nurdiansyah\\
+  NIM: 25030630087\\
+  Kelas: Matematika F}
+\begin{document}
+\maketitle
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+This is an introduction to 3D plots in Euler. We need a 3D plot to visualize a function of two variables.
+
+Euler draws such functions using a sorting algorithm to hide parts in the background. In general, Euler uses a central projection. The default is from the positive x-y quadrant towards the origin x=y=z=0, but angle=0° looks from into the direction of the y-axis. The view angle and height can be changed.
+
+Euler can plot
+
+\begin{itemize}
+\item surfaces with shading and level lines or level ranges,
+\item clouds of points,
+\item parametric curves,
+\item implicit surfaces.
+\end{itemize}
+
+A 3D plot of a function uses plot3d. The easiest way is to plot an expression in x and y. The parameter r set the range of the plot around (0,0).
+
+\begin{emtblock}
+\emtline{\textgreater{}aspect(1.5);\ plot3d(\textquotedbl{}x\textasciicircum{}2+sin(y)\textquotedbl{},{-}5,5,0,6*pi):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-001.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+x*sin(y)\textquotedbl{},{-}5,5,0,6*pi):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-002.png}{79.50mm}
+
+Silakan lakukan modifikasi agar gambar "talang bergelombang" tersebut tidak lurus melainkan melengkung/\allowbreak{}melingkar,\allowbreak{} baik melingkar secara mendatar maupun melingkar turun/\allowbreak{}naik (seperti papan peluncur pada kolam renang. Temukan rumusnya.
+
+\section{\raggedright Functions of two Variables}
+
+For the graph of a function, use
+
+\begin{itemize}
+\item a simple expression in x and y,
+\item the name of a function of two variablesl
+\item or data matrices.
+\end{itemize}
+
+The default is a filled wire grid with different colors on both sides. Note that the default number of grid intervals is 10, but the plot uses the default number of 40x40 rectangles to construct the surface. This can be changed.
+
+\begin{itemize}
+\item n=40, n=\allowbreak{}[40,\allowbreak{}40]: number of grid lines in each direction
+\item grid=10, grid=\allowbreak{}[10,\allowbreak{}10]: number of grid lines in each direction.
+\end{itemize}
+
+We use the default n=40 and grid=10.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-003.png}{79.50mm}
+
+User interaction is possible with the \textgreater{}user parameter. The user can press the following keys.
+
+\begin{itemize}
+\item left,\allowbreak{}right,\allowbreak{}up,\allowbreak{}down: turn the viewing angle
+\item +,-: zoom in or out
+\item a: produce an anaglyph (see below)
+\item l: toggle turning the light source (see below)
+\item space: reset to default
+\item return: end interaction
+\end{itemize}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}x\textasciicircum{}2+y\textasciicircum{}2)\textquotedbl{},\textgreater{}user,\ ...}
+\emtline{\textgreater{}\ \ title=\textquotedbl{}Turn\ with\ the\ vector\ keys\ (press\ return\ to\ finish)\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-004.png}{79.50mm}
+
+The plot range for functions can be specified with
+
+\begin{itemize}
+\item a,b: the x-range
+\item c,d: the y-range
+\item r: a symmetric square around (0,0).
+\item n: number of subintervals for the plot.
+\end{itemize}
+
+There are some parameters to scale the function or change the look of the graph.
+
+fscale: scales to function values (default is \textless{}fscale). scale: number or 1x2 vector to scale into x- and y-direction. frame: type of frame (default 1).
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}\allowbreak{}(x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2)\allowbreak{}/\allowbreak{}5)\allowbreak{}\textquotedbl{},\allowbreak{}r=\allowbreak{}10,\allowbreak{}n=\allowbreak{}80,\allowbreak{}fscale=\allowbreak{}4,\allowbreak{}scale=\allowbreak{}1.2,\allowbreak{}frame=\allowbreak{}3,\allowbreak{}\textgreater{}user)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-005.png}{79.50mm}
+
+The view can be changed in many different ways.
+
+\begin{itemize}
+\item distance: the viewing distance to the plot.
+\item zoom: the zoom value.
+\item angle: the angle to the negative y-axis in radians.
+\item height: the height of the view in radians.
+\end{itemize}
+
+The default values can be inspected or changed with the function view(). It returns the parameters in the order above.
+
+\begin{emtblock}
+\emtline{\textgreater{}view}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[5,\ \ 2.6,\ \ 2,\ \ 0.4]}
+\end{emtblock}
+
+A closer distance needs less zoom. The effect is more like a wide angle lens.
+
+In the following example, angle=0 and height=0 look from the negative y-axis. The axis labels for y are hidden in this case.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textquotedbl{},distance=3,zoom=1,angle=pi/2,height=0):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-006.png}{79.50mm}
+
+The plot looks always to the center of the plot cube. You can move the center with the center parameter.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}4+y\textasciicircum{}2\textquotedbl{},a=0,b=1,c={-}1,d=1,angle={-}20°,height=20°,\ ...}
+\emtline{\textgreater{}\ \ center=[0.4,0,0],zoom=5):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-007.png}{79.50mm}
+
+The plot is scaled to fit into a unit cube for viewing. So there is no need to change the distance or zoom depending on the size of the plot. The labels refer to the actual size, however.
+
+If you turn this off with scale=\allowbreak{}false,\allowbreak{} you need to take care, that the plot still fits into the plotting window, by changing the viewing distance or zoom, and moving the center.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}5*\allowbreak{}exp({-}\allowbreak{}x\textasciicircum{}2{-}\allowbreak{}y\textasciicircum{}2)\allowbreak{}\textquotedbl{},\allowbreak{}r=\allowbreak{}2,\allowbreak{}\textless{}fscale,\allowbreak{}\textless{}scale,\allowbreak{}distance=\allowbreak{}13,\allowbreak{}height=\allowbreak{}50°,\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}\ \ center=[0,0,{-}2],frame=3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-008.png}{79.50mm}
+
+A polar plot is also available. The parameter polar=\allowbreak{}true draws a polar plot. The function must still be a function of x and y. The parameter "fscale" scales the function with an own scale. Otherwise the function is scaled to fit into a cube.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}1/(x\textasciicircum{}2+y\textasciicircum{}2+1)\textquotedbl{},r=5,\textgreater{}polar,\ ...}
+\emtline{\textgreater{}fscale=2,\textgreater{}hue,n=100,zoom=4,\textgreater{}contour,color=blue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-009.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ f(r)\ :=\ exp({-}r/2)*cos(r);\ ...}
+\emtline{\textgreater{}plot3d(\textquotedbl{}f(x\textasciicircum{}2+y\textasciicircum{}2)\textquotedbl{},\textgreater{}polar,scale=[1,1,0.4],r=pi,frame=3,zoom=4):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-010.png}{79.50mm}
+
+The parameter rotate rotates a function in x around the x-axis.
+
+\begin{itemize}
+\item rotate=1: Uses the x-axis
+\item rotate=2: Uses the z-axis
+\end{itemize}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+1\textquotedbl{},a={-}1,b=1,rotate=true,grid=5):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-011.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+1\textquotedbl{},a={-}1,b=1,rotate=2,grid=5):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-012.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}sqrt(25{-}x\textasciicircum{}2)\textquotedbl{},a=0,b=5,rotate=1):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-013.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x*sin(x)\textquotedbl{},a=0,b=6pi,rotate=2):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-014.png}{79.50mm}
+
+Here is a plot with three functions.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textquotedbl{},\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},\textquotedbl{}y\textquotedbl{},r=2,zoom=3.5,frame=3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-015.png}{79.50mm}
+
+\section{\raggedright Contour Plots}
+
+For the plot, Euler adds grid lines. Instead it is possible to use level lines and a one-color hue or a spectral colored hue. Euler can draw the heights of functions on a plot with shading. In all 3D plots Euler can produce red/cyan anaglyphs.
+
+\begin{itemize}
+\item \textgreater{}hue: Turns on light shading instead of wires.
+\item \textgreater{}contour: Plots automatic contour lines on a plot.
+\item level=... (or levels): A vector of values for the contour lines.
+\end{itemize}
+
+The default is level=\allowbreak{}"auto",\allowbreak{} which computes some level lines automatically. As you see in the plot, the levels are in fact ranges of levels.
+
+The default style can be changed. For the following contour plot, we use a finer grid fo 100x100 points, scale the function and the plot, and use different angle of view.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}x\textasciicircum{}2{-}y\textasciicircum{}2)\textquotedbl{},r=2,n=100,level=\textquotedbl{}thin\textquotedbl{},\ ...}
+\emtline{\textgreater{}\ \textgreater{}contour,\textgreater{}spectral,fscale=1,scale=1.1,angle=45°,height=20°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-016.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp(x*y)\textquotedbl{},angle=100°,\textgreater{}contour,color=green):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-017.png}{79.50mm}
+
+The default shading uses a gray color. But a spectral range of colors is also available.
+
+\begin{itemize}
+\item \textgreater{}spectral: Used the default spectral scheme
+\item color=\allowbreak{}...: Uses special colors or spectral schemes
+\end{itemize}
+
+For the following plot, we use the default spectral scheme and increase the number of points to get a very smooth look.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},\textgreater{}spectral,\textgreater{}contour,n=100):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-018.png}{79.50mm}
+
+Instead of automatic level lines, we can also set values of the level lines. This will produce thin level lines instead of ranges of levels.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2{-}y\textasciicircum{}2\textquotedbl{},0,5,0,5,level={-}1:0.1:1,color=redgreen):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-019.png}{79.50mm}
+
+In the following plot, we use two very broad level bands from -0.1 to 1, and from 0.9 to 1. This is entered as a matrix with level bounds as columns.
+
+Moreover, we overlay a grid with 10 intervals in each direction.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}3\textquotedbl{},level=[{-}0.1,0.9;0,1],\ ...}
+\emtline{\textgreater{}\ \ \textgreater{}spectral,angle=30°,grid=10,contourcolor=gray):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-020.png}{79.50mm}
+
+In the following example, we plot the set, where
+
+\emtformula{1}{f(x,y) = x^y-y^x = 0}
+
+We use a single thin line for the level line.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}y{-}y\textasciicircum{}x\textquotedbl{},level=0,a=0,b=6,c=0,d=6,contourcolor=red,n=100):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-021.png}{79.50mm}
+
+It is possible to show a contour plane below the plot. A color and distance to the plot can be specified.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}4\textquotedbl{},\textgreater{}cp,cpcolor=green,cpdelta=0.2):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-022.png}{79.50mm}
+
+Here are a few more styles. We always turn off the frame, and use various color schemes for the plot and the grid.
+
+\begin{emtblock}
+\emtline{\textgreater{}figure(2,2);\ ...}
+\emtline{\textgreater{}expr=\textquotedbl{}y\textasciicircum{}3{-}x\textasciicircum{}2\textquotedbl{};\ ...}
+\emtline{\textgreater{}figure(1);\ \ ...}
+\emtline{\textgreater{}\ \ plot3d(expr,\textless{}frame,\textgreater{}cp,cpcolor=spectral);\ ...}
+\emtline{\textgreater{}figure(2);\ \ ...}
+\emtline{\textgreater{}\ \ plot3d(expr,\textless{}frame,\textgreater{}spectral,grid=10,cp=2);\ ...}
+\emtline{\textgreater{}figure(3);\ \ ...}
+\emtline{\textgreater{}\ \allowbreak{}\ \allowbreak{}plot3d(expr,\allowbreak{}\textless{}frame,\allowbreak{}\textgreater{}contour,\allowbreak{}color=\allowbreak{}gray,\allowbreak{}nc=\allowbreak{}5,\allowbreak{}cp=\allowbreak{}3,\allowbreak{}cpcolor=\allowbreak{}greenred)\allowbreak{};\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}figure(4);\ \ ...}
+\emtline{\textgreater{}\ \ plot3d(expr,\textless{}frame,\textgreater{}hue,grid=10,\textgreater{}transparent,\textgreater{}cp,cpcolor=gray);\ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-023.png}{79.50mm}
+
+There are some other spectral schemes, numbered from 1 to 9. But you can also use the color=\allowbreak{}value,\allowbreak{} where value
+
+\begin{itemize}
+\item spectral: for a range from blue to red
+\item white: for a fainter range
+\item yellowblue,\allowbreak{}purplegreen,\allowbreak{}blueyellow,\allowbreak{}greenred
+\item blueyellow,\allowbreak{} greenpurple,\allowbreak{}yellowblue,\allowbreak{}redgreen
+\end{itemize}
+
+\begin{emtblock}
+\emtline{\textgreater{}figure(3,3);\ ...}
+\emtline{\textgreater{}for\ i=1:9;\ \ ...}
+\emtline{\textgreater{}\ \allowbreak{}\ \allowbreak{}figure(i)\allowbreak{};\allowbreak{}\ \allowbreak{}plot3d(\textquotedbl{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2\textquotedbl{},\allowbreak{}spectral=\allowbreak{}i,\allowbreak{}\textgreater{}contour,\allowbreak{}\textgreater{}cp,\allowbreak{}\textless{}frame,\allowbreak{}zoom=\allowbreak{}4)\allowbreak{};\allowbreak{}\ \allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}end;\ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-024.png}{79.50mm}
+
+The light source can be changed with l and the cursor keys during the user interaction. It can also be set with parameters.
+
+\begin{itemize}
+\item light: a direction for the light
+\item amb: ambient light between 0 and 1
+\end{itemize}
+
+Note that the program does not make a difference between the sides of the plot. There are no shadows. For this you would need Povray.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}{-}x\textasciicircum{}2{-}y\textasciicircum{}2\textquotedbl{},\ ...}
+\emtline{\textgreater{}\ \ hue=true,light=[0,1,1],amb=0,user=true,\ ...}
+\emtline{\textgreater{}\ \ title=\textquotedbl{}Press\ l\ and\ cursor\ keys\ (return\ to\ exit)\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-025.png}{79.50mm}
+
+The color parameter changes the color of the surface. The color of the level lines can also be changed.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}{-}x\textasciicircum{}2{-}y\textasciicircum{}2\textquotedbl{},color=rgb(0.2,0.2,0),hue=true,frame=false,\ ...}
+\emtline{\textgreater{}\ \ zoom=3,contourcolor=red,level={-}2:0.1:1,dl=0.01):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-026.png}{79.50mm}
+
+The color 0 gives a special rainbow effect.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2/(x\textasciicircum{}2+y\textasciicircum{}2+1)\textquotedbl{},color=0,hue=true,grid=10):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-027.png}{79.50mm}
+
+The surface can also be transparent.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},\textgreater{}transparent,grid=10,wirecolor=red):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-028.png}{79.50mm}
+
+\section{\raggedright Implicit Plots}
+
+There are also implicit plots in three dimensions. Euler generates cuts through the objects. The features of plot3d include implicit plots. These plots show the zero set of a function in three variables. The solutions of
+
+\emtformula{2}{f(x,y,z) = 0}
+
+can be visualized in cuts parallel to the x-y-, the x-z- and the y-z-plane.
+
+\begin{itemize}
+\item implicit=\allowbreak{}1: cut parallel to the y-z-plane
+\item implicit=\allowbreak{}2: cut parallel to the x-z-plane
+\item implicit=\allowbreak{}4: cut parallel to the x-y-plane
+\end{itemize}
+
+Add these values, if you like. In the example we plot
+
+\emtformula{3}{M = \{ (x,y,z) : x^2+y^3+zy=1 \}}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}3+z*y{-}1\textquotedbl{},r=5,implicit=3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-029.png}{79.50mm}
+
+Parameter c=1 dan d=1 dimasukkan langsung ke fungsi agar tidak berbenturan dengan parameter plot3d.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ \allowbreak{}bentukImplisit3D(x,\allowbreak{}y,\allowbreak{}z)\allowbreak{}\ \allowbreak{}:=\allowbreak{}\ \allowbreak{}((x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2+\allowbreak{}(z\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2)\allowbreak{}*\allowbreak{}((y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2+\allowbreak{}(x\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2)\allowbreak{}*\allowbreak{}((z\textasciicircum{}2+\allowbreak{}x\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2+\allowbreak{}(y\textasciicircum{}2{-}\allowbreak{}1)\allowbreak{}\textasciicircum{}2)\allowbreak{}{-}\allowbreak{}1;\allowbreak{}}
+\emtline{\textgreater{}plot3d(\textquotedbl{}bentukImplisit3D(x,y,z)\textquotedbl{},r=2,\textless{}frame,implicit=1,\textgreater{}user):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-030.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2+4*x*z+z\textasciicircum{}3\textquotedbl{},\textgreater{}implicit,r=2,zoom=2.5):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-031.png}{79.50mm}
+
+\section{\raggedright Plotting 3D Data}
+
+Just as plot2d, plot3d accepts data. For 3D objects, you need to provide a matrix of x-, y- and z-values, or three functions or expressions fx(x,y), fy(x,y), fz(x,y).
+
+\emtformula{4}{\gamma(t,s) = (x(t,s),y(t,s),z(t,s))}
+
+Since x,y,z are matrices, we assume that (t,s) run through a square grid. As a result, you can plot images of rectangles in space.
+
+You can use the Euler matrix language to produce the coordinates effectively.
+
+In the following example, we use a vector of t values and a column vector of s values to parameterize the surface of the ball. In the drawing we can mark regions, in our case the polar region.
+
+\begin{emtblock}
+\emtline{\textgreater{}t=linspace(0,2pi,180);\ s=linspace({-}pi/2,pi/2,90)\textquotesingle{};\ ...}
+\emtline{\textgreater{}x=cos(s)*cos(t);\ y=cos(s)*sin(t);\ z=sin(s);\ ...}
+\emtline{\textgreater{}plot3d(x,y,z,\textgreater{}hue,\ ...}
+\emtline{\textgreater{}color=blue,\textless{}frame,grid=[10,20],\ ...}
+\emtline{\textgreater{}values=s,contourcolor=red,level=[90°{-}24°;90°{-}22°],\ ...}
+\emtline{\textgreater{}scale=1.4,height=50°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-032.png}{79.50mm}
+
+Here is an example, which is the graph of a function.
+
+\begin{emtblock}
+\emtline{\textgreater{}t={-}1:0.1:1;\ s=({-}1:0.1:1)\textquotesingle{};\ plot3d(t,s,t*s,grid=10):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-033.png}{79.50mm}
+
+However, we can make all sorts of surfaces. Here is the same surface as a function
+
+\emtformula{5}{x = y \, z}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(t*s,t,s,angle=180°,grid=10):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-034.png}{79.50mm}
+
+With more effort, we can produce many surfaces.
+
+In the following example we make a shaded view of a distorted ball. The usual coordinates for the ball are
+
+\emtformula{6}{\gamma(t,s) = (\cos(t)\cos(s),\sin(t)\sin(s),\cos(s))}
+
+with
+
+\emtformula{7}{0 \le t \le 2\pi, \quad \frac{-\pi}{2} \le s \le \frac{\pi}{2}.}
+
+We distored this with a factor
+
+\emtformula{8}{d(t,s) = \frac{\cos(4t)+\cos(8s)}{4}.}
+
+\begin{emtblock}
+\emtline{\textgreater{}t=linspace(0,2pi,320);\ s=linspace({-}pi/2,pi/2,160)\textquotesingle{};\ ...}
+\emtline{\textgreater{}d=1+0.2*(cos(4*t)+cos(8*s));\ ...}
+\emtline{\textgreater{}plot3d(cos(t)*cos(s)*d,sin(t)*cos(s)*d,sin(s)*d,hue=1,\ ...}
+\emtline{\textgreater{}\ \ light=[1,0,1],frame=0,zoom=5):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-035.png}{79.50mm}
+
+Of course, a point cloud is also possible. To plot point data in the space, we need three vectors for the coordinates of the points.
+
+The styles are just as in plot2d with points=\allowbreak{}true;\allowbreak{}
+
+\begin{emtblock}
+\emtline{\textgreater{}n=500;\ \ ...}
+\emtline{\textgreater{}\ \ plot3d(normal(1,n),normal(1,n),normal(1,n),points=true,style=\textquotedbl{}.\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-036.png}{79.50mm}
+
+It is also possible to plot a curve in 3D. In this case, it is easier to precompute the points of the curve. For curves in the plane we use a sequence of coordinates and the parameter wire=\allowbreak{}true.
+
+\begin{emtblock}
+\emtline{\textgreater{}t=linspace(0,8pi,500);\ ...}
+\emtline{\textgreater{}plot3d(sin(t),cos(t),t/10,\textgreater{}wire,zoom=3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-037.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}t=linspace(0,4pi,1000);\ plot3d(cos(t),sin(t),t/2pi,\textgreater{}wire,\ ...}
+\emtline{\textgreater{}linewidth=3,wirecolor=blue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-038.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}X=cumsum(normal(3,100));\ ...}
+\emtline{\textgreater{}\ plot3d(X[1],X[2],X[3],\textgreater{}anaglyph,\textgreater{}wire):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-039.png}{79.50mm}
+
+EMT can also plot in anaglyph mode. To view such a plot, you need red/cyan glasses.
+
+\begin{emtblock}
+\emtline{\textgreater{}\ plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}3\textquotedbl{},\textgreater{}anaglyph,\textgreater{}contour,angle=30°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-040.png}{79.50mm}
+
+Often, a spectral color scheme is used for plots. This emphasizes the heights of the function.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2*y\textasciicircum{}3{-}y\textquotedbl{},\textgreater{}spectral,\textgreater{}contour,zoom=3.2):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-041.png}{79.50mm}
+
+Euler can plot parameterized surfaces too, when the parameters are the x-, y-, and z-values of an image of a rectangular grid in the space.
+
+For the following demo, we setup u- and v- parameters,\allowbreak{} and generate space coordinates from these.
+
+\begin{emtblock}
+\emtline{\textgreater{}u=linspace({-}1,1,10);\ v=linspace(0,2*pi,50)\textquotesingle{};\ ...}
+\emtline{\textgreater{}X=(3+u*cos(v/2))*cos(v);\ Y=(3+u*cos(v/2))*sin(v);\ Z=u*sin(v/2);\ ...}
+\emtline{\textgreater{}plot3d(X,Y,Z,\textgreater{}anaglyph,\textless{}frame,\textgreater{}wire,scale=2.3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-042.png}{79.50mm}
+
+Here is a more complicated example, which is majestic with red/cyan glasses.
+
+\begin{emtblock}
+\emtline{\textgreater{}u:=linspace({-}pi,pi,160);\ v:=linspace({-}pi,pi,400)\textquotesingle{};\ \ ...}
+\emtline{\textgreater{}x:=(4*(1+.25*sin(3*v))+cos(u))*cos(2*v);\ ...}
+\emtline{\textgreater{}y:=(4*(1+.25*sin(3*v))+cos(u))*sin(2*v);\ ...}
+\emtline{\textgreater{}\ z=sin(u)+2*cos(3*v);\ ...}
+\emtline{\textgreater{}plot3d(x,\allowbreak{}y,\allowbreak{}z,\allowbreak{}frame=\allowbreak{}0,\allowbreak{}scale=\allowbreak{}1.5,\allowbreak{}hue=\allowbreak{}1,\allowbreak{}light=\allowbreak{}[1,\allowbreak{}0,\allowbreak{}{-}\allowbreak{}1],\allowbreak{}zoom=\allowbreak{}2.8,\allowbreak{}\textgreater{}anaglyph)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-043.png}{79.50mm}
+
+\section{\raggedright Statistical Plots}
+
+Bar plots are possible too. For this, we have to provide
+
+\begin{itemize}
+\item x: row vector with n+1 elements
+\item y: column vector with n+1 elements
+\item z: nxn matrix of values.
+\end{itemize}
+
+z can be larger, but only nxn values will be used.
+
+In the example, we first compute the values. Then we adjust x and y, so that the vectors center at the values used.
+
+\begin{emtblock}
+\emtline{\textgreater{}x={-}1:0.1:1;\ y=x\textquotesingle{};\ z=x\textasciicircum{}2+y\textasciicircum{}2;\ ...}
+\emtline{\textgreater{}xa=(x|1.1){-}0.05;\ ya=(y\_1.1){-}0.05;\ ...}
+\emtline{\textgreater{}plot3d(xa,ya,z,bar=true):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-044.png}{79.50mm}
+
+It is possible to split the plot of a surface in two or more parts.
+
+\begin{emtblock}
+\emtline{\textgreater{}x={-}1:0.1:1;\ y=x\textquotesingle{};\ z=x+y;\ d=zeros(size(x));\ ...}
+\emtline{\textgreater{}plot3d(x,y,z,disconnect=2:2:20):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-045.png}{79.50mm}
+
+If load or generate a data matrix M from a file and need to plot it in 3D you can either scale the matrix to [-1,1] with scale(M), or scale the matrix with \textgreater{}zscale. This can be combined with individual scaling factors which are applied additionally.
+
+\begin{emtblock}
+\emtline{\textgreater{}i=1:20;\ j=i\textquotesingle{};\ ...}
+\emtline{\textgreater{}plot3d(i*\allowbreak{}j\textasciicircum{}2+\allowbreak{}100*\allowbreak{}normal(20,\allowbreak{}20)\allowbreak{},\allowbreak{}\textgreater{}zscale,\allowbreak{}scale=\allowbreak{}[1,\allowbreak{}1,\allowbreak{}1.5],\allowbreak{}angle=\allowbreak{}{-}\allowbreak{}40°,\allowbreak{}zoom=\allowbreak{}1.8)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-046.png}{79.50mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}Z=intrandom(5,100,6);\ v=zeros(5,6);\ ...}
+\emtline{\textgreater{}loop\ 1\ to\ 5;\ v[\#]=getmultiplicities(1:6,Z[\#]);\ end;\ ...}
+\emtline{\textgreater{}columnsplot3d(v\textquotesingle{},scols=1:5,ccols=[1:5]):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-047.png}{79.50mm}
+
+\section{\raggedright Permukaan Benda Putar}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}(x\textasciicircum{}2+y\textasciicircum{}2{-}1)\textasciicircum{}3{-}x\textasciicircum{}2*y\textasciicircum{}3\textquotedbl{},r=1.3,\ ...}
+\emtline{\textgreater{}style=\textquotedbl{}\#\textquotedbl{},color=red,\textless{}outline,\ ...}
+\emtline{\textgreater{}level=[{-}2;0],n=100):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-048.png}{79.50mm}
+
+Bersihkan nilai simbolik sebelum mendefinisikan persamaan hati.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ on}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ on\ (compatibility\ mode)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue(x,y,r,a,ekspresi);}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}ekspresi\ \&=\ (x\textasciicircum{}2+y\textasciicircum{}2{-}1)\textasciicircum{}3{-}x\textasciicircum{}2*y\textasciicircum{}3;\ \&ekspresi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ 2\ \ \ \ \ 3\ \ \ \ 2\ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (y\ \ +\ x\ \ {-}\ 1)\ \ {-}\ x\ \ y}
+\end{emtblock}
+
+We wish to turn the heart curve around the y-axis. Here is the expression,\allowbreak{} which defines the heart:
+
+\emtformula{9}{f(x,y)=(x^2+y^2-1)^3-x^2.y^3.}
+
+Next we set
+
+\emtformula{10}{x=r.cos(a),\quad y=r.sin(a).}
+
+Fungsi simbolik \&= harus didefinisikan dalam mode Euler agar dapat digunakan secara numerik oleh bisect.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ \allowbreak{}fr(r,\allowbreak{}a)\allowbreak{}\ \allowbreak{}\&=\allowbreak{}\ \allowbreak{}ekspresi\ \allowbreak{}with\ \allowbreak{}[x=\allowbreak{}r*\allowbreak{}cos(a)\allowbreak{},\allowbreak{}y=\allowbreak{}r*\allowbreak{}sin(a)\allowbreak{}]\ \allowbreak{}|\ \allowbreak{}trigreduce;\allowbreak{}\ \allowbreak{}\&fr(r,\allowbreak{}a)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ 3\ \ \ (sin(5\ a)\ {-}\ sin(3\ a)\ {-}\ 2\ sin(a))\ r}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ (r\ \ {-}\ 1)\ \ +\ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 16}
+\end{emtblock}
+
+This allows to define a numerical function, which solves for r, if a is given. With that function we can plot the turned heart as a parametric surface.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ map\ f(a)\ :=\ bisect(\textquotedbl{}fr\textquotedbl{},0,2;a);\ ...}
+\emtline{\textgreater{}t=linspace({-}pi/2,pi/2,100);\ r=f(t);\ \ ...}
+\emtline{\textgreater{}s=linspace(pi,2pi,100)\textquotesingle{};\ ...}
+\emtline{\textgreater{}plot3d(r*cos(t)*sin(s),r*cos(t)*cos(s),r*sin(t),\ ...}
+\emtline{\textgreater{}\textgreater{}hue,\textless{}frame,color=red,zoom=4,amb=0,max=0.7,grid=12,height=50°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-049.png}{79.50mm}
+
+The following is a 3D plot of the figure above rotated around the z-axis. We define the function, which describes the object.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ f(x,y,z)\ ...}
+\emtline{\$r=x\textasciicircum{}2+y\textasciicircum{}2;}
+\emtline{\$return\ (r+z\textasciicircum{}2{-}1)\textasciicircum{}3{-}r*z\textasciicircum{}3;}
+\emtline{\$\ endfunction}
+\emtline{\textgreater{}plot3d(\textquotedbl{}f(x,y,z)\textquotedbl{},\ ...}
+\emtline{\textgreater{}xmin=0,xmax=1.2,ymin={-}1.2,ymax=1.2,zmin={-}1.2,zmax=1.4,\ ...}
+\emtline{\textgreater{}implicit=1,angle={-}30°,zoom=2.5,n=[10,100,60],\textgreater{}anaglyph):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-050.png}{79.50mm}
+
+\section{\raggedright Special 3D Plots}
+
+The plot3d function is nice to have, but it does not satisfy all needs. Besides more basic routines, it is possible to get a framed plot of any object you like.
+
+Though Euler is not a 3D program, it can combine some basic objects. We try to visualize a paraboloid and its tangent.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ myplot\ ...}
+\emtline{\$\ \ y={-}1:0.01:1;\ x=({-}1:0.01:1)\textquotesingle{};}
+\emtline{\$\ \ plot3d(x,y,0.2*(x{-}0.1)/2,\textless{}scale,\textless{}frame,\textgreater{}hue,\ ..}
+\emtline{\$\ \ \ \ hues=0.5,\textgreater{}contour,color=orange);}
+\emtline{\$\ \ h=holding(1);}
+\emtline{\$\ \ plot3d(x,y,(x\textasciicircum{}2+y\textasciicircum{}2)/2,\textless{}scale,\textless{}frame,\textgreater{}contour,\textgreater{}hue);}
+\emtline{\$\ \ holding(h);}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Now framedplot() provides the frames, and sets the views.
+
+\begin{emtblock}
+\emtline{\textgreater{}framedplot(\textquotedbl{}myplot\textquotedbl{},[{-}1,1,{-}1,1,0,1],height=0,angle={-}30°,\ ...}
+\emtline{\textgreater{}\ \ center=[0,0,{-}0.7],zoom=3):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-051.png}{79.50mm}
+
+In the same way, you can plot the contour plane manually. Note that plot3d() sets the window to fullwindow() by default, but plotcontourplane() assumes that.
+
+\begin{emtblock}
+\emtline{\textgreater{}x={-}1:0.02:1.1;\ y=x\textquotesingle{};\ z=x\textasciicircum{}2{-}y\textasciicircum{}4;}
+\emtline{\textgreater{}function\ myplot\ (x,y,z)\ ...}
+\emtline{\$\ \ zoom(2);}
+\emtline{\$\ \ wi=fullwindow();}
+\emtline{\$\ \ plotcontourplane(x,y,z,level=\textquotedbl{}auto\textquotedbl{},\textless{}scale);}
+\emtline{\$\ \ plot3d(x,y,z,\textgreater{}hue,\textless{}scale,\textgreater{}add,color=white,level=\textquotedbl{}thin\textquotedbl{});}
+\emtline{\$\ \ window(wi);}
+\emtline{\$\ \ reset();}
+\emtline{\$endfunction}
+\emtline{\textgreater{}myplot(x,y,z):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-052.png}{53.00mm}
+
+\section{\raggedright Animation}
+
+Euler can use frames to pre-compute the animation.
+
+One function, which makes use of this technique is rotate. It can change the angle of view and redraw a 3D plot. The function calls addpage() for each new plot. Finally it animates the plots.
+
+Please study the source of rotate to see more details.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ testplot\ ()\ :=\ plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}3\textquotedbl{});\ ...}
+\emtline{\textgreater{}rotate(\textquotedbl{}testplot\textquotedbl{});\ testplot():}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-053.png}{53.00mm}
+
+\section{\raggedright Menggambar Povray}
+
+With the help of the Euler file povray.e, Euler can generate Povray files. The results are very nice to look at.
+
+You need to install Povray (32bit or 64bit) from \url{http://www.povray.org/}, and put the sub-directory "bin" of Povray into the environment path, or set the variable "defaultpovray" with full path pointing to "pvengine.exe".
+
+The Povray interface of Euler generates Povray files in the home directory of the user, and calls Povray to parse these files. The default file name is current.pov,\allowbreak{} and the default directory is eulerhome(),\allowbreak{} usually c:\textbackslash{}Users\textbackslash{}Username\textbackslash{}Euler. Povray generates a PNG file, which can be loaded by Euler into a notebook. To clean up these files, use povclear().
+
+The pov3d function is in the same spirit as plot3d. It can generate the graph of a function f(x,y), or a surface with coordinates X,Y,Z in matrices, including optional level lines. This function starts the raytracer automatically,\allowbreak{} and loads the scene into the Euler notebook.
+
+Besides pov3d(), there are many functions,\allowbreak{} which generate Povray objects. These functions return strings, containing the Povray code for the objects. To use these functions,\allowbreak{} start the Povray file with povstart(). Then use writeln(...) to write the objects to the scene file. Finally, end the file with povend(). By default, the raytracer will start, and the PNG will be inserted into the Euler notebook.
+
+The object functions have a parameter called "look", which needs a string with Povray code for the texture and the finish of the object. The function povlook() can be used to produce this string. It has parameters for the color, the transparency,\allowbreak{} Phong Shading etc.
+
+Note that the Povray universe has another coordinate system. This interface translates all coordinates to the Povray system. So you can keep thinking in the Euler coordinate system with z pointing vertically upwards,a nd x,y,z axes in right hand sense. You need to load the povray file.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}load\ povray;}
+\end{emtblock}
+
+Make sure, the Povray bin directory is in the path. If it is not edit the following variable so that it contains the path to the povray executable.
+
+\begin{emtblock}
+\emtline{\textgreater{}defaultpovray=\textquotedbl{}E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe}
+\end{emtblock}
+
+For a first impression,\allowbreak{} we plot a simple function. The following command generates a povray file in your user directory,\allowbreak{} and runs Povray for ray tracing this file.
+
+If you start the following command, the Povray GUI should open, run the file, and close automatically. Due to security reasons, you will be asked, if you want to allow the exe file to run. You can press cancel to stop further questions. You may have to press OK in the Povray window to acknowledge the start-up dialog of Povray.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},zoom=2):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-054.png}{53.00mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},zoom=3);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-055.png}{53.00mm}
+
+We can make the function transparent and add another finish. We can also add level lines to the function plot.
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}3\textquotedbl{},axiscolor=red,angle={-}45°,\textgreater{}anaglyph,\ ...}
+\emtline{\textgreater{}\ \ look=povlook(cyan,0.2),level={-}1:0.5:1,zoom=3.8);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-056.png}{53.00mm}
+
+Sometimes it is necessary to prevent the scaling of the function, and scale the function by hand.
+
+We plot the set of points in the complex plane, where the product of the distances to 1 and -1 is equal to 1.
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}((x{-}1)\textasciicircum{}2+y\textasciicircum{}2)*((x+1)\textasciicircum{}2+y\textasciicircum{}2)/40\textquotedbl{},r=2,\ ...}
+\emtline{\textgreater{}\ \allowbreak{}\ \allowbreak{}angle=\allowbreak{}{-}\allowbreak{}120°,\allowbreak{}level=\allowbreak{}1/\allowbreak{}40,\allowbreak{}dlevel=\allowbreak{}0.005,\allowbreak{}light=\allowbreak{}[{-}\allowbreak{}1,\allowbreak{}1,\allowbreak{}1],\allowbreak{}height=\allowbreak{}10°,\allowbreak{}n=\allowbreak{}50,\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}\ \ \textless{}fscale,zoom=3.8);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-057.png}{53.00mm}
+
+\section{\raggedright Plotting with Coordinates}
+
+Instead of functions,\allowbreak{} we can plot with coordinates. As in plot3d, we need three matrices to define the object.
+
+In the example we turn a function around the z-axis.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ f(x)\ :=\ x\textasciicircum{}3{-}x+1;\ ...}
+\emtline{\textgreater{}x={-}1:0.01:1;\ t=linspace(0,2pi,50)\textquotesingle{};\ ...}
+\emtline{\textgreater{}Z=x;\ X=cos(t)*f(x);\ Y=sin(t)*f(x);\ ...}
+\emtline{\textgreater{}pov3d(X,\allowbreak{}Y,\allowbreak{}Z,\allowbreak{}angle=\allowbreak{}40°,\allowbreak{}look=\allowbreak{}povlook(red,\allowbreak{}0.1)\allowbreak{},\allowbreak{}height=\allowbreak{}50°,\allowbreak{}axis=\allowbreak{}0,\allowbreak{}zoom=\allowbreak{}4,\allowbreak{}light=\allowbreak{}[10,\allowbreak{}5,\allowbreak{}15])\allowbreak{};\allowbreak{}}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-058.png}{53.00mm}
+
+In the following example, we plot a damped wave. We generate the wave with the matrix language of Euler.
+
+We also show, how an additional object can be added to a pov3d scene. For the generation of objects, see the following examples. Note that plot3d scales the plot, so that it fits into the unit cube.
+
+\begin{emtblock}
+\emtline{\textgreater{}r=linspace(0,1,80);\ phi=linspace(0,2pi,80)\textquotesingle{};\ ...}
+\emtline{\textgreater{}x=r*cos(phi);\ y=r*sin(phi);\ z=exp({-}5*r)*cos(8*pi*r)/3;\ \ ...}
+\emtline{\textgreater{}pov3d(x,\allowbreak{}y,\allowbreak{}z,\allowbreak{}zoom=\allowbreak{}6,\allowbreak{}axis=\allowbreak{}0,\allowbreak{}height=\allowbreak{}30°,\allowbreak{}add=\allowbreak{}povsphere([0.5,\allowbreak{}0,\allowbreak{}0.25],\allowbreak{}0.15,\allowbreak{}povlook(red)\allowbreak{})\allowbreak{},\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}\ \ w=500,h=300);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-059.png}{88.27mm}
+
+With the advanced shading method of Povray, very few points can produce very smooth surfaces. Only at the boundaries and in shadows the trick might become obvious.
+
+For this, we need to add normal vectors in each matrix point. Bersihkan nilai Maxima, lalu kembali ke Euler untuk ekspresi simbolik yang akan dievaluasi numerik.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ on}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ on\ (compatibility\ mode)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue(x,y,Z,dx,dy,N,NX,NY,NZ);}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}Z\ \&=\ x\textasciicircum{}2*y\textasciicircum{}3}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ \ y}
+\end{emtblock}
+
+The equation of the surface is [x,y,Z]. We compute the two derivatives to x and y of this and take the cross product as the normal.
+
+\begin{emtblock}
+\emtline{\textgreater{}dx\ \&=\ diff([x,y,Z],x);\ dy\ \&=\ diff([x,y,Z],y);}
+\end{emtblock}
+
+We define the normal as the cross product of these derivatives,\allowbreak{} and define coordinate functions.
+
+\begin{emtblock}
+\emtline{\textgreater{}N\ \&=\ crossproduct(dx,dy);\ NX\ \&=\ N[1];\ NY\ \&=\ N[2];\ NZ\ \&=\ N[3];\ N,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ 2\ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [{-}\ 2\ x\ y\ ,\ {-}\ 3\ x\ \ y\ ,\ 1]}
+\end{emtblock}
+
+We use only 25 points.
+
+\begin{emtblock}
+\emtline{\textgreater{}x={-}1:0.5:1;\ y=x\textquotesingle{};}
+\emtline{\textgreater{}pov3d(x,y,Z(x,y),angle=10°,\ ...}
+\emtline{\textgreater{}\ \ xv=NX(x,y),yv=NY(x,y),zv=NZ(x,y),\textless{}shadow);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-060.png}{53.00mm}
+
+The following is the Trefoil knot done by A. Busser in Povray. There is an improved version of this in the examples.
+
+See: Examples\textbackslash{}Trefoil Knot | Trefoil Knot
+
+For a good look with not too many points, we add normal vectors here. We use Maxima to compute the normals for us. First, the three functions for the coordinates as symbolic expressions. Pisahkan ekspresi simbolik baru dari permukaan sebelumnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ on}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ on\ (compatibility\ mode)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue(x,y,X,Y,Z,dx,dy,dn);}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}X\ \&=\ ((4+sin(3*y))+cos(x))*cos(2*y);\ ...}
+\emtline{\textgreater{}Y\ \&=\ ((4+sin(3*y))+cos(x))*sin(2*y);\ ...}
+\emtline{\textgreater{}Z\ \&=\ sin(x)+2*cos(3*y);}
+\end{emtblock}
+
+Then the two derivative vectors to x and y.
+
+\begin{emtblock}
+\emtline{\textgreater{}dx\ \&=\ diff([X,Y,Z],x);\ dy\ \&=\ diff([X,Y,Z],y);}
+\end{emtblock}
+
+Now the normal, which is the cross product of the two derivatives.
+
+\begin{emtblock}
+\emtline{\textgreater{}dn\ \&=\ crossproduct(dx,dy);}
+\end{emtblock}
+
+We now evaluate all this numerically.
+
+\begin{emtblock}
+\emtline{\textgreater{}x:=linspace({-}\%pi,\%pi,40);\ y:=linspace({-}\%pi,\%pi,100)\textquotesingle{};}
+\end{emtblock}
+
+The normal vectors are evaluations of the symbolic expressions dn[i] for i=1,2,3. The syntax for this is \&"expression"(parameters). This is an alternative to the method in the previous example, where we defined symbolic expressions NX, NY, NZ first.
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(X(x,y),Y(x,y),Z(x,y),\textgreater{}anaglyph,axis=0,zoom=5,w=450,h=350,\ ...}
+\emtline{\textgreater{}\ \ \textless{}shadow,look=povlook(blue),\ ...}
+\emtline{\textgreater{}\ \ xv=\&\textquotedbl{}dn[1]\textquotedbl{}(x,y),\ yv=\&\textquotedbl{}dn[2]\textquotedbl{}(x,y),\ zv=\&\textquotedbl{}dn[3]\textquotedbl{}(x,y));}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-061.png}{68.14mm}
+
+We can also generate a grid in 3D.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(zoom=4);\ ...}
+\emtline{\textgreater{}x={-}1:0.5:1;\ r=1{-}(x+1)\textasciicircum{}2/6;\ ...}
+\emtline{\textgreater{}t=(0°:30°:360°)\textquotesingle{};\ y=r*cos(t);\ z=r*sin(t);\ ...}
+\emtline{\textgreater{}writeln(povgrid(x,y,z,d=0.02,dballs=0.05));\ ...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-062.png}{53.00mm}
+
+With povgrid(),\allowbreak{} curves are possible.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(center=[0,0,1],zoom=3.6);\ ...}
+\emtline{\textgreater{}t=linspace(0,2,1000);\ r=exp({-}t);\ ...}
+\emtline{\textgreater{}x=cos(2*pi*10*t)*r;\ y=sin(2*pi*10*t)*r;\ z=t;\ ...}
+\emtline{\textgreater{}writeln(povgrid(x,y,z,povlook(red)));\ ...}
+\emtline{\textgreater{}writeAxis(0,2,axis=3);\ ...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-063.png}{53.00mm}
+
+\section{\raggedright Povray Objects}
+
+Above, we used pov3d to plot surfaces. The povray interface in Euler can also generate Povray objects. These objects are stored as strings in Euler, and need to be written to a Povray file.
+
+We start the output with povstart().
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(zoom=4);}
+\end{emtblock}
+
+First we define the three cylinders,\allowbreak{} and store them in strings in Euler.
+
+The functions povx() etc. simply returns the vector [1,0,0], which could be used instead.
+
+\begin{emtblock}
+\emtline{\textgreater{}c1=povcylinder({-}povx,povx,1,povlook(red));\ ...}
+\emtline{\textgreater{}c2=povcylinder({-}povy,povy,1,povlook(yellow));\ ...}
+\emtline{\textgreater{}c3=povcylinder({-}povz,povz,1,povlook(blue));\ ...}
+\end{emtblock}
+
+The strings contain Povray code, which we need not understand at that point.
+
+\begin{emtblock}
+\emtline{\textgreater{}c2}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{cylinder\ \{\ \textless{}0,0,{-}1\textgreater{},\ \textless{}0,0,1\textgreater{},\ 1}
+\emtline{\ texture\ \{\ pigment\ \{\ color\ rgb\ \textless{}0.941176,0.941176,0.392157\textgreater{}\ \}\ \ \}}
+\emtline{\ finish\ \{\ ambient\ 0.2\ \}}
+\emtline{\ \}}
+\end{emtblock}
+
+As you see, we added texture to the objects in three different colors.
+
+That is done by povlook(),\allowbreak{} which returns a string with the relevant Povray code. We can use the default Euler colors, or define our own color. We can also add transparency,\allowbreak{} or change the ambient light.
+
+\begin{emtblock}
+\emtline{\textgreater{}povlook(rgb(0.1,0.2,0.3),0.1,0.5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ texture\ \{\ pigment\ \{\ color\ rgbf\ \textless{}0.101961,0.2,0.301961,0.1\textgreater{}\ \}\ \ \}}
+\emtline{\ finish\ \{\ ambient\ 0.5\ \}}
+\end{emtblock}
+
+Now we define an intersection object, and write the result to the file.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povintersection([c1,c2,c3]));}
+\end{emtblock}
+
+The intersection of three cylinders is hard to visualize,\allowbreak{} if you never saw it before.
+
+\begin{emtblock}
+\emtline{\textgreater{}povend;}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-064.png}{53.00mm}
+
+The following functions generate a fractal recursively.
+
+The first function shows, how Euler handles simple Povray objects. The function povbox() returns a string, containing the box coordinates,\allowbreak{} the texture and the finish.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ onebox(x,y,z,d)\ :=\ povbox([x,y,z],[x+d,y+d,z+d],povlook());}
+\emtline{\textgreater{}function\ fractal\ (x,y,z,h,n)\ ...}
+\emtline{\$\ if\ n==1\ then\ writeln(onebox(x,y,z,h));}
+\emtline{\$\ else}
+\emtline{\$\ \ \ h=h/3;}
+\emtline{\$\ \ \ fractal(x,y,z,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x+2*h,y,z,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x,y+2*h,z,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x,y,z+2*h,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x+2*h,y+2*h,z,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x+2*h,y,z+2*h,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x,y+2*h,z+2*h,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x+2*h,y+2*h,z+2*h,h,n{-}1);}
+\emtline{\$\ \ \ fractal(x+h,y+h,z+h,h,n{-}1);}
+\emtline{\$\ endif;}
+\emtline{\$endfunction}
+\emtline{\textgreater{}povstart(fade=10,\textless{}shadow);}
+\emtline{\textgreater{}fractal({-}1,{-}1,{-}1,2,4);}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-065.png}{53.00mm}
+
+Differences allow cutting off one object from another. Like intersections,\allowbreak{} there are part of the CSG objects of Povray.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(light=[5,{-}5,5],fade=10);}
+\end{emtblock}
+
+For this demonstration,\allowbreak{} we define an object in Povray, instead of using a string in Euler. Definitions are written to the file immediately.
+
+A box coordinate of -1 just means [-1,\allowbreak{}-1,\allowbreak{}-1].
+
+\begin{emtblock}
+\emtline{\textgreater{}povdefine(\textquotedbl{}mycube\textquotedbl{},povbox({-}1,1));}
+\end{emtblock}
+
+We can use this object in povobject(),\allowbreak{} which returns a string as usual.
+
+\begin{emtblock}
+\emtline{\textgreater{}c1=povobject(\textquotedbl{}mycube\textquotedbl{},povlook(red));}
+\end{emtblock}
+
+We generate a second cube, and rotate and scale it a bit.
+
+\begin{emtblock}
+\emtline{\textgreater{}c2=povobject(\textquotedbl{}mycube\textquotedbl{},povlook(yellow),translate=[1,1,1],\ ...}
+\emtline{\textgreater{}\ \ rotate=xrotate(10°)+yrotate(10°),\ scale=1.2);}
+\end{emtblock}
+
+Then we take the difference of the two objects.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povdifference(c1,c2));}
+\end{emtblock}
+
+Now add three axes.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeAxis({-}1.2,1.2,axis=1);\ ...}
+\emtline{\textgreater{}writeAxis({-}1.2,1.2,axis=2);\ ...}
+\emtline{\textgreater{}writeAxis({-}1.2,1.2,axis=4);\ ...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-066.png}{53.00mm}
+
+\section{\raggedright Implicit Functions}
+
+Povray can plot the set where f(x,\allowbreak{}y,\allowbreak{}z)=\allowbreak{}0,\allowbreak{} just like the implicit parameter in plot3d. The results looks much better, however.
+
+The syntax for the functions is a bit different. You cannot use the output of Maxima or Euler expressions.
+
+\emtformula{11}{\begin{aligned}&((x^2+y^2-c^2)^2+(z^2-1)^2)*((y^2+z^2-c^2)^2+(x^2-1)^2)\\ &\quad *((z^2+x^2-c^2)^2+(y^2-1)^2)=d\end{aligned}}
+
+POV-Ray tidak membaca variabel Euler c dan d. Gunakan c=0.1 (c\textasciicircum{}2=\allowbreak{}0.01) dan d=0.1 langsung dalam rumus.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(angle=70°,height=50°,zoom=4);}
+\emtline{\textgreater{}writeln(povsurface(\textquotedbl{}(pow(pow(x,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(y,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}0.01,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(pow(z,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}1,\allowbreak{}2)\allowbreak{})\allowbreak{}*\allowbreak{}(pow(pow(y,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(z,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}0.01,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(pow(x,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}1,\allowbreak{}2)\allowbreak{})\allowbreak{}*\allowbreak{}(pow(pow(z,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(x,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}0.01,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(pow(y,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}1,\allowbreak{}2)\allowbreak{})\allowbreak{}{-}\allowbreak{}0.1\textquotedbl{},\allowbreak{}povlook(red)\allowbreak{},\allowbreak{}povbox({-}\allowbreak{}2,\allowbreak{}2,\allowbreak{}\textquotedbl{}\textquotedbl{})\allowbreak{},\allowbreak{}maxgradient=\allowbreak{}100)\allowbreak{})\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-067.png}{53.00mm}
+
+Jika POV-Ray masih melaporkan error, ulangi pembuatan scene dan jalankan povend(\textless{}exit) agar pesan POV-Ray terlihat.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(angle=25°,height=10°);}
+\emtline{\textgreater{}writeln(povsurface(\textquotedbl{}pow(x,\allowbreak{}2)\allowbreak{}+\allowbreak{}pow(y,\allowbreak{}2)\allowbreak{}*\allowbreak{}pow(z,\allowbreak{}2)\allowbreak{}{-}\allowbreak{}1\textquotedbl{},\allowbreak{}povlook(blue)\allowbreak{},\allowbreak{}povbox({-}\allowbreak{}2,\allowbreak{}2,\allowbreak{}\textquotedbl{}\textquotedbl{})\allowbreak{})\allowbreak{})\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-068.png}{53.00mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(angle=70°,height=50°,zoom=4);}
+\end{emtblock}
+
+Create the implicit surface. Note the different syntax in the expression.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povsurface(\textquotedbl{}pow(x,\allowbreak{}2)\allowbreak{}*\allowbreak{}y{-}\allowbreak{}pow(y,\allowbreak{}3)\allowbreak{}{-}\allowbreak{}pow(z,\allowbreak{}2)\allowbreak{}\textquotedbl{},\allowbreak{}povlook(green)\allowbreak{})\allowbreak{})\allowbreak{};\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}writeAxes();\ ...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-069.png}{53.00mm}
+
+\section{\raggedright Mesh Object}
+
+In this example, we show how to create a mesh object, and draw it with additional information.
+
+We like to maximize xy under the condition x+y=1 and demonstrate the tangential touching of the level lines.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(angle={-}10°,center=[0.5,0.5,0.5],zoom=7);}
+\end{emtblock}
+
+We cannot store the object in a string as before, since is too large. So we define the object in a Povray file using \#declare. The function povtriangle() does this automatically. It can accept normal vectors just like pov3d().
+
+The following defines the mesh object, and writes it immediately into the file.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=0:0.02:1;\ y=x\textquotesingle{};\ z=x*y;\ vx={-}y;\ vy={-}x;\ vz=1;}
+\emtline{\textgreater{}mesh=povtriangles(x,y,z,\textquotedbl{}\textquotedbl{},vx,vy,vz);}
+\end{emtblock}
+
+Now we define two discs, which will be intersected with the surface.
+
+\begin{emtblock}
+\emtline{\textgreater{}cl=povdisc([0.5,0.5,0],[1,1,0],2);\ ...}
+\emtline{\textgreater{}ll=povdisc([0,0,1/4],[0,0,1],2);}
+\end{emtblock}
+
+Write the surface minus the two discs.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povdifference(mesh,povunion([cl,ll]),povlook(green)));}
+\end{emtblock}
+
+Write the two intersections.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povintersection([mesh,cl],povlook(red)));\ ...}
+\emtline{\textgreater{}writeln(povintersection([mesh,ll],povlook(gray)));}
+\end{emtblock}
+
+Write a point at the maximum.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povpoint([1/\allowbreak{}2,\allowbreak{}1/\allowbreak{}2,\allowbreak{}1/\allowbreak{}4],\allowbreak{}povlook(gray)\allowbreak{},\allowbreak{}size=\allowbreak{}2*\allowbreak{}defaultpointsize)\allowbreak{})\allowbreak{};\allowbreak{}}
+\end{emtblock}
+
+Add axes and finish.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeAxes(0,1,0,1,0,1,d=0.015);\ ...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-070.png}{53.00mm}
+
+\section{\raggedright Anaglyphs in Povray}
+
+To generate an anaglyph for a red/cyan glasses, Povray must run twice from different camera positions. It generates two Povray files and two PNG files, which are loaded with the function loadanaglyph().
+
+Of course, you need red/cyan glasses to view the following examples properly.
+
+The function pov3d() has a simple switch to generate anaglyphs.
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}{-}exp({-}x\textasciicircum{}2{-}y\textasciicircum{}2)/2\textquotedbl{},r=2,height=45°,\textgreater{}anaglyph,\ ...}
+\emtline{\textgreater{}\ \ center=[0,0,0.5],zoom=3.5);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-071.png}{53.00mm}
+
+If you create a scene with objects, you need to put the generation of the scene into a function, and run it twice with different values for the anaglyph parameter.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ myscene\ ...}
+\emtline{\$\ \ s=povsphere(povc,1);}
+\emtline{\$\ \ cl=povcylinder({-}povz,povz,0.5);}
+\emtline{\$\ \ clx=povobject(cl,rotate=xrotate(90°));}
+\emtline{\$\ \ cly=povobject(cl,rotate=yrotate(90°));}
+\emtline{\$\ \ c=povbox([{-}1,{-}1,0],1);}
+\emtline{\$\ \ un=povunion([cl,clx,cly,c]);}
+\emtline{\$\ \ obj=povdifference(s,un,povlook(red));}
+\emtline{\$\ \ writeln(obj);}
+\emtline{\$\ \ writeAxes();}
+\emtline{\$endfunction}
+\end{emtblock}
+
+The function povanaglyph() does all this. The parameters are like in povstart() and povend() combined.
+
+\begin{emtblock}
+\emtline{\textgreater{}povanaglyph(\textquotedbl{}myscene\textquotedbl{},zoom=4.5);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-072.png}{53.00mm}
+
+\section{\raggedright Defining own Objects}
+
+The povray interface of Euler contains a lot of objects. But you are not restricted to these. You can create own objects, which combine other objects, or are completely new objects.
+
+We demonstrate a torus. The Povray command for this is "torus". So we return a string with this command and its parameters. Note that the torus is always centered at the origin. Muat ulang pustaka POV-Ray sebelum contoh objek mandiri ini.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}load\ povray;}
+\emtline{\textgreater{}defaultpovray=\textquotedbl{}E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ povdonat\ (r1,r2,look=\textquotedbl{}\textquotedbl{})\ ...}
+\emtline{\$\ \ return\ \textquotedbl{}torus\ \{\textquotedbl{}+r1+\textquotedbl{},\textquotedbl{}+r2+look+\textquotedbl{}\}\textquotedbl{};}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Here is our first torus.
+
+\begin{emtblock}
+\emtline{\textgreater{}t1=povdonat(0.8,0.2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{torus\ \{0.8,0.2\}}
+\end{emtblock}
+
+Let us use this object to create a second torus, translated and rotated.
+
+\begin{emtblock}
+\emtline{\textgreater{}t2=povobject(t1,rotate=xrotate(90°),translate=[0.8,0,0])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{object\ \{\ torus\ \{0.8,0.2\}}
+\emtline{\ rotate\ 90\ *x}
+\emtline{\ translate\ \textless{}0.8,0,0\textgreater{}}
+\emtline{\ \}}
+\end{emtblock}
+
+Now we place these objects into a scene. For the look, we use Phong Shading.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(center=[0.4,0,0],angle=0°,zoom=3.8,aspect=1.5);\ ...}
+\emtline{\textgreater{}writeln(povobject(t1,povlook(green,phong=1)));\ ...}
+\emtline{\textgreater{}writeln(povobject(t2,povlook(green,phong=1)));\ ...}
+\emtline{\textgreater{}povend(h=320,w=480);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-073.png}{79.41mm}
+
+If rendering fails, recreate the scene and use povend(h=\allowbreak{}320,\allowbreak{}w=\allowbreak{}480,\allowbreak{}\textless{}exit) to inspect the POV-Ray window. Here is a more elaborate example. We solve
+
+\emtformula{12}{Ax \le b, \quad x \ge 0, \quad c.x \to \text{Max.}}
+
+and show the feasible points and the optimum in a 3D plot.
+
+\begin{emtblock}
+\emtline{\textgreater{}A=[10,8,4;5,6,8;6,3,2;9,5,6];}
+\emtline{\textgreater{}b=[10,10,10,10]\textquotesingle{};}
+\emtline{\textgreater{}c=[1,1,1];}
+\end{emtblock}
+
+First, let us check, if this example has a solution at all.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=simplex(A,b,c,\textgreater{}max,\textgreater{}check)\textquotesingle{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 1,\ \ 0.5]}
+\end{emtblock}
+
+Yes, it has.
+
+Next we define two objects. The first is the plane
+
+\emtformula{13}{a \cdot x \le b}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ oneplane\ (a,b,look=\textquotedbl{}\textquotedbl{})\ ...}
+\emtline{\$\ \ return\ povplane(a,b,look)}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Then we define the intersection of all half spaces and a cube.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ adm\ (A,\ b,\ r,\ look=\textquotedbl{}\textquotedbl{})\ ...}
+\emtline{\$\ \ ol=[];}
+\emtline{\$\ \ loop\ 1\ to\ rows(A);\ ol=ol|oneplane(A[\#],b[\#]);\ end;}
+\emtline{\$\ \ ol=ol|povbox([0,0,0],[r,r,r]);}
+\emtline{\$\ \ return\ povintersection(ol,look);}
+\emtline{\$endfunction}
+\end{emtblock}
+
+We can now plot the scene.
+
+\begin{emtblock}
+\emtline{\textgreater{}povstart(angle=120°,center=[0.5,0.5,0.5],zoom=3.5);\ ...}
+\emtline{\textgreater{}writeln(adm(A,b,2,povlook(green,0.4)));\ ...}
+\emtline{\textgreater{}writeAxes(0,1.3,0,1.6,0,1.5);\ ...}
+\end{emtblock}
+
+The following is a circle around the optimum.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povintersection([povsphere(x,0.5),povplane(c,c.x\textquotesingle{})],\ ...}
+\emtline{\textgreater{}\ \ povlook(red,0.9)));}
+\end{emtblock}
+
+And an error in the direction of the optimum.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povarrow(x,c*0.5,povlook(red)));}
+\end{emtblock}
+
+We add text to the screen. Text is just a 3D object. We need to place and turn it according to our view.
+
+\begin{emtblock}
+\emtline{\textgreater{}writeln(povtext(\textquotedbl{}Linear\ \allowbreak{}Problem\textquotedbl{},\allowbreak{}[0,\allowbreak{}0.2,\allowbreak{}1.3],\allowbreak{}size=\allowbreak{}0.05,\allowbreak{}rotate=\allowbreak{}5°)\allowbreak{})\allowbreak{};\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}povend();}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-074.png}{53.00mm}
+
+\section{\raggedright More Examples}
+
+You can find some more examples for Povray in Euler in the following files.
+
+See: Examples/\allowbreak{}Dandelin Spheres
+
+See: Examples/\allowbreak{}Donat Math
+
+See: Examples/\allowbreak{}Trefoil Knot
+
+See: Examples/\allowbreak{}Optimization by Affine Scaling
+
+\section{\raggedright LATIHAN TOPIK 1–15: VISUALISASI GRAFIK 3D DENGAN EMT}
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+Daftar latihan: 1. Ekspresi Langsung 2. Variabel Ekspresi 3. Fungsi Numerik 4. Fungsi Simbolik 5. Data x, y, z dalam Ruang 3D 6. Grafik 3D Interaktif dan Animasi 7. Fungsi Parametrik 3D 8. Fungsi Implisit 3D 9. Titik pada Ruang 3D 10. Tampilan, Warna, dan Sudut Pandang Grafik 3D 11. Kontur dan Bidang Kontur Permukaan 3D 12. Grafik 3D dalam Modus Anaglif 13. Diagram Batang Tiga Dimensi 14. Permukaan Benda Putar 15. Grafik 3D dengan POV-Ray di EMT
+
+Bagian ini memuat lima belas latihan yang telah disusun pada notebook sumber. Setiap latihan terdiri atas uraian materi, penyelesaian dengan EMT, serta penjelasan hasil. Jalankan setiap perintah menggunakan ENTER dan simpan hasil plot di EMT. Hasil yang dijelaskan merupakan hasil matematis yang diharapkan;\allowbreak{} grafik harus diperiksa setelah eksekusi.
+
+\subsection*{\raggedright LATIHAN 01 — EKSPRESI LANGSUNG}
+
+Grafik fungsi dua variabel menggunakan ekspresi langsung.
+
+\subsubsection*{\raggedright 1.1 Uraian Materi (Teori)}
+
+Fungsi dua variabel mengaitkan setiap pasangan (x,y) di domain D dengan tepat satu bilangan real z. Grafiknya adalah himpunan titik (x,y,z) dengan z=f(x,y). Perintah plot3d("...") menerima rumus yang mengandung x dan y secara langsung, tanpa perlu mendefinisikan variabel baru.
+
+\emtformula{14}{z=f(x,y)=\cos(x)\sin(y),\qquad -\pi\leq x\leq\pi,\;-\pi\leq y\leq\pi.}
+
+\subsubsection*{\raggedright 1.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 1.2.a Contoh soal (Kalkulus multivariabel)}
+
+Gambarkan permukaan z=\allowbreak{}cos(x)sin(y) pada bidang x-y dengan batas -pi sampai pi. Tentukan kisaran nilai z serta jelaskan gelombang dan titik ekstrem permukaan.
+
+\subsubsection*{\raggedright \normalsize 1.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}cos(x)*sin(y)\textquotedbl{},a={-}pi,b=pi,c={-}pi,d=pi,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-075.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 1.2.c Contoh variasi dan hubungan dengan persamaan panas (opsional)}
+
+Fungsi u(x,\allowbreak{}y,\allowbreak{}t)=\allowbreak{}exp(-2t)cos(x)sin(y) memenuhi persamaan panas dua dimensi u\_t=\allowbreak{}u\_xx+\allowbreak{}u\_yy apabila koefisien difusi panas sama dengan 1.
+
+\emtformula{15}{u(x,y,t)=e^{-2t}\cos(x)\sin(y),\qquad \frac{\partial u}{\partial t}=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}.}
+
+Gambar pada t=1. Bandingkan tinggi gelombangnya dengan permukaan pada t=0.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}2)*cos(x)*sin(y)\textquotedbl{},a={-}pi,b=pi,c={-}pi,d=pi,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-076.png}{53.00mm}
+
+\subsubsection*{\raggedright 1.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 1.3.a Hasil contoh utama}
+
+Permukaan bergelombang pada arah x dan y karena cos(x) dan sin(y) bersifat periodik. Karena -1\textless{}=\allowbreak{}cos(x)\textless{}=\allowbreak{}1 dan -1\textless{}=\allowbreak{}sin(y)\textless{}=\allowbreak{}1,\allowbreak{} nilai fungsi berada pada interval [-1,1]. Sebagai contoh, f(0,\allowbreak{}pi/\allowbreak{}2)=\allowbreak{}1 dan f(0,\allowbreak{}-pi/\allowbreak{}2)=\allowbreak{}-1. Perpotongan dengan bidang z=0 terjadi jika cos(x)=0 atau sin(y)=0. Parameter hue menambahkan gradasi pencahayaan. Gambar dihasilkan langsung oleh EMT sesudah kode dijalankan;\allowbreak{} simpan hasilnya dalam notebook.
+
+\subsubsection*{\raggedright \normalsize 1.3.b Penjelasan hasil variasi}
+
+Penjelasan variasi: bentuk dan letak puncak tidak berubah, tetapi amplitudo turun dari 1 menjadi e\textasciicircum{}(-2), kira-kira 0.1353. Perubahan ini menggambarkan peluruhan suhu.
+
+\subsection*{\raggedright LATIHAN 02 — VARIABEL EKSPRESI}
+
+Grafik fungsi dua variabel dengan rumus dalam variabel ekspresi.
+
+\subsubsection*{\raggedright 2.1 Uraian Materi (Teori)}
+
+Variabel ekspresi adalah variabel yang menyimpan teks/\allowbreak{}string rumus, misalnya "cos(x)*\allowbreak{}sin(y)". plot3d kemudian mengambil teks tersebut untuk membentuk permukaan. Perbedaannya dari subtopik 1 hanya cara menyimpan rumus; bentuk grafik tetap sama selama rumus dan domain sama.
+
+\emtformula{16}{z=f(x,y)=\cos(x)\sin(y),\qquad (x,y)\in[-\pi,\pi]^2.}
+
+\subsubsection*{\raggedright 2.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 2.2.a Contoh soal}
+
+Simpan fungsi z=\allowbreak{}cos(x)sin(y) di dalam variabel rumusGelombang,\allowbreak{} kemudian gambarkan grafiknya pada domain [-pi,pi] x [-pi,pi].
+
+\subsubsection*{\raggedright \normalsize 2.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}rumusGelombang=\textquotedbl{}cos(x)*sin(y)\textquotedbl{};}
+\emtline{\textgreater{}plot3d(rumusGelombang,a={-}pi,b=pi,c={-}pi,d=pi,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-077.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 2.2.c Variasi: kalikan amplitudo permukaan dengan faktor 2.}
+
+\begin{emtblock}
+\emtline{\textgreater{}rumusGelombang=\textquotedbl{}2*cos(x)*sin(y)\textquotedbl{};}
+\emtline{\textgreater{}plot3d(rumusGelombang,a={-}pi,b=pi,c={-}pi,d=pi,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-078.png}{53.00mm}
+
+\subsubsection*{\raggedright 2.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 2.3.a Hasil contoh utama}
+
+Hasil plot sama dengan subtopik 1: permukaan sinusoidal dengan nilai z dalam [-1,1]. Manfaat variabel ekspresi: rumus bisa dipakai lagi tanpa mengetik ulang pada setiap plot. Untuk membuktikan bahwa variabel dapat diedit, jalankan variasi berikut.
+
+\subsubsection*{\raggedright \normalsize 2.3.b Penjelasan hasil variasi}
+
+Hasil variasi: tinggi maksimum menjadi 2 dan minimum menjadi -2, sedangkan letak puncak, lembah, serta pola gelombang tetap sama.
+
+\subsection*{\raggedright LATIHAN 03 — FUNGSI NUMERIK}
+
+Grafik fungsi dua variabel dengan definisi fungsi numerik.
+
+\subsubsection*{\raggedright 3.1 Uraian Materi (Teori)}
+
+Fungsi numerik menerima input angka x dan y, lalu menghitung suatu nilai f(x,y). Definisi function nama(x,y) := ... membuat fungsi yang dapat dihitung untuk nilai tertentu. Untuk memplot fungsi yang telah didefinisikan,\allowbreak{} plot3d menerima nama fungsi sebagai string.
+
+\emtformula{17}{g:\mathbb{R}^2\to\mathbb{R},\qquad g(x,y)=\cos(x)\sin(y).}
+
+\subsubsection*{\raggedright 3.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 3.2.a Contoh soal}
+
+Definisikan g(x,\allowbreak{}y)=\allowbreak{}cos(x)sin(y) sebagai fungsi numerik, periksa nilai g(0,\allowbreak{}pi/\allowbreak{}2),\allowbreak{} dan tampilkan grafik permukaannya pada [-pi,pi] x [-pi,pi].
+
+\subsubsection*{\raggedright \normalsize 3.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ gelombangNumerik(x,y)\ :=\ cos(x)*sin(y);}
+\emtline{\textgreater{}gelombangNumerik(0,pi/2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1}
+\end{emtblock}
+
+Hasil yang diharapkan untuk pemanggilan fungsi: 1.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}gelombangNumerik\textquotedbl{},a={-}pi,b=pi,c={-}pi,d=pi,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-079.png}{53.00mm}
+
+\subsubsection*{\raggedright 3.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 3.3.a Hasil contoh utama}
+
+Grafik yang muncul identik dengan subtopik 1 dan plot pertama subtopik 2. Berbeda dengan variabel ekspresi yang menyimpan teks, fungsi numerik dapat dievaluasi secara langsung, misalnya g(0,\allowbreak{}pi/\allowbreak{}2)=\allowbreak{}1 dan g(0,0)=0. Pendekatan ini sesuai untuk fungsi yang digunakan berulang kali atau menerima parameter.
+
+\subsubsection*{\raggedright \normalsize 3.3.b Kesimpulan perbandingan}
+
+Cara 1: plot3d("cos(x)*\allowbreak{}sin(y)") memasukkan rumus secara langsung. Cara 2: rumusGelombang=\allowbreak{}"cos(x)*\allowbreak{}sin(y)" menyimpan rumus dalam variabel ekspresi. Cara 3: function gelombangNumerik(x,\allowbreak{}y) := ... mendefinisikan fungsi yang bisa dihitung. Ketiganya memvisualisasikan permukaan matematika yang sama jika rumus dan domainnya sama. Untuk laporan akhir, ambil tangkapan layar hasil di EMT dan tempelkan pada dokumen Word.
+
+\subsection*{\raggedright LATIHAN 04 — FUNGSI SIMBOLIK}
+
+Grafik fungsi dua variabel dengan definisi fungsi simbolik.
+
+\subsubsection*{\raggedright 4.1 Uraian Materi (Teori)}
+
+Fungsi simbolik didefinisikan menggunakan operator \&=, sehingga rumusnya dapat diproses oleh Maxima dan dipakai untuk perhitungan maupun pembuatan grafik. Perintah plot3d menggambar permukaan dari nilai fungsi pada setiap pasangan (x,y). Sebagai contoh, dipilih model peluruhan suhu yang melibatkan fungsi eksponensial dan kosinus. Di sini y mewakili waktu t, sedangkan x menyatakan posisi.
+
+\emtformula{18}{z=u(x,y)=e^{-y}\cos(x),\qquad -\pi\leq x\leq\pi,\;0\leq y\leq4.}
+
+Model ini menyelesaikan persamaan panas satu dimensi u\_t=u\_xx dengan koefisien difusi 1. Besaran u adalah selisih suhu dari keadaan setimbang.
+
+\emtformula{19}{\frac{\partial u}{\partial t}=\frac{\partial^2u}{\partial x^2},\qquad u(x,0)=\cos(x).}
+
+\subsubsection*{\raggedright 4.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 4.2.a Contoh soal (Kalkulus dan persamaan panas)}
+
+Definisikan u(x,\allowbreak{}y)=\allowbreak{}exp(-y)*\allowbreak{}cos(x) sebagai fungsi simbolik. Gambarkan permukaannya pada -pi\textless{}=\allowbreak{}x\textless{}=\allowbreak{}pi dan 0\textless{}=y\textless{}=4. Tentukan u(0,0) dan u(0,1), serta jelaskan pengaruh waktu terhadap amplitudo grafik. Periksa bahwa u\_y=u\_xx.
+
+\subsubsection*{\raggedright \normalsize 4.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&remvalue(x,y);}
+\emtline{\textgreater{}function\ panasSimbolik(x,y)\ \&=\ exp({-}y)*cos(x);}
+\emtline{\textgreater{}panasSimbolik(0,0)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}panasSimbolik(0,1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.367879441171}
+\end{emtblock}
+
+Hasil yang diharapkan: u(0,0)=1 dan u(0,\allowbreak{}1)=\allowbreak{}e\textasciicircum{}(-1),\allowbreak{} sekitar 0.3679.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}panasSimbolik\textquotedbl{},a={-}pi,b=pi,c=0,d=4,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-080.png}{53.00mm}
+
+Jalankan perintah plot3d di EMT untuk menghasilkan grafik dan menyimpannya. Untuk memeriksa hubungan persamaan panas secara simbolik, hitung turunan berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ on}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ on\ (compatibility\ mode)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue(x,y);}
+\emtline{\textgreater{}diff(panasSimbolik(x,y),y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ y}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ cos(x)\ E}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}diff(panasSimbolik(x,y),x,2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ y}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ cos(x)\ E}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+Kedua hasil turunan diharapkan sama, yaitu -exp(-y)*\allowbreak{}cos(x).
+
+\subsubsection*{\raggedright \normalsize 4.2.c Variasi: peluruhan lebih cepat}
+
+Jika koefisien difusi diubah menjadi 2, penyelesaian u\_t=\allowbreak{}2*\allowbreak{}u\_xx dengan kondisi awal cos(x) adalah u(x,\allowbreak{}t)=\allowbreak{}exp(-2t)*\allowbreak{}cos(x).
+
+\emtformula{20}{u(x,t)=e^{-2t}\cos(x),\qquad \frac{\partial u}{\partial t}=2\frac{\partial^2u}{\partial x^2}.}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ panasSimbolikCepat(x,y)\ \&=\ exp({-}2*y)*cos(x);}
+\emtline{\textgreater{}plot3d(\textquotedbl{}panasSimbolikCepat\textquotedbl{},a={-}pi,b=pi,c=0,d=4,n=60,\textgreater{}hue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-081.png}{53.00mm}
+
+\subsubsection*{\raggedright 4.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 4.3.a Hasil contoh utama}
+
+Pada y=0, penampang grafik berbentuk gelombang kosinus dengan amplitudo 1. Pada y=1, amplitudo berkurang menjadi e\textasciicircum{}(-1), sekitar 0.3679, dan pada y=4 menjadi e\textasciicircum{}(-4), sekitar 0.0183. Posisi puncak dan lembah tidak berubah, tetapi seluruh permukaan semakin mendekati bidang z=0 seiring waktu. Hasil turunan u\_y=u\_xx menunjukkan bahwa model ini memenuhi persamaan panas. Nilai negatif pada grafik menunjukkan suhu di bawah titik setimbang.
+
+\subsubsection*{\raggedright \normalsize 4.3.b Penjelasan hasil variasi}
+
+Pada y=1, amplitudo menjadi e\textasciicircum{}(-2), sekitar 0.1353. Bandingkan dengan grafik sebelumnya: bentuk gelombang tetap sama, tetapi peredamannya lebih cepat. Jalankan kedua grafik di EMT agar perbedaannya terlihat pada hasil plot 3D.
+
+\subsection*{\raggedright LATIHAN 05 — DATA X, Y, Z DALAM RUANG 3D}
+
+Menggambar permukaan 3D menggunakan data koordinat x, y, dan z.
+
+\subsubsection*{\raggedright 5.1 Uraian Materi (Teori)}
+
+Data dalam ruang tiga dimensi dinyatakan sebagai pasangan tiga koordinat (x,y,z). Untuk menggambar permukaan,\allowbreak{} nilai x dan y disusun sebagai vektor baris dan vektor kolom, sehingga seluruh pasangan pada kisi dapat digunakan menghitung z. Perintah plot3d(x,\allowbreak{}y,\allowbreak{}z) menerima data koordinat ini; pada contoh di bawah, t menyatakan koordinat x, s menyatakan koordinat y, dan t*s menyatakan z.
+
+\emtformula{21}{z=f(x,y)=xy,\qquad -1\leq x\leq1,\;-1\leq y\leq1.}
+
+\subsubsection*{\raggedright 5.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 5.2.a Contoh soal (Kalkulus multivariabel)}
+
+Buatlah permukaan z=xy menggunakan tiga kumpulan data koordinat (x,y,z), bukan memasukkan string rumus "x*y" ke plot3d. Tentukan nilai z di keempat titik sudut domain dan jelaskan mengapa permukaan disebut bidang pelana.
+
+\subsubsection*{\raggedright \normalsize 5.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}t={-}1:0.1:1;}
+\emtline{\textgreater{}s=({-}1:0.1:1)\textquotesingle{};}
+\emtline{\textgreater{}plot3d(t,s,t*s,grid=10):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-082.png}{53.00mm}
+
+Perintah t membentuk vektor baris berisi nilai x dari -1 sampai 1. Transpos (') pada s mengubahnya menjadi vektor kolom berisi nilai y. Perkalian t*s menghasilkan matriks nilai z=xy untuk setiap titik pada kisi. Jalankan plot3d di EMT untuk melihat permukaan 3D dan simpan hasilnya.
+
+\subsubsection*{\raggedright \normalsize 5.2.c Variasi: perubahan skala ketinggian}
+
+Kalikan semua nilai z dengan 2 untuk membandingkan bentuk permukaan.
+
+\emtformula{22}{z=2xy,\qquad -1\leq x\leq1,\;-1\leq y\leq1.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(t,s,2*t*s,grid=10):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-083.png}{53.00mm}
+
+\subsubsection*{\raggedright 5.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 5.3.a Hasil contoh utama}
+
+Grafik z=xy disebut paraboloid hiperbolik atau permukaan pelana. Di titik asal (0,0,0), permukaan naik pada satu arah dan turun pada arah lain. Sepanjang y=x, nilai z=x\textasciicircum{}2 membentuk parabola yang terbuka ke atas. Sepanjang y=-x, nilai z=-x\textasciicircum{}2 membentuk parabola yang terbuka ke bawah. Nilai z di (1,1) dan (-1,-1) adalah 1, sedangkan di (1,-1) dan (-1,1) adalah -1. Pada sumbu x atau sumbu y, nilai z=0. Dengan demikian, titik asal bukan maksimum atau minimum lokal, melainkan titik pelana. Penggunaan data t, s, dan t*s membedakan topik ini dari penulisan ekspresi fungsi secara langsung pada subtopik 1.
+
+\subsubsection*{\raggedright \normalsize 5.3.b Penjelasan hasil variasi}
+
+Bentuk pelana dan letak titik asal tetap sama, sedangkan nilai z maksimum pada domain naik dari 1 menjadi 2 dan nilai minimumnya turun dari -1 menjadi -2. Perhatikan perubahan skala vertikal pada kedua grafik.
+
+\subsection*{\raggedright LATIHAN 06 — GRAFIK 3D INTERAKTIF DAN ANIMASI}
+
+Membuat permukaan tiga dimensi yang dapat diputar secara manual dan dianimasikan.
+
+\subsubsection*{\raggedright 6.1 Uraian Materi (Teori)}
+
+Grafik 3D interaktif memungkinkan pengamat mengganti sudut pandang tanpa mengubah rumus fungsi. Pada EMT, opsi \textgreater{}user membuka mode interaktif. Gunakan tombol panah kiri/\allowbreak{}kanan/\allowbreak{}atas/\allowbreak{}bawah untuk memutar sudut pandang, tombol + atau - untuk memperbesar atau memperkecil tampilan, tombol spasi untuk kembali ke tampilan awal, dan ENTER untuk mengakhiri interaksi. Animasi berbeda dengan interaksi manual: perintah rotate("namaFungsi") mengubah sudut pandang secara bertahap, menggambar sejumlah bingkai, kemudian memainkan rangkaian bingkai itu sebagai animasi. Contoh ini memakai permukaan pelana dari topik 5, tetapi menuliskan persamaannya langsung agar setiap perintah pada topik 6 dapat dijalankan sendiri.
+
+\emtformula{23}{z=f(x,y)=xy,\qquad -2\leq x\leq2,\;-2\leq y\leq2.}
+
+\subsubsection*{\raggedright 6.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 6.2.a Contoh soal (visualisasi Kalkulus multivariabel)}
+
+Gambarkan permukaan pelana z=xy secara interaktif. Putar grafik untuk mengamati bahwa penampang y=x terbuka ke atas, sedangkan penampang y=-x terbuka ke bawah. Selanjutnya buat animasi rotasi dari permukaan yang sama.
+
+\subsubsection*{\raggedright \normalsize 6.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\subsubsection*{\raggedright \normalsize 6.2.b.1 Grafik interaktif: sesudah jendela grafik muncul, tekan tombol panah}
+
+beberapa kali, lalu akhiri mode interaktif dengan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x*y\textquotedbl{},a={-}2,b=2,c={-}2,d=2,grid=10,\textgreater{}user):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-084.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 6.2.b.2 Animasi: definisikan fungsi penggambar terlebih dahulu, kemudian}
+
+panggil rotate untuk membuat dan memainkan bingkai rotasi.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ \allowbreak{}plotPelana\ \allowbreak{}()\allowbreak{}\ \allowbreak{}:=\allowbreak{}\ \allowbreak{}plot3d(\textquotedbl{}x*\allowbreak{}y\textquotedbl{},\allowbreak{}a=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}b=\allowbreak{}2,\allowbreak{}c=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}d=\allowbreak{}2,\allowbreak{}grid=\allowbreak{}10)\allowbreak{};\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}rotate(\textquotedbl{}plotPelana\textquotedbl{});\ plotPelana():}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-085.png}{53.00mm}
+
+Kedua contoh menggunakan permukaan yang sama; perbedaannya terletak pada cara sudut pandang diubah. Jalankan perintah-perintah tersebut di EMT.
+
+\subsubsection*{\raggedright \normalsize 6.2.c Variasi: permukaan pelana dengan ketinggian diperbesar}
+
+Bandingkan visualisasi interaktif z=xy dan z=2xy pada domain yang sama.
+
+\emtformula{24}{z=2xy,\qquad -2\leq x\leq2,\;-2\leq y\leq2.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}2*x*y\textquotedbl{},a={-}2,b=2,c={-}2,d=2,grid=10,\textgreater{}user):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-086.png}{53.00mm}
+
+\subsubsection*{\raggedright 6.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 6.3.a Hasil contoh utama}
+
+Pada grafik interaktif,\allowbreak{} tombol panah mengubah arah pandang, bukan nilai x, y, atau z. Ketika grafik diputar, bentuk pelana terlihat lebih jelas: permukaan naik pada arah y=x karena z=x\textasciicircum{}2, tetapi turun pada arah y=-x karena z=-x\textasciicircum{}2. Titik (0,0,0) tetap merupakan titik pelana. Pada animasi, EMT menampilkan rangkaian tampilan dari sudut berbeda. Animasi rotasi bukan perubahan bentuk permukaan terhadap waktu: persamaan z=xy tetap sama untuk semua bingkai. Untuk laporan, simpan beberapa gambar dari sudut pandang berbeda dan jelaskan bahwa gambar statis tidak dapat memperlihatkan gerak animasinya.
+
+\subsubsection*{\raggedright \normalsize 6.3.b Penjelasan hasil variasi}
+
+Ketika koefisien berubah dari 1 menjadi 2, ketinggian dan kedalaman menjadi dua kali lipat, tetapi titik pelana dan arah cekung penampang tidak berubah. Putar kedua grafik untuk membandingkan kemiringannya.
+
+\subsection*{\raggedright LATIHAN 07 — FUNGSI PARAMETRIK 3D}
+
+Menggambar kurva ruang berbentuk heliks dengan tiga fungsi parameter.
+
+\subsubsection*{\raggedright 7.1 Uraian Materi (Teori)}
+
+Kurva parametrik dalam ruang dinyatakan oleh tiga fungsi dari parameter t, yaitu x=x(t), y=y(t), dan z=z(t). Setiap nilai t menunjukkan satu titik pada kurva. Pada heliks, pasangan (x,y) bergerak melingkar,\allowbreak{} sedangkan koordinat z berubah secara teratur sehingga kurva naik sepanjang sumbu z.
+
+\emtformula{25}{\mathbf{r}(t)=(\cos t,\sin t,\frac{t}{2\pi}),\qquad 0\leq t\leq4\pi.}
+
+\subsubsection*{\raggedright 7.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 7.2.a Contoh soal (Kalkulus parametrik)}
+
+Gambarkan heliks berjari-jari 1 dengan dua putaran penuh. Tentukan titik awal, titik akhir, dan pertambahan ketinggian setiap putaran.
+
+\subsubsection*{\raggedright \normalsize 7.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}t7=linspace(0,4*pi,400);}
+\emtline{\textgreater{}plot3d(cos(t7),sin(t7),t7/(2*pi),\textgreater{}wire,linewidth=3,wirecolor=blue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-087.png}{53.00mm}
+
+Vektor t7 berisi 400 nilai parameter. Opsi \textgreater{}wire meminta EMT menggambar kurva, bukan permukaan yang terbentang pada suatu kisi.
+
+\subsubsection*{\raggedright \normalsize 7.2.c Variasi: menambah jumlah putaran menjadi empat}
+
+Perpanjang domain parameter sampai 8*pi dengan rumus yang sama.
+
+\emtformula{26}{\mathbf{r}(t)=(\cos t,\sin t,\frac{t}{2\pi}),\qquad 0\leq t\leq8\pi.}
+
+\begin{emtblock}
+\emtline{\textgreater{}t7=linspace(0,8*pi,800);}
+\emtline{\textgreater{}plot3d(cos(t7),sin(t7),t7/(2*pi),\textgreater{}wire,linewidth=3,wirecolor=blue):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-088.png}{53.00mm}
+
+\subsubsection*{\raggedright 7.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 7.3.a Hasil contoh utama}
+
+Identitas cos(t)\textasciicircum{}2+\allowbreak{}sin(t)\textasciicircum{}2=\allowbreak{}1 menjamin proyeksi kurva ke bidang x-y berupa lingkaran satuan. Titik awal saat t=0 adalah (1,0,0), sedangkan titik akhir saat t=4*pi adalah (1,0,2). Setiap kenaikan t sebesar 2*pi menghasilkan satu putaran dan kenaikan z sebesar 1. Karena x dan y berulang tetapi z terus bertambah,\allowbreak{} grafik berbentuk spiral ruang. Grafik ini adalah kurva satu dimensi di ruang 3D, bukan permukaan 3D.
+
+\subsubsection*{\raggedright \normalsize 7.3.b Penjelasan hasil variasi}
+
+Heliks sekarang mempunyai empat putaran dan mencapai z=4. Jari-jari serta pertambahan tinggi per putaran tetap sama.
+
+\subsection*{\raggedright LATIHAN 08 — FUNGSI IMPLISIT 3D}
+
+Menggambar irisan permukaan bola yang didefinisikan oleh persamaan implisit.
+
+\subsubsection*{\raggedright 8.1 Uraian Materi (Teori)}
+
+Permukaan implisit merupakan himpunan titik (x,y,z) yang memenuhi F(x,\allowbreak{}y,\allowbreak{}z)=\allowbreak{}0. Berbeda dengan grafik z=f(x,y), persamaan implisit tidak harus dipecahkan menjadi satu nilai z untuk setiap pasangan (x,y). Persamaan x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2=\allowbreak{}R\textasciicircum{}2 menggambarkan bola berjari-jari R yang berpusat pada titik asal. EMT dapat memperlihatkannya melalui irisan sejajar bidang koordinat dengan parameter implicit.
+
+\emtformula{27}{F(x,y,z)=x^2+y^2+z^2-4=0,\qquad R=2.}
+
+\subsubsection*{\raggedright 8.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 8.2.a Contoh soal (Geometri analitik ruang)}
+
+Gambarkan himpunan titik yang memenuhi x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2=\allowbreak{}4 dan jelaskan bentuk irisan permukaan apabila z bernilai konstan.
+
+\subsubsection*{\raggedright \normalsize 8.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2+z\textasciicircum{}2{-}4\textquotedbl{},r=2.5,implicit=7):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-089.png}{53.00mm}
+
+implicit=\allowbreak{}1 menampilkan irisan sejajar bidang y-z; implicit=\allowbreak{}2 irisan sejajar bidang x-z; implicit=\allowbreak{}4 irisan sejajar bidang x-y. Jumlah 1+2+4=7 meminta ketiga keluarga irisan sekaligus. Opsi ini menggambar irisan permukaan,\allowbreak{} bukan membuat bola padat.
+
+\subsubsection*{\raggedright \normalsize 8.2.c Variasi: bola berjari-jari 3}
+
+Ubah konstanta 4 menjadi 9 dan sesuaikan batas tampilan menjadi 3.5.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2+z\textasciicircum{}2{-}9\textquotedbl{},r=3.5,implicit=7):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-090.png}{53.00mm}
+
+\subsubsection*{\raggedright 8.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 8.3.a Hasil contoh utama}
+
+Pada penampang z=c, persamaan menjadi x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2=\allowbreak{}4-c\textasciicircum{}2. Untuk -2\textless{}c\textless{}2, penampang merupakan lingkaran berjari-jari sqrt(4-c\textasciicircum{}2). Ketika c=0, lingkaran paling besar berjari-jari 2. Pada c=2 atau c=-2, penampang menyusut menjadi satu titik. Tidak ada titik permukaan apabila |c|\textgreater{}2. Irisan pada bidang x-z dan y-z mengikuti prinsip serupa karena persamaannya simetris. Grafik EMT diharapkan memperlihatkan rangkaian irisan melingkar.
+
+\emtformula{28}{x^2+y^2=4-c^2,\qquad -2\leq c\leq 2.}
+
+\subsubsection*{\raggedright \normalsize 8.3.b Penjelasan hasil variasi}
+
+Radius meningkat dari 2 menjadi 3; pusat bola tetap (0,0,0). Bandingkan diameter penampang terbesar pada kedua grafik.
+
+\subsection*{\raggedright LATIHAN 09 — TITIK PADA RUANG 3D}
+
+Menggambar beberapa titik terpisah berdasarkan tiga koordinatnya.
+
+\subsubsection*{\raggedright 9.1 Uraian Materi (Teori)}
+
+Titik pada ruang tiga dimensi mempunyai koordinat (x,y,z). Ketiga bilangan menunjukkan posisi sepanjang tiga sumbu yang saling tegak lurus. Berbeda dengan topik 5, input sekarang berisi titik-titik terpisah, bukan data kisi yang digabung menjadi permukaan.
+
+\emtformula{29}{A=(1,2,3),\quad B=(-1,1,2),\quad C=(0,-2,1).}
+
+\subsubsection*{\raggedright 9.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 9.2.a Contoh soal (Geometri analitik)}
+
+Gambarkan titik A, B, dan C pada ruang 3D. Tentukan jarak tiap titik dari titik asal O(0,0,0), lalu jelaskan kedudukannya relatif terhadap sumbu.
+
+\subsubsection*{\raggedright \normalsize 9.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}xp=[1,{-}1,0];}
+\emtline{\textgreater{}yp=[2,1,{-}2];}
+\emtline{\textgreater{}zp=[3,2,1];}
+\emtline{\textgreater{}plot3d(xp,yp,zp,points=true,style=\textquotedbl{}.\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-091.png}{53.00mm}
+
+Ketiga vektor mempunyai tiga elemen. Elemen dengan indeks sama membentuk satu titik. EMT menampilkan penanda titik, sedangkan nama A, B, dan C dicocokkan dari urutan data di atas.
+
+\subsubsection*{\raggedright \normalsize 9.2.c Variasi: refleksi terhadap bidang y-z}
+
+Refleksi terhadap bidang y-z mengubah x menjadi -x, sedangkan koordinat y dan z tetap. Bandingkan dengan grafik pertama.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d({-}xp,yp,zp,points=true,style=\textquotedbl{}.\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-092.png}{53.00mm}
+
+\subsubsection*{\raggedright 9.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 9.3.a Hasil contoh utama}
+
+Titik A berada pada x\textgreater{}0,\allowbreak{}y\textgreater{}0,\allowbreak{}z\textgreater{}0;\allowbreak{} B memiliki x\textless{}0,\allowbreak{}y\textgreater{}0,\allowbreak{}z\textgreater{}0;\allowbreak{} dan C berada pada bidang y-z karena x=0. Jarak dari O diperoleh dengan rumus d=\allowbreak{}sqrt(x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2). Oleh karena itu OA=\allowbreak{}sqrt(14),\allowbreak{} OB=\allowbreak{}sqrt(6),\allowbreak{} dan OC=\allowbreak{}sqrt(5). Titik-titik berdiri sendiri dan tidak dihubungkan menjadi permukaan. Opsi points=\allowbreak{}true menghindari interpretasi ketiga vektor sebagai kisi.
+
+\emtformula{30}{OA=\sqrt{14},\qquad OB=\sqrt{6},\qquad OC=\sqrt{5}.}
+
+\subsubsection*{\raggedright \normalsize 9.3.b Penjelasan hasil variasi}
+
+A berpindah ke (-1,2,3), B ke (1,1,2), dan C tetap (0,-2,1). Jarak setiap titik dari O tidak berubah akibat refleksi.
+
+\subsection*{\raggedright LATIHAN 10 — TAMPILAN, WARNA, DAN SUDUT PANDANG GRAFIK 3D}
+
+Mengatur cara melihat permukaan paraboloid tanpa mengubah rumusnya.
+
+\subsubsection*{\raggedright 10.1 Uraian Materi (Teori)}
+
+Graf fungsi z=f(x,y) memiliki sifat matematis yang tetap, tetapi penampilannya dapat diatur melalui cahaya, warna, garis kisi, sudut horizontal (angle), sudut vertikal (height), serta zoom. Pilihan tersebut mengubah penyajian visual, bukan lokasi titik pada permukaan atau nilai fungsi yang dihitung.
+
+\emtformula{31}{z=x^2+y^2,\qquad -2\leq x\leq2,\;-2\leq y\leq2.}
+
+\subsubsection*{\raggedright 10.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 10.2.a Contoh soal (Kalkulus multivariabel)}
+
+Tampilkan paraboloid z=x\textasciicircum{}2+y\textasciicircum{}2 dengan dua pengaturan visual yang berbeda. Bandingkan warna, garis kisi, dan arah pengamatan.
+
+\subsubsection*{\raggedright \normalsize 10.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\subsubsection*{\raggedright \normalsize 10.2.b.1 Tampilan dengan pencahayaan dan kisi permukaan.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2\textquotedbl{},\allowbreak{}a=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}b=\allowbreak{}2,\allowbreak{}c=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}d=\allowbreak{}2,\allowbreak{}\textgreater{}hue,\allowbreak{}grid=\allowbreak{}12,\allowbreak{}angle=\allowbreak{}30°,\allowbreak{}height=\allowbreak{}20°)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-093.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 10.2.b.2 Tampilan dengan skema warna spektral dan sudut pandang berbeda.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2\textquotedbl{},\allowbreak{}a=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}b=\allowbreak{}2,\allowbreak{}c=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}d=\allowbreak{}2,\allowbreak{}\textgreater{}spectral,\allowbreak{}grid=\allowbreak{}12,\allowbreak{}angle=\allowbreak{}60°,\allowbreak{}height=\allowbreak{}45°)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-094.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 10.2.c Variasi: warna permukaan dan garis kontur}
+
+Ubah warna dasar menjadi biru dan tambahkan garis ketinggian.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2\textquotedbl{},\allowbreak{}a=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}b=\allowbreak{}2,\allowbreak{}c=\allowbreak{}{-}\allowbreak{}2,\allowbreak{}d=\allowbreak{}2,\allowbreak{}color=\allowbreak{}blue,\allowbreak{}\textgreater{}contour,\allowbreak{}angle=\allowbreak{}45°,\allowbreak{}height=\allowbreak{}30°)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-095.png}{53.00mm}
+
+\subsubsection*{\raggedright 10.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 10.3.a Hasil contoh utama}
+
+Kedua plot adalah paraboloid eliptik yang terbuka ke atas dengan titik minimum di (0,0,0). Perpotongan dengan bidang z=c, untuk c\textgreater{}=0, menghasilkan lingkaran x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2=\allowbreak{}c. Pada kedua gambar, titik tertinggi dalam domain kotak berada di sudut-sudut (x,\allowbreak{}y)=\allowbreak{}(+\allowbreak{}/\allowbreak{}-2,\allowbreak{}+\allowbreak{}/\allowbreak{}-2) dengan z=8. Perbedaan warna dan sudut pandang tidak mengubah persamaan fungsi.
+
+\subsubsection*{\raggedright \normalsize 10.3.b Penjelasan hasil variasi}
+
+Garis kontur menunjukkan kumpulan titik dengan nilai z yang sama, sedangkan pilihan warna hanya memengaruhi tampilan grafik.
+
+\subsection*{\raggedright LATIHAN 11 — KONTUR DAN BIDANG KONTUR PERMUKAAN 3D}
+
+Menampilkan garis ketinggian dan proyeksinya pada bidang di bawah grafik.
+
+\subsubsection*{\raggedright 11.1 Uraian Materi (Teori)}
+
+Kurva kontur fungsi dua variabel merupakan himpunan titik (x,y) yang memiliki nilai fungsi konstan, yaitu f(x,y)=c. Pada permukaan Gaussian, garis-garis kontur berbentuk lingkaran yang berpusat di O. EMT mendukung \textgreater{}contour untuk garis kontur pada permukaan dan \textgreater{}cp untuk menampilkan bidang kontur di bawah permukaan.
+
+\emtformula{32}{z=e^{-(x^2+y^2)},\qquad -2\leq x,y\leq2.}
+
+\subsubsection*{\raggedright 11.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 11.2.a Contoh soal (Kalkulus multivariabel)}
+
+Gambarkan permukaan Gaussian dan kurva kontur pada level z=0.2, 0.4, 0.6, dan 0.8. Kemudian tambahkan bidang kontur bawahnya.
+
+\subsubsection*{\raggedright \normalsize 11.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\subsubsection*{\raggedright \normalsize 11.2.b.1 Garis-garis kontur pada permukaan.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}\allowbreak{}x\textasciicircum{}2{-}\allowbreak{}y\textasciicircum{}2)\allowbreak{}\textquotedbl{},\allowbreak{}r=\allowbreak{}2,\allowbreak{}n=\allowbreak{}80,\allowbreak{}\textgreater{}contour,\allowbreak{}\textgreater{}spectral,\allowbreak{}level=\allowbreak{}0.2:0.2:0.8)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-096.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 11.2.b.2 Proyeksi kontur ke sebuah bidang di bawah permukaan.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}\allowbreak{}x\textasciicircum{}2{-}\allowbreak{}y\textasciicircum{}2)\allowbreak{}\textquotedbl{},\allowbreak{}r=\allowbreak{}2,\allowbreak{}n=\allowbreak{}80,\allowbreak{}\textgreater{}contour,\allowbreak{}\textgreater{}cp,\allowbreak{}cpcolor=\allowbreak{}green,\allowbreak{}cpdelta=\allowbreak{}0.2)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-097.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 11.2.c Variasi: mengubah warna dan jarak bidang kontur}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}exp({-}\allowbreak{}x\textasciicircum{}2{-}\allowbreak{}y\textasciicircum{}2)\allowbreak{}\textquotedbl{},\allowbreak{}r=\allowbreak{}2,\allowbreak{}n=\allowbreak{}80,\allowbreak{}\textgreater{}cp,\allowbreak{}cpcolor=\allowbreak{}red,\allowbreak{}cpdelta=\allowbreak{}0.3,\allowbreak{}angle=\allowbreak{}45°,\allowbreak{}height=\allowbreak{}25°)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-098.png}{53.00mm}
+
+\subsubsection*{\raggedright 11.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 11.3.a Hasil contoh utama}
+
+Permukaan membentuk bukit yang puncaknya z=1 ketika x=y=0. Jika posisi semakin jauh dari pusat, nilai z menurun mendekati nol. Untuk 0\textless{}c\textless{}=1, persamaan kontur z=c sama dengan x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2=\allowbreak{}-ln(c);\allowbreak{} jari-jarinya adalah sqrt(-ln(c)). Level yang semakin tinggi memiliki lingkaran kontur lebih kecil. Bidang kontur membantu memperlihatkan posisi horizontal dari cincin-cincin ketinggian tanpa mengubah bentuk bukit itu sendiri.
+
+\emtformula{33}{z=c\iff x^2+y^2=-\ln(c),\qquad 0<c\leq1.}
+
+\subsubsection*{\raggedright \normalsize 11.3.b Penjelasan hasil variasi}
+
+cpcolor memilih warna bidang kontur; cpdelta mengatur jarak relatif bidang itu terhadap rentang ketinggian permukaan.
+
+\subsection*{\raggedright LATIHAN 12 — GRAFIK 3D DALAM MODUS ANAGLIF}
+
+Menampilkan efek kedalaman stereoskopik menggunakan dua warna.
+
+\subsubsection*{\raggedright 12.1 Uraian Materi (Teori)}
+
+Anaglif merupakan teknik menampilkan dua proyeksi objek dari sudut pandang mata kiri dan kanan, umumnya menggunakan warna merah dan sian. Dengan kacamata merah-sian,\allowbreak{} kedua tampilan dapat diolah sebagai kesan kedalaman. Opsi \textgreater{}anaglyph tersedia di plot3d. Fitur ini mengubah cara melihat grafik, bukan persamaan matematikanya.
+
+\emtformula{34}{z=x^2-y^2,\qquad -2\leq x\leq2,\;-2\leq y\leq2.}
+
+\subsubsection*{\raggedright 12.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 12.2.a Contoh soal (Visualisasi permukaan kuadratik)}
+
+Gambarkan paraboloid hiperbolik z=x\textasciicircum{}2-y\textasciicircum{}2 dalam modus anaglif. Jelaskan arah lengkungan pada bidang y=0 dan x=0.
+
+\subsubsection*{\raggedright \normalsize 12.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2{-}y\textasciicircum{}2\textquotedbl{},a={-}2,b=2,c={-}2,d=2,\textgreater{}anaglyph,\textgreater{}contour,angle=30°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-099.png}{53.00mm}
+
+Untuk menilai efek kedalaman,\allowbreak{} gunakan kacamata merah-sian. Tanpa kacamata khusus, gambar tetap dapat tampak sebagai dua warna yang bergeser dan tidak perlu terlihat seperti objek padat.
+
+\subsubsection*{\raggedright \normalsize 12.2.c Variasi: tampilan anaglif dengan garis rangka}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2{-}y\textasciicircum{}2\textquotedbl{},a={-}2,b=2,c={-}2,d=2,\textgreater{}anaglyph,\textgreater{}wire,angle=60°):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-100.png}{53.00mm}
+
+\subsubsection*{\raggedright 12.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 12.3.a Hasil contoh utama}
+
+Jika y=0, diperoleh z=x\textasciicircum{}2: penampang berupa parabola yang terbuka ke atas. Jika x=0, diperoleh z=-y\textasciicircum{}2: penampang berupa parabola yang terbuka ke bawah. Titik asal merupakan titik pelana. Perbedaan dua proyeksi pada keluaran anaglif memberi kesan kedalaman,\allowbreak{} tetapi nilai maksimum dan minimum tidak berubah: pada domain [-2,2] x [-2,2], nilainya berturut-turut 4 dan -4.
+
+\subsubsection*{\raggedright \normalsize 12.3.b Penjelasan hasil variasi}
+
+Opsi \textgreater{}wire menonjolkan garis-garis kerangka, sementara angle mengubah sudut pandang. Bandingkan keluaran dengan plot pertama.
+
+\subsection*{\raggedright LATIHAN 13 — DIAGRAM BATANG TIGA DIMENSI}
+
+Menyajikan data nilai pada sebuah kisi sebagai batang vertikal.
+
+\subsubsection*{\raggedright 13.1 Uraian Materi (Teori)}
+
+Diagram batang 3D merupakan visualisasi data diskret dengan tinggi setiap batang sebanding nilai z pada pasangan (x,y). Agar EMT membuat batang pada lokasi pusat yang benar, diperlukan nilai tepi kisi x dan y yang jumlah elemennya satu lebih banyak daripada banyaknya nilai di tiap arah pada matriks z. Berbeda dengan grafik permukaan,\allowbreak{} setiap batang mewakili satu sel data.
+
+\emtformula{35}{z_{ij}=x_i^2+y_j^2,\qquad x_i,y_j\in\{-1,-0.5,0,0.5,1\}.}
+
+\subsubsection*{\raggedright 13.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 13.2.a Contoh soal (Statistika dan fungsi dua variabel)}
+
+Hitung matriks data z=x\textasciicircum{}2+y\textasciicircum{}2 pada kisi berjarak 0.5 dan gambarkan nilainya sebagai diagram batang tiga dimensi. Tentukan nilai tertinggi dan terendah dalam data tersebut.
+
+\subsubsection*{\raggedright \normalsize 13.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}x={-}1:0.5:1;}
+\emtline{\textgreater{}y=x\textquotesingle{};}
+\emtline{\textgreater{}z=x\textasciicircum{}2+y\textasciicircum{}2;}
+\emtline{\textgreater{}xa=(x|1.5){-}0.25;}
+\emtline{\textgreater{}ya=(y\_1.5){-}0.25;}
+\emtline{\textgreater{}plot3d(xa,ya,z,bar=true):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-101.png}{53.00mm}
+
+x dan y masing-masing memiliki 5 koordinat pusat; matriks z berukuran 5x5. Penambahan koordinat tepi menghasilkan vektor 6 elemen pada tiap arah. Setiap batang mengikuti nilai matriks z pada satu sel kisi.
+
+\subsubsection*{\raggedright \normalsize 13.2.c Variasi: semua tinggi batang menjadi dua kali lipat}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(xa,ya,2*z,bar=true):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-102.png}{53.00mm}
+
+\subsubsection*{\raggedright 13.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 13.3.a Hasil contoh utama}
+
+Data z tidak negatif. Nilai terkecil adalah 0 ketika x=y=0, sedangkan nilai terbesar adalah 2 pada keempat pasangan sudut (+\allowbreak{}/\allowbreak{}-1,\allowbreak{}+\allowbreak{}/\allowbreak{}-1). Semakin jauh titik kisi dari pusat, semakin besar tinggi batangnya. Hasilnya berupa 25 batang diskret, bukan paraboloid halus, walaupun keduanya berasal dari fungsi yang sama.
+
+\subsubsection*{\raggedright \normalsize 13.3.b Penjelasan hasil variasi}
+
+Nilai minimum tetap 0 dan maksimum menjadi 4; posisi dasar batang tidak berubah. Bandingkan skala sumbu vertikal kedua diagram.
+
+\subsection*{\raggedright LATIHAN 14 — PERMUKAAN BENDA PUTAR}
+
+Menggambar permukaan bola dengan memutar setengah lingkaran.
+
+\subsubsection*{\raggedright 14.1 Uraian Materi (Teori)}
+
+Permukaan benda putar dibentuk dengan memutar kurva pada bidang mengelilingi suatu sumbu. Bila kurva y=f(x), y\textgreater{}=0, diputar mengelilingi sumbu x, setiap titik menghasilkan lingkaran berjari-jari f(x). Seluruh lintasan putarnya membentuk suatu permukaan di ruang. Pada EMT, parameter rotate=1 memilih sumbu x.
+
+\emtformula{36}{y=\sqrt{4-x^2},\quad -2\leq x\leq2,\quad y\geq0.}
+
+\subsubsection*{\raggedright 14.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 14.2.a Contoh soal (Kalkulus integral dan geometri)}
+
+Putar setengah lingkaran atas yang berjari-jari 2 terhadap sumbu x. Tentukan persamaan permukaan dan jari-jari benda putar tersebut.
+
+\subsubsection*{\raggedright \normalsize 14.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}sqrt(4{-}x\textasciicircum{}2)\textquotedbl{},a={-}2,b=2,rotate=1,grid=16):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-103.png}{53.00mm}
+
+EMT memperlakukan nilai fungsi sebagai jarak radial terhadap sumbu x. Seluruh sudut rotasi menghasilkan keliling lingkaran pada tiap x.
+
+\subsubsection*{\raggedright \normalsize 14.2.c Variasi: permukaan bola berjari-jari 3}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}sqrt(9{-}x\textasciicircum{}2)\textquotedbl{},a={-}3,b=3,rotate=1,grid=16):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-104.png}{53.00mm}
+
+\subsubsection*{\raggedright 14.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 14.3.a Hasil contoh utama}
+
+Untuk posisi x tetap, penampang tegak lurus sumbu x berupa lingkaran dengan radius sqrt(4-x\textasciicircum{}2). Jika koordinat kedua arah radial disebut y dan z, maka y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2=\allowbreak{}4-x\textasciicircum{}2. Akibatnya seluruh permukaan memenuhi x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2+\allowbreak{}z\textasciicircum{}2=\allowbreak{}4,\allowbreak{} yaitu bola berjari-jari 2 berpusat di (0,0,0). Di x=0 radius penampang adalah 2, sedangkan di x=+/-2 penampang mengecil menjadi titik ujung bola.
+
+\emtformula{37}{x^2+y^2+z^2=4.}
+
+\subsubsection*{\raggedright \normalsize 14.3.b Penjelasan hasil variasi}
+
+Mengubah 4 menjadi 9 memperbesar radius bola dari 2 menjadi 3. Bandingkan diameter dan luas permukaan kedua benda putar.
+
+\subsection*{\raggedright LATIHAN 15 — GRAFIK 3D DENGAN POV-RAY DI EMT}
+
+Membandingkan plot biasa dengan hasil perenderan ray tracing.
+
+\subsubsection*{\raggedright 15.1 Uraian Materi (Teori)}
+
+Perintah plot3d menggambar permukaan melalui fasilitas grafik EMT. POV-Ray adalah perender berbasis ray tracing yang dapat memberikan pencahayaan,\allowbreak{} bayangan, serta penampilan bahan yang lebih realistis. EMT menyediakan antarmuka povray.e dengan perintah pov3d. Program POV-Ray harus terpasang dan dapat dijalankan oleh EMT.
+
+\emtformula{38}{z=x^2+y^2,\qquad -2\leq x\leq2,\;-2\leq y\leq2.}
+
+\subsubsection*{\raggedright 15.2 Penyelesaian Masalah/\allowbreak{}Soal Menggunakan EMT}
+
+\subsubsection*{\raggedright \normalsize 15.2.a Contoh soal (Visualisasi matematis)}
+
+Gambarkan paraboloid z=x\textasciicircum{}2+y\textasciicircum{}2 menggunakan plot3d terlebih dahulu, lalu render fungsi yang sama memakai POV-Ray. Jelaskan perbedaan hasil dari sudut pencahayaan,\allowbreak{} kehalusan,\allowbreak{} dan media keluaran.
+
+\subsubsection*{\raggedright \normalsize 15.2.b Penyelesaian menggunakan EMT}
+
+Jalankan baris perintah berikut dengan menekan ENTER.
+
+\subsubsection*{\raggedright \normalsize 15.2.b.1 Grafik standar EMT.}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},r=2,zoom=2):}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-105.png}{53.00mm}
+
+\subsubsection*{\raggedright \normalsize 15.2.b.2 Pastikan POV-Ray terpasang dan path programnya telah dikonfigurasi.}
+
+Jika instalasi tidak ditemukan,\allowbreak{} sesuaikan variabel defaultpovray dengan lokasi executable pada komputer Anda sebelum menjalankan pov3d.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}load\ povray;}
+\emtline{\textgreater{}defaultpovray=\textquotedbl{}E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{E:\textbackslash{}POPray\textbackslash{}bin\textbackslash{}pvengine64.exe}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}x\textasciicircum{}2+y\textasciicircum{}2\textquotedbl{},r=2,zoom=3);}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-106.png}{53.00mm}
+
+Perintah pov3d meminta POV-Ray merender gambar; proses dapat meminta izin menjalankan aplikasi eksternal. Hasil tidak otomatis muncul apabila POV-Ray belum terpasang atau konfigurasi path belum benar.
+
+\subsubsection*{\raggedright \normalsize 15.2.c Variasi: sudut kamera dan bahan permukaan pada POV-Ray}
+
+\begin{emtblock}
+\emtline{\textgreater{}pov3d(\textquotedbl{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2\textquotedbl{},\allowbreak{}r=\allowbreak{}2,\allowbreak{}zoom=\allowbreak{}3,\allowbreak{}angle=\allowbreak{}40°,\allowbreak{}height=\allowbreak{}30°,\allowbreak{}look=\allowbreak{}povlook(blue,\allowbreak{}0.2)\allowbreak{})\allowbreak{};\allowbreak{}}
+\end{emtblock}
+
+\emtplot{../images/25030630087_EMT4Plot3D_Latihan_1-15_fixed-107.png}{53.00mm}
+
+\subsubsection*{\raggedright 15.3 Penjelasan Hasil Penyelesaian}
+
+\subsubsection*{\raggedright \normalsize 15.3.a Hasil contoh utama}
+
+Kedua gambar merepresentasikan paraboloid eliptik yang sama: titik puncak (0,0,0), terbuka ke atas, dan z\textgreater{}=0. Perbedaan ada pada proses visualisasinya. plot3d membuat tampilan grafis langsung di EMT, sedangkan pov3d menggunakan perenderan POV-Ray dengan model pencahayaan dan material yang berbeda. Efek warna atau bayangan tidak mengubah persamaan z=\allowbreak{}x\textasciicircum{}2+\allowbreak{}y\textasciicircum{}2. Simpan hasil kedua grafik dari EMT untuk perbandingan dalam laporan.
+
+\subsubsection*{\raggedright \normalsize 15.3.b Penjelasan hasil variasi}
+
+Parameter angle dan height mengubah sudut pandang, sedangkan povlook mengatur tampilan bahan. Jalankan bila POV-Ray siap digunakan.
+
+Referensi teknis penggunaan perintah: tutorial resmi Euler Math Toolbox,
+
+{\small \url{https://eumat.sourceforge.net/Programs/03%20-%203D%20Graphics.html}\par}
+
+{\small \url{https://eumat.sourceforge.net/Programs/03%20-%20Povray%20in%20Euler.html}\par}
+
+\end{document}

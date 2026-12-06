@@ -1,0 +1,492 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+
+\renewcommand{\figurename}{Gambar}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\urlstyle{same}
+
+\newenvironment{emtblock}{%
+  \par\addvspace{4pt}\begingroup
+  \leftskip=10pt\rightskip=0pt plus 1fil\parindent=0pt\parskip=0pt
+  \ttfamily\fontsize{8.3}{10.3}\selectfont
+}{\par\endgroup\addvspace{3pt}}
+\newcommand\emtline[1]{\noindent\hangindent=12pt\hangafter=1\strut#1\par}
+\newcommand\emtplot[2]{%
+  \par\nopagebreak[4]\smallskip
+  \noindent\makebox[\textwidth][c]{\begin{minipage}[b]{#2}\centering
+    \includegraphics[width=\linewidth,height=53mm,keepaspectratio]{#1}\par
+    \vspace{4pt}{\small\refstepcounter{figure}\figurename~\thefigure\par}
+  \end{minipage}}\par\addvspace{5pt}
+}
+
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfcatalog{/Lang (id-ID)}
+
+\pdfinfo{/Title (Latihan Aljabar Menggunakan EMT) /Author (Hanifa Arya Nurdiansyah)}
+
+\title{Latihan Aljabar Menggunakan EMT}
+\date{}
+
+\author{Nama: Hanifa Arya Nurdiansyah\\
+  NIM: 25030630087\\
+  Kelas: Matematika F}
+\begin{document}
+\maketitle
+
+Sumber soal: AlgebraExcercises.pdf. Empat subtopik, masing-masing lima soal. Jalankan perintah untuk menghasilkan jawaban simbolik dan grafik.
+
+\section*{Subtopik 1: Menyederhanakan Bentuk Aljabar}
+
+Latihan R.2 (Nomor 46-50)
+
+Uraian materi: Pangkat dengan basis yang sama dijumlahkan ketika dikalikan dan dikurangkan ketika dibagi. Pangkat negatif menyatakan kebalikan. Variabel yang berada dalam penyebut harus tidak nol.
+
+\subsection*{1. Soal (Nomor 46):}
+
+\[
+(4n^{-1})^2(2n^3)^3
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$ratsimp((4*n\textasciicircum{}({-}1))\textasciicircum{}2*(2*n\textasciicircum{}3)\textasciicircum{}3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 7}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 128\ n}
+\end{emtblock}
+
+\textbf{Penjelasan:} Koefisien menjadi 16 kali 8, sedangkan pangkat n menjadi -2 + 9 = 7.
+
+\subsection*{2. Soal (Nomor 47):}
+
+\[
+\left(\frac{2x^{-3}y^7}{z^{-1}}\right)^3
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$ratsimp((2*x\textasciicircum{}({-}3)*y\textasciicircum{}7/z\textasciicircum{}({-}1))\textasciicircum{}3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 21\ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 8\ y\ \ \ z}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 9}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x}
+\end{emtblock}
+
+\textbf{Penjelasan:} Pembagian dengan z berpangkat -1 setara dengan perkalian dengan z. Seluruh pangkat kemudian dikalikan 3.
+
+\subsection*{3. Soal (Nomor 48):}
+
+\[
+\left(\frac{3x^5y^{-8}}{z^{-2}}\right)^4
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$ratsimp((3*x\textasciicircum{}5*y\textasciicircum{}({-}8)/z\textasciicircum{}({-}2))\textasciicircum{}4)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20\ \ 8}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 81\ x\ \ \ z}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 32}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y}
+\end{emtblock}
+
+\textbf{Penjelasan:} Pangkat 4 diterapkan pada koefisien dan semua variabel; pangkat negatif y dipindahkan ke penyebut.
+
+\subsection*{4. Soal (Nomor 49):}
+
+\[
+\left(\frac{24a^{10}b^{-8}c^7}{12a^6b^{-3}c^5}\right)^{-5}
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$ratsimp((24*a\textasciicircum{}10*b\textasciicircum{}({-}8)*c\textasciicircum{}7/(12*a\textasciicircum{}6*b\textasciicircum{}({-}3)*c\textasciicircum{}5))\textasciicircum{}({-}5))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 25}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20\ \ 10}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 32\ a\ \ \ c}
+\end{emtblock}
+
+\textbf{Penjelasan:} Pecahan dalam kurung disederhanakan menjadi 2 kali a pangkat 4, b pangkat -5, dan c pangkat 2. Pangkat -5 membalik pecahan.
+
+\subsection*{5. Soal (Nomor 50):}
+
+\[
+\left(\frac{125p^{12}q^{-14}r^{22}}{25p^8q^6r^{-15}}\right)^{-4}
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$ratsimp((125*p\textasciicircum{}12*q\textasciicircum{}({-}14)*r\textasciicircum{}22/(25*p\textasciicircum{}8*q\textasciicircum{}6*r\textasciicircum{}({-}15)))\textasciicircum{}({-}4))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ q}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 16\ \ 148}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 625\ p\ \ \ r}
+\end{emtblock}
+
+\textbf{Penjelasan:} Koefisien dalam kurung menjadi 5 dan pangkat p, q, r masing-masing 4, -20, 37. Pangkat -4 menghasilkan bentuk akhir.
+
+\par\medskip\noindent\begin{minipage}[b]{\linewidth}
+
+\subsection*{Grafik Soal 5}
+
+Gambarkan grafik fungsi berikut. Untuk grafik 2D, tetapkan p = 1 dan r = 1, dengan q sebagai variabel bebas (x pada EMT).
+
+\[
+f(q)=\frac{q^{80}}{625},\quad p=r=1
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}x\textasciicircum{}80/625\textquotedbl{},0.8,1.05);\ insimg(20);}
+\end{emtblock}
+
+\emtplot{images/aljabar-01.png}{63mm}
+
+\textbf{Penjelasan grafik:} Pada interval positif yang ditampilkan, grafik meningkat dan semakin curam ketika q bertambah. Bentuk awal mensyaratkan q tidak nol.
+
+\end{minipage}\par\medskip
+
+\section*{Subtopik 2: Menjabarkan Polinomial}
+
+Latihan R.3 (Nomor 20-24)
+
+Uraian materi: Penjabaran polinomial menggunakan sifat distributif: setiap suku pada faktor pertama dikalikan dengan setiap suku pada faktor kedua, kemudian suku sejenis dijumlahkan.
+
+\subsection*{1. Soal (Nomor 20):}
+
+\[
+(z+4)(z-2)
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$expand((z+4)*(z{-}2))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ z\ \ +\ 2\ z\ {-}\ 8}
+\end{emtblock}
+
+\textbf{Penjelasan:} Suku linear -2z dan 4z dijumlahkan menjadi 2z, dengan konstanta -8.
+
+\subsection*{2. Soal (Nomor 21):}
+
+\[
+(x+6)(x+3)
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$expand((x+6)*(x+3))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ \ +\ 9\ x\ +\ 18}
+\end{emtblock}
+
+\textbf{Penjelasan:} Suku linear 3x dan 6x dijumlahkan menjadi 9x, dengan konstanta 18.
+
+\subsection*{3. Soal (Nomor 22):}
+
+\[
+(a-8)(a-1)
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$expand((a{-}8)*(a{-}1))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a\ \ {-}\ 9\ a\ +\ 8}
+\end{emtblock}
+
+\textbf{Penjelasan:} Suku linear -a dan -8a menjadi -9a, dengan konstanta 8.
+
+\subsection*{4. Soal (Nomor 23):}
+
+\[
+(2a+3)(a+5)
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$expand((2*a+3)*(a+5))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ a\ \ +\ 13\ a\ +\ 15}
+\end{emtblock}
+
+\textbf{Penjelasan:} Perkalian menghasilkan 2a kuadrat, 10a, 3a dan 15; suku linear menjadi 13a.
+
+\subsection*{5. Soal (Nomor 24):}
+
+\[
+(3b+1)(b-2)
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$expand((3*b+1)*(b{-}2))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3\ b\ \ {-}\ 5\ b\ {-}\ 2}
+\end{emtblock}
+
+\textbf{Penjelasan:} Perkalian menghasilkan 3b kuadrat, -6b, b dan -2; suku linear menjadi -5b.
+
+\par\medskip\noindent\begin{minipage}[b]{\linewidth}
+
+\subsection*{Grafik Soal 5}
+
+Gambarkan grafik fungsi berikut. Variabel b diganti dengan x dalam perintah plot2d.
+
+\[
+f(b)=(3b+1)(b-2)=3b^2-5b-2
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}3*x\textasciicircum{}2{-}5*x{-}2\textquotedbl{},{-}2,4);\ insimg(20);}
+\end{emtblock}
+
+\emtplot{images/aljabar-02.png}{63mm}
+
+\textbf{Penjelasan grafik:} Grafik adalah parabola terbuka ke atas. Grafik memotong sumbu horizontal pada b = -1/3 dan b = 2. Bentuk awal dan bentuk hasil penjabaran memiliki grafik yang sama.
+
+\end{minipage}\par\medskip
+
+\section*{Subtopik 3: Pemfaktoran}
+
+Latihan R.4 (Nomor 47-51)
+
+Uraian materi: Pemfaktoran mengubah bentuk jumlah atau selisih menjadi perkalian faktor. Selisih dua kuadrat dapat ditulis sebagai hasil kali jumlah dan selisih kedua bentuk. Faktor persekutuan dikeluarkan terlebih dahulu.
+
+\subsection*{1. Soal (Nomor 47):}
+
+\[
+z^2-81
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$factor(z\textasciicircum{}2{-}81)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (z\ {-}\ 9)\ (z\ +\ 9)}
+\end{emtblock}
+
+\textbf{Penjelasan:} Karena 81 adalah kuadrat dari 9, digunakan rumus selisih dua kuadrat.
+
+\subsection*{2. Soal (Nomor 48):}
+
+\[
+m^2-4
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$factor(m\textasciicircum{}2{-}4)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (m\ {-}\ 2)\ (m\ +\ 2)}
+\end{emtblock}
+
+\textbf{Penjelasan:} Karena 4 adalah kuadrat dari 2, faktor yang diperoleh adalah m dikurangi 2 dan m ditambah 2.
+
+\subsection*{3. Soal (Nomor 49):}
+
+\[
+16x^2-9
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$factor(16*x\textasciicircum{}2{-}9)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (4\ x\ {-}\ 3)\ (4\ x\ +\ 3)}
+\end{emtblock}
+
+\textbf{Penjelasan:} Kedua suku adalah kuadrat dari 4x dan 3.
+
+\subsection*{4. Soal (Nomor 50):}
+
+\[
+4z^2-81
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$factor(4*z\textasciicircum{}2{-}81)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (2\ z\ {-}\ 9)\ (2\ z\ +\ 9)}
+\end{emtblock}
+
+\textbf{Penjelasan:} Kedua suku adalah kuadrat dari 2z dan 9.
+
+\subsection*{5. Soal (Nomor 51):}
+
+\[
+6x^2-6y^2
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$factor(6*x\textasciicircum{}2{-}6*y\textasciicircum{}2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ 6\ (y\ {-}\ x)\ (y\ +\ x)}
+\end{emtblock}
+
+\textbf{Penjelasan:} Faktor persekutuan 6 dikeluarkan, kemudian selisih x kuadrat dan y kuadrat difaktorkan.
+
+\par\medskip\noindent\begin{minipage}[b]{\linewidth}
+
+\subsection*{Grafik Soal 5}
+
+Gambarkan grafik fungsi berikut. Untuk grafik 2D, tetapkan y = 1 sehingga bentuk menjadi fungsi satu variabel x.
+
+\[
+f(x)=6(x^2-1),\quad y=1
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}6*x\textasciicircum{}2{-}6\textquotedbl{},{-}3,3);\ insimg(20);}
+\end{emtblock}
+
+\emtplot{images/aljabar-03.png}{63mm}
+
+\textbf{Penjelasan grafik:} Grafik berbentuk parabola terbuka ke atas, memotong sumbu horizontal di x = -1 dan x = 1, serta memiliki titik minimum (0,-6). Kedua akar berasal dari faktor x-1 dan x+1.
+
+\end{minipage}\par\medskip
+
+\section*{Subtopik 4: Menyelesaikan Persamaan Kuadrat}
+
+Latihan R.5 (Nomor 35-39)
+
+Uraian materi: Persamaan kuadrat memiliki bentuk umum a*x\textasciicircum{}2 + b*x + c = 0 dengan a tidak nol. Jika dapat difaktorkan, sifat perkalian nol menentukan akar-akar persamaan. Akar kembar terjadi apabila kedua faktor linear sama.
+
+\subsection*{1. Soal (Nomor 35):}
+
+\[
+x^2+3x-28=0
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$solve(x\textasciicircum{}2+3*x{-}28=0,x)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [x\ =\ 4,\ x\ =\ {-}\ 7]}
+\end{emtblock}
+
+\textbf{Penjelasan:} Faktornya adalah (x+7) dan (x-4), sehingga terdapat dua akar berbeda.
+
+\subsection*{2. Soal (Nomor 36):}
+
+\[
+y^2-4y-45=0
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$solve(y\textasciicircum{}2{-}4*y{-}45=0,y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [y\ =\ 9,\ y\ =\ {-}\ 5]}
+\end{emtblock}
+
+\textbf{Penjelasan:} Faktornya adalah (y-9) dan (y+5), sehingga terdapat dua akar berbeda.
+
+\subsection*{3. Soal (Nomor 37):}
+
+\[
+x^2+5x=0
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$solve(x\textasciicircum{}2+5*x=0,x)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [x\ =\ {-}\ 5,\ x\ =\ 0]}
+\end{emtblock}
+
+\textbf{Penjelasan:} Faktor x dikeluarkan sehingga salah satu akar adalah nol dan akar lain adalah -5.
+
+\subsection*{4. Soal (Nomor 38):}
+
+\[
+t^2+6t=0
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$solve(t\textasciicircum{}2+6*t=0,t)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [t\ =\ {-}\ 6,\ t\ =\ 0]}
+\end{emtblock}
+
+\textbf{Penjelasan:} Faktor t dikeluarkan sehingga akar-akarnya adalah nol dan -6.
+
+\subsection*{5. Soal (Nomor 39):}
+
+\[
+y^2+6y+9=0
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\$solve(y\textasciicircum{}2+6*y+9=0,y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [y\ =\ {-}\ 3]}
+\end{emtblock}
+
+\textbf{Penjelasan:} Persamaan merupakan kuadrat sempurna (y+3)\textasciicircum{}2 = 0, sehingga terdapat akar kembar y = -3.
+
+\par\medskip\noindent\begin{minipage}[b]{\linewidth}
+
+\subsection*{Grafik Soal 5}
+
+Gambarkan grafik fungsi berikut. Variabel y diganti dengan x dalam perintah plot2d; sumbu horizontal x mewakili y pada soal.
+
+\[
+f(y)=y^2+6y+9=(y+3)^2
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}x\textasciicircum{}2+6*x+9\textquotedbl{},{-}7,1);\ insimg(20);}
+\end{emtblock}
+
+\emtplot{images/aljabar-04.png}{63mm}
+
+\textbf{Penjelasan grafik:} Grafik berbentuk parabola terbuka ke atas dengan titik puncak (-3,0). Grafik hanya menyinggung sumbu horizontal pada y = -3, sesuai dengan akar kembar persamaan.
+
+\end{minipage}\par\medskip
+
+\end{document}

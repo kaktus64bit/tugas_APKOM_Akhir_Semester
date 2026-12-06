@@ -1,0 +1,1149 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+
+\renewcommand{\figurename}{Gambar}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\urlstyle{same}
+
+\newenvironment{emtblock}{%
+  \par\addvspace{4pt}\begingroup
+  \leftskip=10pt\rightskip=0pt plus 1fil\parindent=0pt\parskip=0pt
+  \ttfamily\fontsize{8.3}{10.3}\selectfont
+}{\par\endgroup\addvspace{3pt}}
+\newcommand\emtline[1]{\noindent\hangindent=12pt\hangafter=1\strut#1\par}
+\newcommand\emtplot[2]{%
+  \par\nopagebreak[4]\smallskip
+  \noindent\makebox[\textwidth][c]{\begin{minipage}[b]{#2}\centering
+    \includegraphics[width=\linewidth,height=53mm,keepaspectratio]{#1}\par
+    \vspace{4pt}{\small\refstepcounter{figure}\figurename~\thefigure\par}
+  \end{minipage}}\par\addvspace{5pt}
+}
+
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfcatalog{/Lang (id-ID)}
+
+\pdfinfo{/Title (Pendahuluan dan Pengenalan Cara Kerja EMT) /Author (Hanifa Arya Nurdiansyah)}
+
+\title{Pendahuluan dan Pengenalan Cara Kerja EMT}
+\date{}
+
+\author{Nama: Hanifa Arya Nurdiansyah\\
+  NIM: 25030630087\\
+  Kelas: Matematika F}
+\begin{document}
+\maketitle
+
+Selamat datang! Ini adalah pengantar pertama ke Euler Math Toolbox (disingkat EMT atau Euler). EMT adalah sistem terintegrasi yang merupakan perpaduan kernel numerik Euler dan program komputer aljabar Maxima.
+
+\begin{itemize}
+\item Bagian numerik, GUI, dan komunikasi dengan Maxima telah dikembangkan oleh R. Grothmann, seorang profesor matematika di Universitas Eichstätt, Jerman. Banyak algoritma numerik dan pustaka software open source yang digunakan di dalamnya.
+\end{itemize}
+
+\begin{itemize}
+\item Maxima adalah program open source yang matang dan sangat kaya untuk perhitungan simbolik dan aritmatika tak terbatas. Software ini dikelola oleh sekelompok pengembang di internet.
+\end{itemize}
+
+\begin{itemize}
+\item Beberapa program lain (LaTeX, Povray, Tiny C Compiler, Python) dapat digunakan di Euler untuk memungkinkan perhitungan yang lebih cepat maupun tampilan atau grafik yang lebih baik.
+\end{itemize}
+
+Yang sedang Anda baca (jika dibaca di EMT) ini adalah berkas notebook di EMT. Notebook aslinya bawaan EMT (dalam bahasa Inggris) dapat dibuka melalui menu File, kemudian pilih "Open Tutorias and Example", lalu pilih file "00 First Steps.en". Perhatikan, file notebook EMT memiliki ekstensi ".en". Melalui notebook ini Anda akan belajar menggunakan software Euler untuk menyelesaikan berbagai masalah matematika.
+
+\begin{emtblock}
+\emtline{\textgreater{}//}
+\end{emtblock}
+
+Panduan ini ditulis dengan Euler dalam bentuk notebook Euler, yang berisi teks (deskriptif), baris-baris perintah, tampilan hasil perintah (numerik, ekspresi matematika, atau gambar/plot), dan gambar yang disisipkan dari file gambar.
+
+Untuk menambah jendela EMT, Anda dapat menekan [F11]. EMT akan menampilkan jendela grafik di layar desktop Anda. Tekan [F11] lagi untuk kembali ke tata letak favorit Anda. Tata letak disimpan untuk sesi berikutnya.
+
+Anda juga dapat menggunakan [Ctrl]+[G] untuk menyembunyikan jendela grafik. Selanjutnya Anda dapat beralih antara grafik dan teks dengan tombol [TAB].
+
+Seperti yang Anda baca, notebook ini berisi tulisan (teks) berwarna hijau, yang dapat Anda edit dengan mengklik kanan teks atau tekan menu Edit -\textgreater{} Edit Comment atau tekan [F5], dan juga baris perintah EMT yang ditandai dengan "\textgreater{}" dan berwarna merah. Anda dapat menyisipkan baris perintah baru dengan cara menekan tiga tombol bersamaan: [Shift]+[Ctrl]+[Enter].
+
+\section{Komentar (Teks Uraian)}
+
+Komentar atau teks penjelasan dapat berisi beberapa "markup" dengan sintaks sebagai berikut.
+
+\begin{emtblock}
+\emtline{\ \ \ {-}\ *\ Judul}
+\emtline{\ \ \ {-}\ **\ Sub{-}Judul}
+\emtline{\ \ \ {-}\ latex:\ F\ (x)\ =\ \textbackslash{}int\_a\textasciicircum{}x\ f\ (t)\ \textbackslash{},\ dt}
+\emtline{\ \ \ {-}\ mathjax:\ \textbackslash{}frac\{x\textasciicircum{}2{-}1\}\{x{-}1\}\ =\ x\ +\ 1}
+\emtline{\ \ \ {-}\ maxima:\ \textquotesingle{}integrate(x\textasciicircum{}3,x)\ =\ integrate(x\textasciicircum{}3,x)\ +\ C}
+\emtline{\ \ \ {-}\ http://www.euler{-}math{-}toolbox.de}
+\emtline{\ \ \ {-}\ See:\ http://www.google.de\ |\ Google}
+\emtline{\ \ \ {-}\ image:\ hati.png}
+\emtline{\ \ \ {-}\ {-}{-}{-}}
+\end{emtblock}
+
+Hasil sintaks-sintaks di atas (tanpa diawali tanda strip) adalah sebagai berikut.
+
+\subsection*{Judul}
+
+\subsubsection*{Sub-Judul}
+
+\[
+F(x) = \int_a^x f(t) \, dt
+\]
+
+\[
+\frac{x^2-1}{x-1} = x + 1
+\]
+
+\[
+\int x^3\,dx=\frac{x^4}{4}+C
+\]
+
+\url{http://www.euler-math-toolbox.de} See: \url{http://www.google.de} | Google
+
+\emtplot{images/hati.png}{53mm}
+
+\par\medskip\hrule\medskip
+
+Gambar diambil dari folder images di tempat file notebook berada dan tidak dapat dibaca dari Web. Untuk "See:", tautan (URL)web lokal dapat digunakan.
+
+Paragraf terdiri atas satu baris panjang di editor. Pergantian baris akan memulai baris baru. Paragraf harus dipisahkan dengan baris kosong.
+
+\begin{emtblock}
+\emtline{\textgreater{}//\ \allowbreak{}baris\ \allowbreak{}perintah\ \allowbreak{}diawali\ \allowbreak{}dengan\ \allowbreak{}\textgreater{},\allowbreak{}\ \allowbreak{}komentar\ \allowbreak{}(keterangan)\ \allowbreak{}diawali\ \allowbreak{}dengan\ \allowbreak{}//}
+\end{emtblock}
+
+\section{Baris Perintah}
+
+Mari kita tunjukkan cara menggunakan EMT sebagai kalkulator yang sangat canggih.
+
+EMT berorientasi pada baris perintah. Anda dapat menuliskan satu atau lebih perintah dalam satu baris perintah. Setiap perintah harus diakhiri dengan koma atau titik koma.
+
+\begin{itemize}
+\item Titik koma menyembunyikan output (hasil) dari perintah.
+\item Sebuah koma mencetak hasilnya.
+\item Setelah perintah terakhir, koma diasumsikan secara otomatis (boleh tidak ditulis).
+\end{itemize}
+
+Dalam contoh berikut, kita mendefinisikan variabel r yang diberi nilai 1,25. Output dari definisi ini adalah nilai variabel. Tetapi karena tanda titik koma, nilai ini tidak ditampilkan. Pada kedua perintah di belakangnya, hasil kedua perhitungan tersebut ditampilkan.
+
+\begin{emtblock}
+\emtline{\textgreater{}r=1.25;\ pi*r\textasciicircum{}2,\ 2*pi*r}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{4.90873852123}
+\emtline{7.85398163397}
+\end{emtblock}
+
+\subsection*{Latihan untuk Anda}
+
+\begin{itemize}
+\item Sisipkan beberapa baris perintah baru
+\item Tulis perintah-perintah baru untuk melakukan suatu perhitungan yang Anda inginkan, boleh menggunakan variabel, boleh tanpa variabel.
+\end{itemize}
+
+\par\medskip\hrule\medskip
+
+Beberapa catatan yang harus Anda perhatikan tentang penulisan sintaks perintah EMT.
+
+\begin{itemize}
+\item Pastikan untuk menggunakan titik desimal, bukan koma desimal untuk bilangan!
+\item Gunakan * untuk perkalian dan \textasciicircum{} untuk eksponen (pangkat).
+\item Seperti biasa, * dan / bersifat lebih kuat daripada + atau -.
+\item \textasciicircum{} mengikat lebih kuat dari *, sehingga pi * r \textasciicircum{} 2 merupakan rumus luas
+\end{itemize}
+
+lingkaran.
+
+\begin{itemize}
+\item Jika perlu, Anda harus menambahkan tanda kurung, seperti pada 2 \textasciicircum{} (2 \textasciicircum{} 3).
+\end{itemize}
+
+Perintah r = 1.25 adalah menyimpan nilai ke variabel di EMT. Anda juga dapat menulis r: = 1.25 jika mau. Anda dapat menggunakan spasi sesuka Anda.
+
+Anda juga dapat mengakhiri baris perintah dengan komentar yang diawali dengan dua garis miring (//).
+
+\begin{emtblock}
+\emtline{\textgreater{}r\ :=\ 1.25\ //\ Komentar:\ Menggunakan\ \ :=\ sebagai\ ganti\ =}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1.25}
+\end{emtblock}
+
+Argumen atau input untuk fungsi ditulis di dalam tanda kurung.
+
+\begin{emtblock}
+\emtline{\textgreater{}sin(45°),\ cos(pi),\ log(sqrt(E))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqrt(2)}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ 1}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\end{emtblock}
+
+Seperti yang Anda lihat, fungsi trigonometri bekerja dengan radian, dan derajat dapat diubah dengan °. Jika keyboard Anda tidak memiliki karakter derajat tekan [F7], atau gunakan fungsi deg() untuk mengonversi.
+
+EMT menyediakan banyak sekali fungsi dan operator matematika.Hampir semua fungsi matematika sudah tersedia di EMT. Anda dapat melihat daftar lengkap fungsi-fungsi matematika di EMT pada berkas Referensi (klik menu Help -\textgreater{} Reference)
+
+Untuk membuat rangkaian komputasi lebih mudah, Anda dapat merujuk ke hasil sebelumnya dengan "\%". Cara ini sebaiknya hanya digunakan untuk merujuk hasil perhitungan dalam baris perintah yang sama.
+
+\begin{emtblock}
+\emtline{\textgreater{}(sqrt(5)+1)/2,\ \%\textasciicircum{}2{-}\%+1\ //\ Memeriksa\ solusi\ x\textasciicircum{}2{-}x+1=0}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sqrt(5)\ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (sqrt(5)\ +\ 1)\ \ \ \ sqrt(5)\ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}\ {-}\ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}\ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\end{emtblock}
+
+\subsection*{Latihan untuk Anda}
+
+\begin{itemize}
+\item Buka berkas Reference dan baca fungsi-fungsi matematika yang tersedia di EMT.
+\item Sisipkan beberapa baris perintah baru.
+\item Lakukan contoh-contoh perhitungan menggunakan fungsi-fungsi matematika di EMT.
+\end{itemize}
+
+\par\medskip\hrule\medskip
+
+\section{Satuan}
+
+EMT dapat mengubah unit satuan menjadi sistem standar internasional (SI). Tambahkan satuan di belakang angka untuk konversi sederhana.
+
+\begin{emtblock}
+\emtline{\textgreater{}1miles\ \ //\ 1\ mil\ =\ 1609,344\ m}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ miles\ is\ not\ an\ infix\ operator}
+\emtline{1miles;}
+\emtline{\ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+Beberapa satuan yang sudah dikenal di dalam EMT adalah sebagai berikut. Semua unit diakhiri dengan tanda dolar (\$), namun boleh tidak perlu ditulis dengan mengaktifkan easyunits.
+
+\begin{emtblock}
+\emtline{kilometer\$:=1000;}
+\emtline{km\$:=kilometer\$;}
+\emtline{cm\$:=0.01;}
+\emtline{mm\$:=0.001;}
+\emtline{minute\$:=60;}
+\emtline{min\$:=minute\$;}
+\emtline{minutes\$:=minute\$;}
+\emtline{hour\$:=60*minute\$;}
+\emtline{h\$:=hour\$;}
+\emtline{hours\$:=hour\$;}
+\emtline{day\$:=24*hour\$;}
+\emtline{days\$:=day\$;}
+\emtline{d\$:=day\$;}
+\emtline{year\$:=365.2425*day\$;}
+\emtline{years\$:=year\$;}
+\emtline{y\$:=year\$;}
+\emtline{inch\$:=0.0254;}
+\emtline{in\$:=inch\$;}
+\emtline{feet\$:=12*inch\$;}
+\emtline{foot\$:=feet\$;}
+\emtline{ft\$:=feet\$;}
+\emtline{yard\$:=3*feet\$;}
+\emtline{yards\$:=yard\$;}
+\emtline{yd\$:=yard\$;}
+\emtline{mile\$:=1760*yard\$;}
+\emtline{miles\$:=mile\$;}
+\emtline{kg\$:=1;}
+\emtline{sec\$:=1;}
+\emtline{ha\$:=10000;}
+\emtline{Ar\$:=100;}
+\emtline{Tagwerk\$:=3408;}
+\emtline{Acre\$:=4046.8564224;}
+\emtline{pt\$:=0.376mm;}
+\end{emtblock}
+
+Untuk konversi ke dan antar unit, EMT menggunakan operator khusus, yakni -\textgreater{}.
+
+\begin{emtblock}
+\emtline{\textgreater{}4km\ {-}\textgreater{}\ miles,\ 4inch\ {-}\textgreater{}\ \textquotedbl{}\ mm\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ km\ is\ not\ an\ infix\ operator}
+\emtline{4km}
+\emtline{\ \ \textasciicircum{}}
+\emtline{}
+\emtline{incorrect\ syntax:\ inch\ is\ not\ an\ infix\ operator}
+\emtline{\ 4inch}
+\emtline{\ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\section{Format Tampilan Nilai}
+
+Akurasi internal untuk nilai bilangan di EMT adalah standar IEEE, sekitar 16 digit desimal. Aslinya, EMT tidak mencetak semua digit suatu bilangan. Ini untuk menghemat tempat dan agar terlihat lebih baik. Untuk mengatrtamilan satu bilangan, operator berikut dapat digunakan.
+
+\begin{emtblock}
+\emtline{\textgreater{}pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}longest\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{longest\ pi;}
+\emtline{\ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}long\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{long\ pi;}
+\emtline{\ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}short\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{short\ pi;}
+\emtline{\ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}shortest\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{shortest\ pi;}
+\emtline{\ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}fraction\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{fraction\ pi;}
+\emtline{\ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}short\ 1200*1.03\textasciicircum{}10,\ long\ E,\ longest\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{incorrect\ syntax:\ 1200\ is\ not\ an\ infix\ operator}
+\emtline{short\ 1200*}
+\emtline{\ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\emtline{}
+\emtline{incorrect\ syntax:\ E\ is\ not\ an\ infix\ operator}
+\emtline{\ long\ E;}
+\emtline{\ \ \ \ \ \ \textasciicircum{}}
+\emtline{}
+\emtline{incorrect\ syntax:\ pi\ is\ not\ an\ infix\ operator}
+\emtline{\ longest\ pi;}
+\emtline{\ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+Format aslinya untuk menampilkan nilai menggunakan sekitar 10 digit. Format tampilan nilai dapat diatur secara global atau hanya untuk satu nilai.
+
+Anda dapat mengganti format tampilan bilangan untuk semua perintah selanjutnya. Untuk mengembalikan ke format aslinya dapat digunakan perintah "defformat" atau "reset".
+
+\begin{emtblock}
+\emtline{\textgreater{}longestformat;\ pi,\ defformat;\ pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pi}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pi}
+\end{emtblock}
+
+Kernel numerik EMT bekerja dengan bilangan titik mengambang (floating point) dalam presisi ganda IEEE (berbeda dengan bagian simbolik EMT). Hasil numerik dapat ditampilkan dalam bentuk pecahan.
+
+\begin{emtblock}
+\emtline{\textgreater{}1/7+1/4,\ fraction\ \%}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 11}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 28}
+\emtline{}
+\emtline{incorrect\ syntax:\ \%\ is\ not\ an\ infix\ operator}
+\emtline{\ fraction\ \%;}
+\emtline{\ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\section{Perintah Multibaris}
+
+Perintah multi-baris membentang di beberapa baris yang terhubung dengan "..." di setiap akhir baris, kecuali baris terakhir. Untuk menghasilkan tanda pindah baris tersebut, gunakan tombol [Ctrl]+[Enter]. Ini akan menyambung perintah ke baris berikutnya dan menambahkan "..." di akhir baris sebelumnya. Untuk menggabungkan suatu baris ke baris sebelumnya, gunakan [Ctrl]+[Backspace].
+
+Contoh perintah multi-baris berikut dapat dijalankan setiap kali kursor berada di salah satu barisnya. Ini juga menunjukkan bahwa ... harus berada di akhir suatu baris meskipun baris tersebut memuat komentar.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=4;\ b=15;\ c=2;\ //\ menyelesaikan\ a*x\textasciicircum{}2+b*x+c=0\ secara\ manual\ ...}
+\emtline{\textgreater{}D=sqrt(b\textasciicircum{}2/(a\textasciicircum{}2*4){-}c/a);\ ...}
+\emtline{\textgreater{}{-}b/(2*a)\ +\ D,\ ...}
+\emtline{\textgreater{}{-}b/(2*a)\ {-}\ D}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ D\ {-}\ {-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ a}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}\ D\ {-}\ {-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ a}
+\end{emtblock}
+
+\section{Menampilkan Daftar Variabe}
+
+Untuk menampilkan semua variabel yang sudah pernah Anda definisikan sebelumnya (dan dapat dilihat kembali nilainya), gunakan perintah "listvar".
+
+\begin{emtblock}
+\emtline{\textgreater{}listvar}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ listvar}
+\end{emtblock}
+
+Perintah listvar hanya menampilkan variabel buatan pengguna.
+
+Dimungkinkan untuk menampilkan variabel lain, dengan menambahkan string  termuat di dalam nama variabel yang diinginkan.
+
+Perlu Anda perhatikan, bahwa EMT membedakan huruf besar dan huruf kecil. Jadi variabel "d" berbeda dengan variabel "D".
+
+Contoh berikut ini menampilkan semua unit yang diakhiri dengan "m" dengan mencari semua variabel yang berisi "m\$".
+
+\begin{emtblock}
+\emtline{\textgreater{}listvar\ m\$}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{km\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1000}
+\emtline{cm\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.01}
+\emtline{mm\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.001}
+\emtline{nm\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1853.24496}
+\emtline{gram\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.001}
+\emtline{m\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1}
+\emtline{hquantum\$\ \ \ \ \ \ \ \ \ \ \ 6.62606957e{-}34}
+\emtline{atm\$\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 101325}
+\end{emtblock}
+
+Untuk menghapus variabel tanpa harus memulai ulang EMT gunakan perintah "remvalue".
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue\ a,b,c,D}
+\emtline{\textgreater{}D}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Variable\ D\ not\ found!}
+\emtline{Error\ in:}
+\emtline{D\ ...}
+\emtline{\ \textasciicircum{}}
+\end{emtblock}
+
+\section{Menampilkan Panduan}
+
+Untuk mendapatkan panduan tentang penggunaan perintah atau fungsi di EMT, buka jendela panduan dengan menekan [F1] dan cari fungsinya. Anda juga dapat mengklik dua kali pada fungsi yang tertulis di baris perintah atau di teks untuk membuka jendela panduan.
+
+Coba klik dua kali pada perintah "intrandom" berikut ini!
+
+\begin{emtblock}
+\emtline{\textgreater{}intrandom(10,6)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[4,\ \ 2,\ \ 6,\ \ 2,\ \ 4,\ \ 2,\ \ 3,\ \ 2,\ \ 2,\ \ 6]}
+\end{emtblock}
+
+Di jendela panduan, Anda dapat mengklik kata apa saja untuk menemukan referensi atau fungsi.
+
+Misalnya, coba klik kata "random" di jendela panduan. Kata tersebut boleh ada dalam teks atau di bagian "See:" pada panduan. Anda akan menemukan penjelasan fungsi "random", untuk menghasilkan bilangan acak berdistribusi uniform antara 0,0 dan 1,0. Dari panduan untuk "random" Anda dapat menampilkan panduan untuk fungsi "normal", dll.
+
+\begin{emtblock}
+\emtline{\textgreater{}random(10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0.270906,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.704419,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.217693,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.445363,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.308411,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.914541,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.193585,\allowbreak{}}
+\emtline{0.463387,\ \ 0.095153,\ \ 0.595017]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}normal(10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[{-}0.495418,\allowbreak{}\ \allowbreak{}\ \allowbreak{}1.6463,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}0.390056,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}1.98151,\allowbreak{}\ \allowbreak{}\ \allowbreak{}3.44132,\allowbreak{}\ \allowbreak{}\ \allowbreak{}0.308178,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}0.733427,\allowbreak{}}
+\emtline{{-}0.526167,\ \ 1.10018,\ \ 0.108453]}
+\end{emtblock}
+
+\section{Matriks dan Vektor}
+
+EMT merupakan suatu aplikasi matematika yang mengerti "bahasa matriks". Artinya, EMT menggunakan vektor dan matriks untuk perhitungan-perhitungan tingkat lanjut. Suatu vektor atau matriks dapat didefinisikan dengan tanda kurung siku. Elemen-elemennya dituliskan di dalam tanda kurung siku, antar elemen dalam satu baris dipisahkan oleh koma(,), antar baris dipisahkan oleh titik koma (;).
+
+Vektor dan matriks dapat diberi nama seperti variabel biasa.
+
+\begin{emtblock}
+\emtline{\textgreater{}v=[4,5,6,3,2,1]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[4,\ \ 5,\ \ 6,\ \ 3,\ \ 2,\ \ 1]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}A=[1,2,3;4,5,6;7,8,9]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ \ \ \ \ 6}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ \ \ \ \ \ 9}
+\end{emtblock}
+
+Karena EMT mengerti bahasa matriks, EMT memiliki kemampuan yang sangat canggih untuk melakukan perhitungan matematis untuk masalah-masalah aljabar linier, statistika, dan optimisasi.
+
+Vektor juga dapat didefinisikan dengan menggunakan rentang nilai dengan interval tertentu menggunakan tanda titik dua (:),seperti contoh berikut ini.
+
+\begin{emtblock}
+\emtline{\textgreater{}c=1:5}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 2,\ \ 3,\ \ 4,\ \ 5]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}w=0:0.1:1}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 0.1,\ \ 0.2,\ \ 0.3,\ \ 0.4,\ \ 0.5,\ \ 0.6,\ \ 0.7,\ \ 0.8,\ \ 0.9,\ \ 1]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}mean(w\textasciicircum{}2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.35}
+\end{emtblock}
+
+\section{Bilangan Kompleks}
+
+EMT juga dapat menggunakan bilangan kompleks. Tersedia banyak fungsi untuk bilangan kompleks di EMT. Bilangan imaginer
+
+\[
+i = \sqrt{-1}
+\]
+
+dituliskan dengan huruf I (huruf besar I), namun akan ditampilkan dengan huruf i (i kecil).
+
+re(x) : bagian riil pada bilangan kompleks x.
+
+im(x) : bagian imaginer pada bilangan kompleks x.
+
+complex(x) : mengubah bilangan riil x menjadi bilangan kompleks.
+
+conj(x) : Konjugat untuk bilangan bilangan komplkes x.
+
+arg(x) : argumen (sudut dalam radian) bilangan kompleks x.
+
+real(x) : mengubah x menjadi bilangan riil.
+
+Apabila bagian imaginer x terlalu besar, hasilnya akan menampilkan pesan kesalahan.
+
+\begin{emtblock}
+\emtline{\ \ \textgreater{}sqrt({-}1)\ //\ Error!}
+\emtline{\ \ \textgreater{}sqrt(complex({-}1))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}z=2+3*I,\ re(z),\ im(z),\ conj(z),\ arg(z),\ deg(arg(z)),\ deg(arctan(3/2))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{2+3i}
+\emtline{2}
+\emtline{3}
+\emtline{2{-}3i}
+\emtline{0.982793723247}
+\emtline{56.309932474}
+\emtline{56.309932474}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}deg(arg(I))\ //\ 90°}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{90}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}sqrt({-}1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Floating\ point\ error!}
+\emtline{Error\ in\ sqrt}
+\emtline{Error\ in:}
+\emtline{sqrt({-}1)\ ...}
+\emtline{\ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}sqrt(complex({-}1))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0+1i}
+\end{emtblock}
+
+EMT selalu menganggap semua hasil perhitungan berupa bilangan riil dan tidak akan secara otomatis mengubah ke bilangan kompleks.
+
+Jadi akar kuadrat -1 akan menghasilkan kesalahan, tetapi akar kuadrat kompleks didefinisikan untuk bidang koordinat dengan cara seperti biasa. Untuk mengubah bilangan riil menjadi kompleks, Anda dapat menambahkan 0i atau menggunakan fungsi "complex".
+
+\begin{emtblock}
+\emtline{\textgreater{}complex({-}1),\ sqrt(\%)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{{-}1+0i}
+\emtline{0+1i}
+\end{emtblock}
+
+\section{Matematika Simbolik}
+
+EMT dapat melakukan perhitungan matematika simbolis (eksak) dengan bantuan software Maxima. Software Maxima otomatis sudah terpasang di komputer Anda ketika Anda memasang EMT. Meskipun demikian, Anda dapat juga memasang software Maxima tersendiri (yang terpisah dengan instalasi Maxima di EMT).
+
+Pengguna Maxima yang sudah mahir harus memperhatikan bahwa terdapat sedikit perbedaan dalam sintaks antara sintaks asli Maxima dan sintaks ekspresi simbolik di EMT.
+
+Untuk melakukan perhitungan matematika simbolis di EMT, awali perintah Maxima dengan tanda "\&". Setiap ekspresi yang dimulai dengan "\&" adalah ekspresi simbolis dan dikerjakan oleh Maxima.
+
+\begin{emtblock}
+\emtline{\textgreater{}\&(a+b)\textasciicircum{}2}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (b\ +\ a)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&expand((a+b)\textasciicircum{}2),\ \&factor(x\textasciicircum{}2+5*x+6)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b\ \ +\ 2\ a\ b\ +\ a}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (x\ +\ 2)\ (x\ +\ 3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(a*x\textasciicircum{}2+b*x+c,x)\ //\ rumus\ abc}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ({-}\ sqrt(b\ \ {-}\ 4\ a\ c))\ {-}\ b\ \ \ \ \ \ sqrt(b\ \ {-}\ 4\ a\ c)\ {-}\ b}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ [x\ =\ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-},\ x\ =\ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}]}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ a\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ a}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&(a\textasciicircum{}2{-}b\textasciicircum{}2)/(a+b),\allowbreak{}\ \allowbreak{}\&ratsimp(\%)\ \allowbreak{}//\ \allowbreak{}ratsimp\ \allowbreak{}menyederhanakan\ \allowbreak{}bentuk\ \allowbreak{}pecahan}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a\ \ {-}\ b}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b\ +\ a}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a\ {-}\ b}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}10!\ //\ nilai\ faktorial\ (modus\ EMT)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3628800}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&10!\ //nilai\ faktorial\ (simbolik\ dengan\ Maxima)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3628800}
+\end{emtblock}
+
+Untuk menggunakan perintah Maxima secara langsung (seperti perintah pada layar Maxima) awali perintahnya dengan tanda "::" pada baris perintah EMT. Sintaks Maxima disesuaikan dengan sintaks EMT (disebut "modus kompatibilitas").
+
+\begin{emtblock}
+\emtline{\textgreater{}factor(1000)\ //\ mencari\ semua\ faktor\ 1000\ (EMT)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[2,\ \ 2,\ \ 2,\ \ 5,\ \ 5,\ \ 5]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}::\ factor(1000)\ //\ faktorisasi\ prima\ 1000\ (dengan\ Maxima)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3\ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ 5}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}::\ factor(20!)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 18\ \ 8\ \ 4\ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ 3\ \ 5\ \ 7\ \ 11\ 13\ 17\ 19}
+\end{emtblock}
+
+Jika Anda sudah mahir menggunakan Maxima, Anda dapat menggunakan sintaks asli perintah Maxima dengan menggunakan tanda ":::" untuk mengawali setiap perintah Maxima di EMT. Perhatikan, harus ada spasi antara ":::" dan perintahnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}:::\ binomial(5,2);\ //\ nilai\ C(5,2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 10}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}:::\ binomial(m,4);\ //\ C(m,4)=m!/(4!(m{-}4)!)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (m\ {-}\ 3)\ (m\ {-}\ 2)\ (m\ {-}\ 1)\ m}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 24}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}:::\ \allowbreak{}trigexpand(cos(x+y));\allowbreak{}\ \allowbreak{}//\ \allowbreak{}rumus\ \allowbreak{}cos(x+y)=\allowbreak{}cos(x)\ \allowbreak{}cos(y){-}sin(x)sin(y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cos(x)\ cos(y)\ {-}\ sin(x)\ sin(y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}:::\ trigexpand(sin(x+y));}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cos(x)\ sin(y)\ +\ sin(x)\ cos(y)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}:::\ \allowbreak{}trigsimp(((1{-}sin(x)\textasciicircum{}2)*cos(x))/cos(x)\textasciicircum{}2+tan(x)*sec(x)\textasciicircum{}2)\ \allowbreak{}//menyederhanakan\ \allowbreak{}fungsi\ \allowbreak{}trigonometri}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sin(x)\ +\ cos\ (x)}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cos\ (x)}
+\end{emtblock}
+
+Untuk menyimpan ekspresi simbolik ke dalam suatu variabel digunakan tanda "\&=".
+
+\begin{emtblock}
+\emtline{\textgreater{}p1\ \&=\ (x\textasciicircum{}3+1)/(x+1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ \ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ +\ 1}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&ratsimp(p1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ \ {-}\ x\ +\ 1}
+\end{emtblock}
+
+Untuk mensubstitusikan suatu nilai ke dalam variabel dapat digunakan perintah "with".
+
+\begin{emtblock}
+\emtline{\textgreater{}\&p1\ with\ x=3\ //\ (3\textasciicircum{}3+1)/(3+1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 7}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&p1\ with\ x=a+b,\ \&ratsimp(\%)\ //substitusi\ dengan\ variabel\ baru}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (b\ +\ a)\ \ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b\ +\ a\ +\ 1}
+\emtline{}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ b\ \ +\ (2\ a\ {-}\ 1)\ b\ +\ a\ \ {-}\ a\ +\ 1}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&diff(p1,x)\ //turunan\ p1\ terhadap\ x}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3\ x\ \ \ \ \ \ x\ \ +\ 1}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}\ {-}\ {-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ +\ 1\ \ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (x\ +\ 1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\&integrate(p1,x)\ //\ integral\ p1\ terhadap\ x}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2\ x\ \ {-}\ 3\ x\ \ +\ 6\ x}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 6}
+\end{emtblock}
+
+\section{Tampilan Matematika Simbolik dengan LaTeX}
+
+Anda dapat menampilkan hasil perhitunagn simbolik secara lebih bagus menggunakan LaTeX. Untuk melakukan hal ini, tambahkan tanda dolar (\$) di depan tanda \& pada setiap perintah Maxima. Perhatikan, hal ini hanya dapat menghasilkan tampilan yang diinginkan apabila komputer Anda sudah terpasang software LaTeX.
+
+\begin{emtblock}
+\emtline{\textgreater{}\$\&(a+b)\textasciicircum{}2}
+\emtline{\textgreater{}\$\&expand((a+b)\textasciicircum{}2),\ \$\&factor(x\textasciicircum{}2+5*x+6)}
+\emtline{\textgreater{}\$\&solve(a*x\textasciicircum{}2+b*x+c,x)\ //\ rumus\ abc}
+\emtline{\textgreater{}\$\&(a\textasciicircum{}2{-}b\textasciicircum{}2)/(a+b),\ \$\&ratsimp(\%)}
+\end{emtblock}
+
+\section{Selamat Belajar dan Berlatih!}
+
+Baik, itulah sekilas pengantar penggunaan software EMT. Masih banyak kemampuan EMT yang akan Anda pelajari dan praktikkan.
+
+Sebagai latihan untuk memperlancar penggunaan perintah-perintah EMT yang sudah dijelaskan di atas, silakan Anda lakukan hal-hal sebagai berikut.
+
+\begin{itemize}
+\item Carilah soal-soal matematika dari buku-buku Matematika.
+\item Tambahkan beberapa baris perintah EMT pada notebook ini.
+\item Selesaikan soal-soal matematika tersebut dengan menggunakan EMT.
+\end{itemize}
+
+Pilih soal-soal yang sesuai dengan perintah-perintah yang sudah dijelaskan dan dicontohkan di atas.
+
+\section{Latihan Aljabar dari Buku College Algebra 2e}
+
+Sumber: Jay Abramson, College Algebra 2e, OpenStax, bagian 2.3, Models and Applications, soal 6, 7, 8, 11, 18, 19, 20, 21, 22, dan 26. Soal diambil dari college-algebra-2e\_-\_WEB.md dan diterjemahkan ke bahasa Indonesia. Access for free at openstax.org. Atribusi dan lisensi lengkap ada di awal berkas sumber. Soal berikut merupakan adaptasi untuk latihan EMT.
+
+Gunakan variabel, operasi hitung, dan \&solve yang sudah dicontohkan di atas. Jawaban dicantumkan dalam komentar sebagai acuan. Baris perintah di bawah belum dijalankan di EMT. Jalankan berurutan untuk menampilkan hasilnya. Pada setiap soal, perintah pemeriksaan terakhir seharusnya menghasilkan 0.
+
+\subsection*{Soal 1: Koleksi Kelereng (2.3, nomor 6)}
+
+Don memiliki satu kelereng lebih banyak daripada tiga kali jumlah kelereng Mark. Jumlah kelereng mereka 113. Berapa kelereng masing-masing? Misalkan x jumlah kelereng Mark; jumlah milik Don adalah 3*x+1.
+
+Model:
+
+\[
+x+(3\cdot x+1)=113.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(x+(3*x+1)=113,x)}
+\emtline{\textgreater{}mark=(113{-}1)/4;\ don=3*mark+1;\ mark,\ don}
+\end{emtblock}
+
+\textbf{Jawaban:} Mark memiliki 28 kelereng dan Don memiliki 85 kelereng.
+
+\begin{emtblock}
+\emtline{\textgreater{}mark+don{-}113\ //\ pemeriksaan\ jumlah\ kelereng}
+\end{emtblock}
+
+\subsection*{Soal 2: Usia Beth dan Ann (2.3, nomor 7)}
+
+Usia Beth dua kali usia Ann. Jumlah usia mereka sama dengan usia Sam, yaitu 69 tahun. Berapakah usia Beth dan Ann?
+
+Misalkan x usia Ann; usia Beth adalah 2*x. Model:
+
+\[
+x+2\cdot x=69.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(x+2*x=69,x)}
+\emtline{\textgreater{}ann=69/3;\ beth=2*ann;\ ann,\ beth}
+\end{emtblock}
+
+\textbf{Jawaban:} Ann berusia 23 tahun dan Beth berusia 46 tahun.
+
+\begin{emtblock}
+\emtline{\textgreater{}ann+beth{-}69\ //\ pemeriksaan\ jumlah\ usia}
+\end{emtblock}
+
+\subsection*{Soal 3: Jumlah Lamaran (2.3, nomor 8)}
+
+Ruden awalnya mengisi delapan lamaran lebih banyak daripada Hanh. Kemudian masing-masing mengisi tiga lamaran tambahan sehingga jumlah seluruhnya 28. Berapa lamaran yang mula-mula diisi masing-masing? Misalkan x jumlah awal lamaran Hanh; jumlah awal lamaran Ruden adalah x+8.
+
+Model:
+
+\[
+(x+3)+(x+8+3)=28.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve((x+3)+(x+8+3)=28,x)}
+\emtline{\textgreater{}hanh=(28{-}8{-}3{-}3)/2;\ ruden=hanh+8;\ hanh,\ ruden}
+\end{emtblock}
+
+\textbf{Jawaban:} Hanh mula-mula mengisi 7 lamaran dan Ruden 15 lamaran.
+
+\begin{emtblock}
+\emtline{\textgreater{}(hanh+3)+(ruden+3){-}28\ //\ pemeriksaan\ jumlah\ setelah\ penambahan}
+\end{emtblock}
+
+\subsection*{Soal 4: Biaya Telepon (2.3, nomor 11)}
+
+Perusahaan A mengenakan biaya bulanan 20 dolar ditambah 0.05 dolar per menit. Perusahaan B mengenakan biaya bulanan 5 dolar ditambah 0.10 dolar per menit. Berapa menit pemakaian agar biaya kedua paket sama?
+
+Misalkan x lama panggilan dalam menit. Model:
+
+\[
+20+0.05\cdot x=5+0.10\cdot x.
+\]
+
+Pada perintah simbolik, gunakan pecahan agar hasilnya eksak.
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(20+5*x/100=5+10*x/100,x)}
+\emtline{\textgreater{}menit=(20{-}5)/(0.10{-}0.05);\ biayaA=20+0.05*menit;\ biayaB=5+0.10*menit;}
+\emtline{\textgreater{}menit,\ biayaA,\ biayaB}
+\end{emtblock}
+
+\textbf{Jawaban:} 300 menit; biaya masing-masing paket adalah 35 dolar.
+
+\begin{emtblock}
+\emtline{\textgreater{}biayaA{-}biayaB\ //\ pemeriksaan\ kesamaan\ biaya}
+\end{emtblock}
+
+\subsection*{Soal 5: Pembagian Investasi (2.3, nomor 18)}
+
+Seorang perempuan mempunyai 50000 dolar untuk diinvestasikan dan memerlukan bunga 6000 dolar per tahun. Satu investasi berbunga 15\% per tahun, sedangkan investasi lainnya berbunga 7\% per tahun. Berapa dana untuk masing-masing? Misalkan x dana pada bunga 15\%; dana pada bunga 7\% adalah 50000-x.
+
+Model:
+
+\[
+0.15\cdot x+0.07\cdot (50000-x)=6000.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(15*x/100+7*(50000{-}x)/100=6000,x)}
+\emtline{\textgreater{}dana15=(6000{-}7*50000/100)/((15{-}7)/100);\ dana7=50000{-}dana15;}
+\emtline{\textgreater{}dana15,\ dana7}
+\end{emtblock}
+
+\textbf{Jawaban:} 31250 dolar pada bunga 15\% dan 18750 dolar pada bunga 7\%.
+
+\begin{emtblock}
+\emtline{\textgreater{}15*dana15/100+7*dana7/100{-}6000\ //\ pemeriksaan\ bunga\ tahunan}
+\end{emtblock}
+
+\subsection*{Soal 6: Dua Pesawat (2.3, nomor 19)}
+
+Dua pesawat terbang berlawanan arah dari titik awal yang sama. Kecepatannya 450 mil/jam dan 550 mil/jam. Kapan jarak antara keduanya mencapai 4000 mil?
+
+Misalkan x waktu dalam jam. Model:
+
+\[
+450\cdot x+550\cdot x=4000.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(450*x+550*x=4000,x)}
+\emtline{\textgreater{}waktuPesawat=4000/(450+550);\ waktuPesawat}
+\end{emtblock}
+
+\textbf{Jawaban:} setelah 4 jam, jarak kedua pesawat adalah 4000 mil.
+
+\begin{emtblock}
+\emtline{\textgreater{}(450+550)*waktuPesawat{-}4000\ //\ pemeriksaan\ jarak}
+\end{emtblock}
+
+\subsection*{Soal 7: Amanda Menyusul Ben (2.3, nomor 20)}
+
+Ben berjalan dengan kecepatan 4 mil/jam. Amanda mulai berlari pada jalur yang sama 1.5 jam kemudian dengan kecepatan 6 mil/jam. Berapa lama setelah Amanda mulai berlari ia menyusul Ben? Misalkan x waktu sejak Amanda mulai. Waktu berjalan Ben adalah x+1.5 jam.
+
+Model:
+
+\[
+6\cdot x=4\cdot (x+1.5).
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(6*x=4*(x+3/2),x)}
+\emtline{\textgreater{}waktuAmanda=(4*1.5)/(6{-}4);\ jarakSusul=6*waktuAmanda;}
+\emtline{\textgreater{}waktuAmanda,\ jarakSusul}
+\end{emtblock}
+
+\textbf{Jawaban:} Amanda menyusul setelah berlari 3 jam, pada jarak 18 mil dari awal.
+
+\begin{emtblock}
+\emtline{\textgreater{}6*waktuAmanda{-}4*(waktuAmanda+1.5)\ //\ pemeriksaan\ kesamaan\ jarak}
+\end{emtblock}
+
+\subsection*{Soal 8: Perjalanan Sepeda Fiora (2.3, nomor 21)}
+
+Fiora mula-mula bersepeda dengan kecepatan 20 mil/jam, lalu melambat menjadi 12 mil/jam sampai akhir perjalanan. Ia menempuh 70 mil dalam 4.5 jam. Berapa mil yang ditempuh pada kecepatan 20 mil/jam? Misalkan x waktu pada kecepatan 20 mil/jam; sisa waktu adalah 4.5-x jam.
+
+Model:
+
+\[
+20\cdot x+12\cdot (4.5-x)=70.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(20*x+12*(9/2{-}x)=70,x)}
+\emtline{\textgreater{}waktuCepat=(70{-}12*4.5)/(20{-}12);\ jarakCepat=20*waktuCepat;}
+\emtline{\textgreater{}waktuCepat,\ jarakCepat}
+\end{emtblock}
+
+\textbf{Jawaban:} 2 jam pada kecepatan 20 mil/jam, sehingga jaraknya 40 mil.
+
+\begin{emtblock}
+\emtline{\textgreater{}jarakCepat+12*(4.5{-}waktuCepat){-}70\ //\ pemeriksaan\ total\ jarak}
+\end{emtblock}
+
+\subsection*{Soal 9: Campuran Larutan Garam (2.3, nomor 22)}
+
+Guru mencampurkan larutan garam 30\% dan 70\% untuk menghasilkan 20 kuart larutan garam 40\%. Berapa kuart masing-masing larutan yang diperlukan? Misalkan x volume larutan 30\%; volume larutan 70\% adalah 20-x.
+
+Model:
+
+\[
+0.30\cdot x+0.70\cdot (20-x)=0.40\cdot 20.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(30*x/100+70*(20{-}x)/100=40*20/100,x)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [x\ =\ 15]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}volume30=(70*20{-}40*20)/(70{-}30);\ volume70=20{-}volume30;}
+\emtline{\textgreater{}volume30,\ volume70}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{15}
+\emtline{5}
+\end{emtblock}
+
+\textbf{Jawaban:} 15 kuart larutan 30\% dan 5 kuart larutan 70\%.
+
+\begin{emtblock}
+\emtline{\textgreater{}30*volume30/100+70*volume70/100{-}40*20/100\ //\ pemeriksaan\ jumlah\ garam}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\end{emtblock}
+
+\par\medskip\noindent\begin{minipage}[b]{\linewidth}
+
+\subsection*{Soal 10: Sewa Truk (2.3, nomor 26)}
+
+Paket A mengenakan biaya 75 dolar per minggu ditambah 0.10 dolar per mil. Paket B mengenakan biaya 100 dolar per minggu ditambah 0.05 dolar per mil. Untuk sewa satu minggu, pada jarak berapa mil biaya keduanya sama?
+
+Misalkan x jarak tempuh dalam mil. Model:
+
+\[
+75+0.10\cdot x=100+0.05\cdot x.
+\]
+
+\begin{emtblock}
+\emtline{\textgreater{}\&solve(75+10*x/100=100+5*x/100,x)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [x\ =\ 500]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}milTruk=\allowbreak{}(100{-}75)/(0.10{-}0.05);\allowbreak{}\ \allowbreak{}sewaA=\allowbreak{}75+0.10*milTruk;\allowbreak{}\ \allowbreak{}sewaB=\allowbreak{}100+0.05*milTruk;\allowbreak{}}
+\emtline{\textgreater{}milTruk,\ sewaA,\ sewaB}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{500}
+\emtline{125}
+\emtline{125}
+\end{emtblock}
+
+\textbf{Jawaban:} 500 mil; biaya masing-masing paket adalah 125 dolar.
+
+\begin{emtblock}
+\emtline{\textgreater{}sewaA{-}sewaB\ //\ pemeriksaan\ kesamaan\ biaya\ sewa}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\end{emtblock}
+
+\end{minipage}\par
+
+\end{document}
