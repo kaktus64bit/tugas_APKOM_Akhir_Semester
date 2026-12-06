@@ -1,0 +1,4007 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{url}
+
+\renewcommand{\figurename}{Gambar}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\urlstyle{same}
+
+\newenvironment{emtblock}{%
+  \par\addvspace{4pt}\begingroup
+  \leftskip=10pt\rightskip=0pt plus 1fil\parindent=0pt\parskip=0pt
+  \ttfamily\fontsize{8.3}{10.3}\selectfont
+}{\par\endgroup\addvspace{3pt}}
+\newcommand\emtline[1]{\noindent\hangindent=12pt\hangafter=1\strut#1\par}
+\newcommand\emtplot[2]{%
+  \par\nopagebreak[4]\smallskip
+  \noindent\makebox[\textwidth][c]{\begin{minipage}[b]{#2}\centering
+    \includegraphics[width=\linewidth,height=53mm,keepaspectratio]{#1}\par
+    \vspace{4pt}{\small\refstepcounter{figure}\figurename~\thefigure\par}
+  \end{minipage}}\par\addvspace{5pt}
+}
+
+\newsavebox{\emtmathbox}
+\newcommand\emtformula[2]{%
+  \[
+  \sbox{\emtmathbox}{$\displaystyle #2$}%
+  \ifdim\wd\emtmathbox>\linewidth
+    \typeout{EMT display #1 scaled from \the\wd\emtmathbox}%
+    \resizebox{\linewidth}{!}{\usebox{\emtmathbox}}%
+  \else
+    \usebox{\emtmathbox}%
+  \fi
+  \]
+}
+
+
+\input glyphtounicode
+\pdfgentounicode=1
+\pdfcatalog{/Lang (id-ID)}
+
+\pdfinfo{/Title (EMT untuk Statistika) /Author (Hanifa Arya Nurdiansyah)}
+
+\title{EMT untuk Statistika}
+\date{}
+
+\author{Nama: Hanifa Arya Nurdiansyah\\
+  NIM: 25030630087\\
+  Kelas: Matematika F}
+\begin{document}
+\maketitle
+
+Jalankan perintah persiapan berikut terlebih dahulu. Simpan berkas data yang disediakan dalam folder notebook. Keluaran lama dan referensi PNG yang tidak tersedia telah dibersihkan. Jalankan perintah untuk menghasilkan kembali keluaran dan grafik. Simulasi acak menghasilkan keluaran baru setiap kali dijalankan. Contoh keluaran menggunakan berkas EMT4Statistika\_demo\_*\allowbreak{} untuk melindungi berkas yang disediakan.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}changedir(home());}
+\emtline{\textgreater{}load\ over\ statistics;}
+\end{emtblock}
+
+Dalam notebook ini, kita mendemonstrasikan grafik, uji, dan distribusi statistika utama dalam Euler.
+
+Mari kita mulai dengan statistika deskriptif. Ini bukan pengantar statistika,\allowbreak{} sehingga diperlukan pengetahuan dasar untuk memahami rinciannya.
+
+Misalkan diperoleh hasil pengukuran berikut. Kita ingin menghitung rata-rata dan simpangan baku hasil pengukuran.
+
+\begin{emtblock}
+\emtline{\textgreater{}M=[1000,1004,998,997,1002,1001,998,1004,998,997];\ ...}
+\emtline{\textgreater{}median(M),\ mean(M),\ dev(M),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{999}
+\emtline{999.9}
+\emtline{2.72641400622}
+\end{emtblock}
+
+Kita dapat menggambar diagram kotak dan kumis untuk data tersebut. Dalam contoh ini tidak ada pencilan.
+
+\begin{emtblock}
+\emtline{\textgreater{}aspect(1.75);\ boxplot(M):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-001.png}{92.75mm}
+
+Kita menghitung probabilitas suatu nilai lebih besar dari 1005 dengan mengasumsikan bahwa hasil pengukuran berasal dari distribusi normal.
+
+Semua fungsi distribusi dalam Euler yang berakhiran ...dis menghitung fungsi distribusi probabilitas kumulatif (CDF).
+
+\emtformula{1}{\text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.}
+
+Kita mencetak hasil dalam persen dengan ketelitian dua digit menggunakan fungsi print.
+
+\begin{emtblock}
+\emtline{\textgreater{}print((1{-}normaldis(1005,mean(M),dev(M)))*100,2,unit=\textquotedbl{}\ \%\textquotedbl{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ 3.07\ \%}
+\end{emtblock}
+
+Pada contoh berikutnya,\allowbreak{} diasumsikan jumlah laki-laki dalam interval ukuran tertentu sebagai berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}r=155.5:4:187.5;\ v=[22,71,136,169,139,71,32,8];}
+\end{emtblock}
+
+Berikut grafik distribusinya.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style=\textquotedbl{}\textbackslash{}/\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-002.png}{92.75mm}
+
+Data mentah tersebut dapat dimasukkan ke dalam tabel.
+
+Tabel merupakan salah satu cara menyimpan data statistika. Tabel kita berisi tiga kolom: batas bawah interval, batas atas interval, dan jumlah laki-laki dalam interval tersebut.
+
+Tabel dapat dicetak dengan judul kolom. Kita menggunakan vektor string untuk menentukan judul tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}T:=r[1:8]\textquotesingle{}\ |\ r[2:9]\textquotesingle{}\ |\ v\textquotesingle{};\ writetable(T,labc=[\textquotedbl{}BB\textquotedbl{},\textquotedbl{}BA\textquotedbl{},\textquotedbl{}Frek\textquotedbl{}])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ BB\ \ \ \ \ \ \ \ BA\ \ \ \ \ \ Frek}
+\emtline{\ \ \ \ \ 155.5\ \ \ \ \ 159.5\ \ \ \ \ \ \ \ 22}
+\emtline{\ \ \ \ \ 159.5\ \ \ \ \ 163.5\ \ \ \ \ \ \ \ 71}
+\emtline{\ \ \ \ \ 163.5\ \ \ \ \ 167.5\ \ \ \ \ \ \ 136}
+\emtline{\ \ \ \ \ 167.5\ \ \ \ \ 171.5\ \ \ \ \ \ \ 169}
+\emtline{\ \ \ \ \ 171.5\ \ \ \ \ 175.5\ \ \ \ \ \ \ 139}
+\emtline{\ \ \ \ \ 175.5\ \ \ \ \ 179.5\ \ \ \ \ \ \ \ 71}
+\emtline{\ \ \ \ \ 179.5\ \ \ \ \ 183.5\ \ \ \ \ \ \ \ 32}
+\emtline{\ \ \ \ \ 183.5\ \ \ \ \ 187.5\ \ \ \ \ \ \ \ \ 8}
+\end{emtblock}
+
+Untuk menghitung rata-rata dan statistik lainnya, kita perlu menghitung titik tengah setiap interval. Dua kolom pertama tabel dapat digunakan untuk tujuan ini.
+
+Simbol "|" digunakan untuk memisahkan kolom. Fungsi writetable digunakan untuk menulis tabel, dengan opsi labc untuk menentukan judul kolom.
+
+\begin{emtblock}
+\emtline{\textgreater{}(T[,1]+T[,2])/2\ //\ titik\ tengah\ setiap\ interval}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 157.5}
+\emtline{\ \ \ \ \ \ \ \ 161.5}
+\emtline{\ \ \ \ \ \ \ \ 165.5}
+\emtline{\ \ \ \ \ \ \ \ 169.5}
+\emtline{\ \ \ \ \ \ \ \ 173.5}
+\emtline{\ \ \ \ \ \ \ \ 177.5}
+\emtline{\ \ \ \ \ \ \ \ 181.5}
+\emtline{\ \ \ \ \ \ \ \ 185.5}
+\end{emtblock}
+
+Namun, lebih mudah menggunakan fungsi fold pada batas-batas interval dengan vektor [1/\allowbreak{}2,\allowbreak{}1/\allowbreak{}2].
+
+\begin{emtblock}
+\emtline{\textgreater{}M=fold(r,[0.5,0.5])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[157.5,\ \ 161.5,\ \ 165.5,\ \ 169.5,\ \ 173.5,\ \ 177.5,\ \ 181.5,\ \ 185.5]}
+\end{emtblock}
+
+Sekarang kita dapat menghitung rata-rata dan simpangan baku sampel berdasarkan frekuensi yang diberikan.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{m,d\}=meandev(M,v);\ m,\ d,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{169.901234568}
+\emtline{5.98912964449}
+\end{emtblock}
+
+Mari tambahkan distribusi normal pada diagram batang di atas. Rumus distribusi normal dengan rata-rata m dan simpangan baku d adalah:
+
+\emtformula{2}{y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.}
+
+Karena nilai-nilainya berada antara 0 dan 1, untuk menggambarkannya pada diagram batang, nilainya harus dikalikan dengan 4 kali jumlah seluruh data.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qnormal(x,m,d)*sum(v)*4\textquotedbl{},\ ...}
+\emtline{\textgreater{}\ \ xmin=min(r),xmax=max(r),thickness=3,add=1):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-003.png}{92.75mm}
+
+\section{\raggedright Tabel}
+
+Dalam folder notebook ini terdapat berkas yang berisi tabel hasil survei. Berikut empat baris pertama berkas tersebut. Data berasal dari buku daring berbahasa Jerman "Einführung in die Statistik mit R" karya A. Handl.
+
+\begin{emtblock}
+\emtline{\textgreater{}printfile(\textquotedbl{}table.dat\textquotedbl{},4);}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Person\ Sex\ Age\ Titanic\ Evaluation\ Tip\ Problem}
+\emtline{1\ m\ 30\ n\ .\ 1.80\ n}
+\emtline{2\ f\ 23\ y\ g\ 1.80\ n}
+\emtline{3\ f\ 26\ y\ g\ 1.80\ y}
+\end{emtblock}
+
+Tabel memuat tujuh kolom bilangan atau token (string). Kita ingin membaca tabel dari berkas. Pertama, kita menentukan sendiri pemetaan tokennya.
+
+Untuk itu, kita mendefinisikan himpunan token. Fungsi strtokens() menghasilkan vektor string berisi token dari string yang diberikan.
+
+\begin{emtblock}
+\emtline{\textgreater{}mf:=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}];\ yn:=[\textquotedbl{}y\textquotedbl{},\textquotedbl{}n\textquotedbl{}];\ ev:=strtokens(\textquotedbl{}g\ vg\ m\ b\ vb\textquotedbl{});}
+\end{emtblock}
+
+Sekarang kita membaca tabel menggunakan pemetaan tersebut.
+
+Argumen tok2, tok4, dan seterusnya merupakan pemetaan token pada kolom tabel. Argumen tersebut tidak terdapat dalam daftar parameter readtable(),\allowbreak{} sehingga harus diberikan menggunakan ":=".
+
+\begin{emtblock}
+\emtline{\textgreater{}\{MT,hd\}=readtable(\textquotedbl{}table.dat\textquotedbl{},tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);}
+\end{emtblock}
+
+Untuk mencetak tabel, kita perlu menentukan himpunan token yang sama. Kita hanya mencetak empat baris pertama.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(MT[1:10],\allowbreak{}labc=\allowbreak{}hd,\allowbreak{}wc=\allowbreak{}5,\allowbreak{}tok2:=\allowbreak{}mf,\allowbreak{}tok4:=\allowbreak{}yn,\allowbreak{}tok5:=\allowbreak{}ev,\allowbreak{}tok7:=\allowbreak{}yn)\allowbreak{};\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ Person\ \ Sex\ \ Age\ Titanic\ Evaluation\ \ Tip\ Problem}
+\emtline{\ \ \ \ \ \ 1\ \ \ \ m\ \ \ 30\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 2\ \ \ \ f\ \ \ 23\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 3\ \ \ \ f\ \ \ 26\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 4\ \ \ \ m\ \ \ 33\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 5\ \ \ \ m\ \ \ 37\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 6\ \ \ \ m\ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 2.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 7\ \ \ \ f\ \ \ 31\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 8\ \ \ \ m\ \ \ 23\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 0.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 9\ \ \ \ f\ \ \ 24\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 10\ \ \ \ m\ \ \ 26\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\end{emtblock}
+
+Tanda titik "." menunjukkan nilai yang tidak tersedia.
+
+Jika tidak ingin menentukan pemetaan token terlebih dahulu, kita cukup menentukan kolom yang memuat token, bukan bilangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}ctok=[2,4,5,7];\ \{MT,hd,tok\}=readtable(\textquotedbl{}table.dat\textquotedbl{},ctok=ctok);}
+\end{emtblock}
+
+Fungsi readtable() sekarang mengembalikan himpunan token.
+
+\begin{emtblock}
+\emtline{\textgreater{}tok}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{m}
+\emtline{n}
+\emtline{f}
+\emtline{y}
+\emtline{g}
+\emtline{vg}
+\end{emtblock}
+
+Tabel berisi data dari berkas dengan token yang telah dikonversi menjadi bilangan.
+
+String khusus NA="." ditafsirkan sebagai nilai tidak tersedia (Not Available) dan diberi nilai NAN (bukan bilangan) dalam tabel. Pemetaan ini dapat diubah melalui parameter NA dan NAval.
+
+\begin{emtblock}
+\emtline{\textgreater{}MT[1]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 1,\ \ 30,\ \ 2,\ \ NAN,\ \ 1.8,\ \ 2]}
+\end{emtblock}
+
+Berikut isi tabel dalam bentuk bilangan tanpa konversi kembali ke token.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(MT,wc=5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ 1\ \ \ \ 1\ \ \ 30\ \ \ \ 2\ \ \ \ .\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ \ 2\ \ \ \ 3\ \ \ 23\ \ \ \ 4\ \ \ \ 5\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ \ 3\ \ \ \ 3\ \ \ 26\ \ \ \ 4\ \ \ \ 5\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ \ 4\ \ \ \ 1\ \ \ 33\ \ \ \ 2\ \ \ \ .\ \ 2.8\ \ \ \ 2}
+\emtline{\ \ \ \ 5\ \ \ \ 1\ \ \ 37\ \ \ \ 2\ \ \ \ .\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ \ 6\ \ \ \ 1\ \ \ 28\ \ \ \ 4\ \ \ \ 5\ \ 2.8\ \ \ \ 4}
+\emtline{\ \ \ \ 7\ \ \ \ 3\ \ \ 31\ \ \ \ 4\ \ \ \ 6\ \ 2.8\ \ \ \ 2}
+\emtline{\ \ \ \ 8\ \ \ \ 1\ \ \ 23\ \ \ \ 2\ \ \ \ .\ \ 0.8\ \ \ \ 2}
+\emtline{\ \ \ \ 9\ \ \ \ 3\ \ \ 24\ \ \ \ 4\ \ \ \ 6\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 10\ \ \ \ 1\ \ \ 26\ \ \ \ 2\ \ \ \ .\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ 11\ \ \ \ 3\ \ \ 23\ \ \ \ 4\ \ \ \ 6\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 12\ \ \ \ 1\ \ \ 32\ \ \ \ 4\ \ \ \ 5\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ 13\ \ \ \ 1\ \ \ 29\ \ \ \ 4\ \ \ \ 6\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 14\ \ \ \ 3\ \ \ 25\ \ \ \ 4\ \ \ \ 5\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 15\ \ \ \ 3\ \ \ 31\ \ \ \ 4\ \ \ \ 5\ \ 0.8\ \ \ \ 2}
+\emtline{\ \ \ 16\ \ \ \ 1\ \ \ 26\ \ \ \ 4\ \ \ \ 5\ \ 2.8\ \ \ \ 2}
+\emtline{\ \ \ 17\ \ \ \ 1\ \ \ 37\ \ \ \ 2\ \ \ \ .\ \ 3.8\ \ \ \ 2}
+\emtline{\ \ \ 18\ \ \ \ 1\ \ \ 38\ \ \ \ 4\ \ \ \ 5\ \ \ \ .\ \ \ \ 2}
+\emtline{\ \ \ 19\ \ \ \ 3\ \ \ 29\ \ \ \ 2\ \ \ \ .\ \ 3.8\ \ \ \ 2}
+\emtline{\ \ \ 20\ \ \ \ 3\ \ \ 28\ \ \ \ 4\ \ \ \ 6\ \ 1.8\ \ \ \ 2}
+\emtline{\ \ \ 21\ \ \ \ 3\ \ \ 28\ \ \ \ 4\ \ \ \ 1\ \ 2.8\ \ \ \ 4}
+\emtline{\ \ \ 22\ \ \ \ 3\ \ \ 28\ \ \ \ 4\ \ \ \ 6\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 23\ \ \ \ 3\ \ \ 38\ \ \ \ 4\ \ \ \ 5\ \ 2.8\ \ \ \ 2}
+\emtline{\ \ \ 24\ \ \ \ 3\ \ \ 27\ \ \ \ 4\ \ \ \ 1\ \ 1.8\ \ \ \ 4}
+\emtline{\ \ \ 25\ \ \ \ 1\ \ \ 27\ \ \ \ 2\ \ \ \ .\ \ 2.8\ \ \ \ 4}
+\end{emtblock}
+
+Untuk kemudahan,\allowbreak{} keluaran readtable() dapat dimasukkan ke dalam sebuah daftar.
+
+\begin{emtblock}
+\emtline{\textgreater{}Table=\{\{readtable(\textquotedbl{}table.dat\textquotedbl{},ctok=ctok)\}\};}
+\end{emtblock}
+
+Dengan menggunakan kolom token dan token yang dibaca dari berkas, kita dapat mencetak tabel. Kita dapat menentukan ctok, tok, dan sebagainya,\allowbreak{} atau menggunakan daftar Table.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(Table,ctok=ctok,wc=5);}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ Person\ \ Sex\ \ Age\ Titanic\ Evaluation\ \ Tip\ Problem}
+\emtline{\ \ \ \ \ \ 1\ \ \ \ m\ \ \ 30\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 2\ \ \ \ f\ \ \ 23\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 3\ \ \ \ f\ \ \ 26\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 4\ \ \ \ m\ \ \ 33\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 5\ \ \ \ m\ \ \ 37\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 6\ \ \ \ m\ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 2.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 7\ \ \ \ f\ \ \ 31\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 8\ \ \ \ m\ \ \ 23\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 0.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 9\ \ \ \ f\ \ \ 24\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 10\ \ \ \ m\ \ \ 26\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 11\ \ \ \ f\ \ \ 23\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 12\ \ \ \ m\ \ \ 32\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 13\ \ \ \ m\ \ \ 29\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 14\ \ \ \ f\ \ \ 25\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 15\ \ \ \ f\ \ \ 31\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 0.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 16\ \ \ \ m\ \ \ 26\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 17\ \ \ \ m\ \ \ 37\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 3.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 18\ \ \ \ m\ \ \ 38\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ .\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 19\ \ \ \ f\ \ \ 29\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 3.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 20\ \ \ \ f\ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 21\ \ \ \ f\ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ m\ \ 2.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 22\ \ \ \ f\ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 23\ \ \ \ f\ \ \ 38\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 24\ \ \ \ f\ \ \ 27\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ m\ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 25\ \ \ \ m\ \ \ 27\ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ \ .\ \ 2.8\ \ \ \ \ \ \ y}
+\end{emtblock}
+
+Fungsi tablecol() mengembalikan nilai-nilai kolom tabel dengan melewati baris yang mengandung NAN ("." dalam berkas), serta indeks yang berkaitan dengan nilai tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{c,i\}=tablecol(MT,[5,6]);}
+\end{emtblock}
+
+Fungsi ini dapat digunakan untuk mengambil kolom dari tabel dan membentuk tabel baru.
+
+\begin{emtblock}
+\emtline{\textgreater{}j=[1,5,6];\ writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ Person\ Evaluation\ \ \ \ \ \ \ Tip}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 2.8}
+\emtline{\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 2.8}
+\emtline{\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 11\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 13\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 14\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 15\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 0.8}
+\emtline{\ \ \ \ \ \ \ \ 16\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 2.8}
+\emtline{\ \ \ \ \ \ \ \ 20\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 21\ \ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ 2.8}
+\emtline{\ \ \ \ \ \ \ \ 22\ \ \ \ \ \ \ \ \ vg\ \ \ \ \ \ \ 1.8}
+\emtline{\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ \ 2.8}
+\emtline{\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ 1.8}
+\end{emtblock}
+
+Dalam contoh ini, kita perlu mengambil tabel itu sendiri dari daftar Table.
+
+\begin{emtblock}
+\emtline{\textgreater{}MT=Table[1];}
+\end{emtblock}
+
+Fungsi tersebut juga dapat digunakan untuk menentukan rata-rata suatu kolom atau ukuran statistika lainnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}mean(tablecol(MT,6))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{2.175}
+\end{emtblock}
+
+{\raggedright Fungsi getstatistics() mengembalikan elemen dalam vektor beserta frekuensinya. Kita menerapkannya pada nilai "m" dan "f" pada kolom kedua tabel.\par}
+
+\begin{emtblock}
+\emtline{\textgreater{}\{xu,count\}=getstatistics(tablecol(MT,2));\ xu,\ count,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 3]}
+\emtline{[12,\ \ 13]}
+\end{emtblock}
+
+Kita dapat mencetak hasilnya dalam tabel baru.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(count\textquotesingle{},labr=tok[xu])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 12}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 13}
+\end{emtblock}
+
+Fungsi selecttable() mengembalikan tabel baru dengan nilai suatu kolom yang dipilih berdasarkan vektor indeks. Pertama, kita mencari indeks dua nilai dalam tabel token.
+
+\begin{emtblock}
+\emtline{\textgreater{}v:=indexof(tok,[\textquotedbl{}g\textquotedbl{},\textquotedbl{}vg\textquotedbl{}])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[5,\ \ 6]}
+\end{emtblock}
+
+Sekarang kita dapat memilih baris tabel yang mempunyai salah satu nilai dalam v pada kolom kelima.
+
+\begin{emtblock}
+\emtline{\textgreater{}MT1:=MT[selectrows(MT,5,v)];\ i:=sortedrows(MT1,5);}
+\end{emtblock}
+
+Sekarang kita dapat mencetak tabel dengan nilai pada kolom kelima yang telah dipilih dan diurutkan.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7);}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ Person\ \ \ \ Sex\ \ \ \ Age\ Titanic\ Evaluation\ \ \ \ Tip\ Problem}
+\emtline{\ \ \ \ \ \ 2\ \ \ \ \ \ f\ \ \ \ \ 23\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ 3\ \ \ \ \ \ f\ \ \ \ \ 26\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 6\ \ \ \ \ \ m\ \ \ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 2.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 18\ \ \ \ \ \ m\ \ \ \ \ 38\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ \ \ .\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 16\ \ \ \ \ \ m\ \ \ \ \ 26\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 15\ \ \ \ \ \ f\ \ \ \ \ 31\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 0.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 12\ \ \ \ \ \ m\ \ \ \ \ 32\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 23\ \ \ \ \ \ f\ \ \ \ \ 38\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 14\ \ \ \ \ \ f\ \ \ \ \ 25\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ \ g\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 9\ \ \ \ \ \ f\ \ \ \ \ 24\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ 7\ \ \ \ \ \ f\ \ \ \ \ 31\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 2.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 20\ \ \ \ \ \ f\ \ \ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 1.8\ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ 22\ \ \ \ \ \ f\ \ \ \ \ 28\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 13\ \ \ \ \ \ m\ \ \ \ \ 29\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ 11\ \ \ \ \ \ f\ \ \ \ \ 23\ \ \ \ \ \ \ y\ \ \ \ \ \ \ \ \ vg\ \ \ \ 1.8\ \ \ \ \ \ \ y}
+\end{emtblock}
+
+Untuk analisis berikutnya,\allowbreak{} kita ingin menghubungkan dua kolom tabel. Oleh karena itu, kita mengambil kolom 2 dan 4 serta mengurutkan tabel.
+
+\begin{emtblock}
+\emtline{\textgreater{}i=sortedrows(MT,[2,4]);\ \ ...}
+\emtline{\textgreater{}\ \ writetable(tablecol(MT[i],[2,4])\textquotesingle{},ctok=[1,2],tok=tok)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ n}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ y}
+\end{emtblock}
+
+Dengan getstatistics(),\allowbreak{} kita juga dapat menghubungkan frekuensi pada dua kolom tabel.
+
+\begin{emtblock}
+\emtline{\textgreater{}MT24=tablecol(MT,[2,4]);\ ...}
+\emtline{\textgreater{}\{xu1,xu2,count\}=getstatistics(MT24[1],MT24[2]);\ ...}
+\emtline{\textgreater{}writetable(count,labr=tok[xu1],labc=tok[xu2])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ 12}
+\end{emtblock}
+
+Tabel dapat ditulis ke dalam berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}filename=\textquotedbl{}EMT4Statistika\_demo\_test.dat\textquotedbl{};\ ...}
+\emtline{\textgreater{}writetable(count,labr=tok[xu1],labc=tok[xu2],file=filename);}
+\end{emtblock}
+
+Kemudian kita dapat membaca tabel tersebut dari berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{MT2,hd,tok2,hdr\}=readtable(filename,\textgreater{}clabs,\textgreater{}rlabs);\ ...}
+\emtline{\textgreater{}writetable(MT2,labr=hdr,labc=hd)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ n\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ 12}
+\end{emtblock}
+
+Selanjutnya hapus berkas tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}fileremove(filename);}
+\end{emtblock}
+
+\section{\raggedright Distribusi}
+
+Dengan plot2d, distribusi data hasil percobaan dapat digambarkan dengan mudah.
+
+\begin{emtblock}
+\emtline{\textgreater{}p=normal(1,1000);\ //\ 1000\ sampel\ acak\ p\ berdistribusi\ normal}
+\emtline{\textgreater{}plot2d(p,distribution=20,style=\textquotedbl{}\textbackslash{}/\textquotedbl{});\ //\ gambarkan\ sampel\ acak\ p}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qnormal(x,\allowbreak{}0,\allowbreak{}1)\allowbreak{}\textquotedbl{},\allowbreak{}add=\allowbreak{}1)\allowbreak{}:\ \allowbreak{}/\allowbreak{}/\allowbreak{}\ \allowbreak{}tambahkan\ \allowbreak{}grafik\ \allowbreak{}distribusi\ \allowbreak{}normal\ \allowbreak{}standar}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-004.png}{92.75mm}
+
+Perhatikan perbedaan antara diagram batang (sampel) dan kurva normal (distribusi teoretis). Jalankan kembali tiga perintah untuk melihat hasil pengambilan sampel yang berbeda. Berikut perbandingan 10 simulasi, masing-masing berisi 1000 nilai berdistribusi normal, menggunakan diagram kotak. Diagram ini menunjukkan median, kuartil 25\% dan 75\%, nilai minimum dan maksimum, serta pencilan.
+
+\begin{emtblock}
+\emtline{\textgreater{}p=normal(10,1000);\ boxplot(p):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-005.png}{92.75mm}
+
+Untuk menghasilkan bilangan bulat acak, Euler menyediakan intrandom. Mari simulasikan pelemparan dadu dan gambarkan distribusinya.
+
+Kita menggunakan fungsi getmultiplicities(v,\allowbreak{}x),\allowbreak{} yang menghitung berapa kali elemen v muncul dalam x. Kemudian hasilnya digambarkan menggunakan columnsplot().
+
+\begin{emtblock}
+\emtline{\textgreater{}k=intrandom(1,6000,6);\ \ ...}
+\emtline{\textgreater{}columnsplot(getmultiplicities(1:6,k));\ \ ...}
+\emtline{\textgreater{}ygrid(1000,color=red):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-006.png}{92.75mm}
+
+Fungsi intrandom(n,\allowbreak{}m,\allowbreak{}k) menghasilkan bilangan bulat berdistribusi seragam dari 1 sampai k. Distribusi bilangan bulat lain yang ditentukan dapat digunakan melalui randpint().
+
+Pada contoh berikut, probabilitas untuk 1, 2, dan 3 berturut-turut adalah 0.4, 0.1, dan 0.5.
+
+\begin{emtblock}
+\emtline{\textgreater{}randpint(1,1000,[0.4,0.1,0.5]);\ getmultiplicities(1:3,\%)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[378,\ \ 102,\ \ 520]}
+\end{emtblock}
+
+Euler dapat menghasilkan nilai acak dari berbagai distribusi lainnya. Lihat dokumentasi referensinya.
+
+Sebagai contoh, kita mencoba distribusi eksponensial. Variabel acak kontinu X dikatakan berdistribusi eksponensial jika fungsi kepadatan probabilitasnya diberikan oleh
+
+\emtformula{3}{f_X(x)=\lambda e^{-\lambda x},\quad x>0,\quad \lambda>0,}
+
+dengan parameter
+
+\emtformula{4}{\lambda=\frac{1}{\mu},\quad \mu \text{ adalah rata-rata, dengan notasi } X \sim \text{Eksponensial}(\lambda).}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(randexponential(1,1000,2),\textgreater{}distribution):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-007.png}{92.75mm}
+
+Untuk banyak distribusi,\allowbreak{} Euler dapat menghitung fungsi distribusi dan fungsi inversnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}normaldis\textquotedbl{},{-}4,4):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-008.png}{92.75mm}
+
+Berikut salah satu cara menggambarkan kuantil.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qnormal(x,1,1.5)\textquotedbl{},{-}4,6);\ \ ...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qnormal(x,1,1.5)\textquotedbl{},a=2,b=5,\textgreater{}add,\textgreater{}filled):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-009.png}{92.75mm}
+
+\emtformula{5}{\text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.}
+
+Probabilitas berada dalam daerah hijau adalah sebagai berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}normaldis(5,1,1.5){-}normaldis(2,1,1.5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.248662156979}
+\end{emtblock}
+
+Nilai ini dapat dihitung secara numerik menggunakan integral berikut.
+
+\emtformula{6}{\int_2^5 \frac{1}{1.5\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{x-1}{1.5})^2}\ dx.}
+
+\begin{emtblock}
+\emtline{\textgreater{}gauss(\textquotedbl{}qnormal(x,1,1.5)\textquotedbl{},2,5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.248662156979}
+\end{emtblock}
+
+Mari bandingkan distribusi binomial dengan distribusi normal yang mempunyai rata-rata dan simpangan baku sama. Fungsi invbindis() melakukan interpolasi linear di antara nilai-nilai bulat.
+
+\begin{emtblock}
+\emtline{\textgreater{}invbindis(0.95,1000,0.5),\ invnormaldis(0.95,500,0.5*sqrt(1000))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{525.516721219}
+\emtline{526.007419394}
+\end{emtblock}
+
+Fungsi qdis() merupakan fungsi kepadatan distribusi khi-kuadrat. Seperti biasa, Euler memetakan vektor pada fungsi ini. Dengan demikian, kita dapat dengan mudah menggambarkan distribusi khi-kuadrat dengan derajat kebebasan 5 hingga 30 sebagai berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qchidis(x,(5:5:50)\textquotesingle{})\textquotedbl{},0,50):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-010.png}{92.75mm}
+
+Euler mempunyai fungsi yang akurat untuk mengevaluasi distribusi. Mari periksa chidis() menggunakan integral.
+
+Penamaan fungsi dibuat konsisten. Sebagai contoh,
+
+\begin{itemize}
+\item fungsi distribusi khi-kuadrat adalah chidis(),
+\item fungsi inversnya adalah invchidis(),\allowbreak{}
+\item fungsi kepadatannya adalah qchidis().
+\end{itemize}
+
+Komplemen fungsi distribusi (ekor atas) adalah chicdis().
+
+\begin{emtblock}
+\emtline{\textgreater{}chidis(1.5,2),\ integrate(\textquotedbl{}qchidis(x,2)\textquotedbl{},0,1.5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.527633447259}
+\emtline{0.527633447259}
+\end{emtblock}
+
+\section{\raggedright Distribusi Diskret}
+
+Untuk mendefinisikan distribusi diskret sendiri, kita dapat menggunakan metode berikut.
+
+Pertama, tentukan fungsi distribusinya.
+
+\begin{emtblock}
+\emtline{\textgreater{}wd\ =\ 0|((1:6)+[{-}0.01,0.01,0,0,0,0])/6}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 0.165,\ \ 0.335,\ \ 0.5,\ \ 0.666667,\ \ 0.833333,\ \ 1]}
+\end{emtblock}
+
+Artinya, nilai acak i dihasilkan dengan probabilitas wd[i+\allowbreak{}1]-wd[i].
+
+Distribusi ini hampir seragam. Mari definisikan pembangkit bilangan acak untuk distribusi tersebut. Fungsi find(v,x) mencari nilai x dalam vektor v. Fungsi ini juga bekerja untuk x berbentuk vektor.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ wrongdice\ (n,m)\ :=\ find(wd,random(n,m))}
+\end{emtblock}
+
+Penyimpangannya sangat kecil sehingga hanya terlihat jika jumlah iterasi sangat banyak.
+
+\begin{emtblock}
+\emtline{\textgreater{}columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-011.png}{92.75mm}
+
+Berikut fungsi sederhana untuk memeriksa keseragaman distribusi nilai 1...K dalam v. Hasil diterima apabila seluruh frekuensi memenuhi
+
+\emtformula{7}{\left|f_i-\frac{1}{K}\right| < \frac{\delta}{\sqrt{n}}.}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ checkrandom\ (v,\ delta=1)\ ...}
+\emtline{\$\ \ K=max(v);\ n=cols(v);}
+\emtline{\$\ \ fr=getmultiplicities(1:K,v);}
+\emtline{\$\ \ return\ max(abs(fr/n{-}1/K))\textless{}delta/sqrt(n);}
+\emtline{\$\ \ endfunction}
+\end{emtblock}
+
+Heuristik sederhana ini biasanya menolak pembangkit yang bias; hasilnya berbeda-beda menurut sampel.
+
+\begin{emtblock}
+\emtline{\textgreater{}checkrandom(wrongdice(1,1000000))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\end{emtblock}
+
+Bandingkan dengan pembangkit bawaan. Heuristik ini juga dapat menolak pembangkit yang adil secara kebetulan.
+
+\begin{emtblock}
+\emtline{\textgreater{}checkrandom(intrandom(1,1000000,6))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1}
+\end{emtblock}
+
+Kita dapat menghitung distribusi binomial. Fungsi binomialsum() mengembalikan probabilitas paling banyak i keberhasilan dari n percobaan.
+
+\begin{emtblock}
+\emtline{\textgreater{}bindis(410,1000,0.4)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.751401349654}
+\end{emtblock}
+
+Fungsi beta invers digunakan untuk menghitung interval kepercayaan Clopper-Pearson bagi parameter p. Tingkat bawaan dinyatakan dengan alpha.
+
+Makna interval ini adalah bahwa jika p berada di luar interval, hasil pengamatan 410 dari 1000 merupakan kejadian yang jarang.
+
+\begin{emtblock}
+\emtline{\textgreater{}clopperpearson(410,1000)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0.37932,\ \ 0.441212]}
+\end{emtblock}
+
+Perintah berikut merupakan cara langsung untuk memperoleh hasil di atas. Namun, untuk n besar, penjumlahan langsung kurang akurat dan lambat.
+
+\begin{emtblock}
+\emtline{\textgreater{}p=0.4;\ i=0:410;\ n=1000;\ sum(bin(n,i)*p\textasciicircum{}i*(1{-}p)\textasciicircum{}(n{-}i))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.751401349655}
+\end{emtblock}
+
+Sebagai tambahan, invbinsum() menghitung invers dari binomialsum().
+
+\begin{emtblock}
+\emtline{\textgreater{}invbindis(0.75,1000,0.4)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{409.932733047}
+\end{emtblock}
+
+Dalam permainan Bridge, diasumsikan terdapat lima kartu yang belum diketahui (dari 52 kartu) pada dua tangan (26 kartu). Mari hitung probabilitas pembagian yang lebih buruk daripada 3:2, misalnya 0:5, 1:4, 4:1, atau 5:0.
+
+\begin{emtblock}
+\emtline{\textgreater{}2*hypergeomsum(1,5,13,26)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.321739130435}
+\end{emtblock}
+
+Tersedia pula simulasi distribusi multinomial.
+
+\begin{emtblock}
+\emtline{\textgreater{}randmultinomial(10,1000,[0.4,0.1,0.5])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ 381\ \ \ \ \ \ \ \ \ \ \ 100\ \ \ \ \ \ \ \ \ \ \ 519}
+\emtline{\ \ \ \ \ \ \ \ \ \ 376\ \ \ \ \ \ \ \ \ \ \ \ 91\ \ \ \ \ \ \ \ \ \ \ 533}
+\emtline{\ \ \ \ \ \ \ \ \ \ 417\ \ \ \ \ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ \ \ \ 503}
+\emtline{\ \ \ \ \ \ \ \ \ \ 440\ \ \ \ \ \ \ \ \ \ \ \ 94\ \ \ \ \ \ \ \ \ \ \ 466}
+\emtline{\ \ \ \ \ \ \ \ \ \ 406\ \ \ \ \ \ \ \ \ \ \ 112\ \ \ \ \ \ \ \ \ \ \ 482}
+\emtline{\ \ \ \ \ \ \ \ \ \ 408\ \ \ \ \ \ \ \ \ \ \ \ 94\ \ \ \ \ \ \ \ \ \ \ 498}
+\emtline{\ \ \ \ \ \ \ \ \ \ 395\ \ \ \ \ \ \ \ \ \ \ 107\ \ \ \ \ \ \ \ \ \ \ 498}
+\emtline{\ \ \ \ \ \ \ \ \ \ 399\ \ \ \ \ \ \ \ \ \ \ \ 96\ \ \ \ \ \ \ \ \ \ \ 505}
+\emtline{\ \ \ \ \ \ \ \ \ \ 428\ \ \ \ \ \ \ \ \ \ \ \ 87\ \ \ \ \ \ \ \ \ \ \ 485}
+\emtline{\ \ \ \ \ \ \ \ \ \ 400\ \ \ \ \ \ \ \ \ \ \ \ 99\ \ \ \ \ \ \ \ \ \ \ 501}
+\end{emtblock}
+
+\section{\raggedright Visualisasi Data}
+
+Untuk menggambarkan data, kita menggunakan hasil pemilu Jerman sejak tahun 1990 berdasarkan jumlah kursi.
+
+\begin{emtblock}
+\emtline{\textgreater{}BW\ :=\ [\ ...}
+\emtline{\textgreater{}1990,662,319,239,79,8,17;\ ...}
+\emtline{\textgreater{}1994,672,294,252,47,49,30;\ ...}
+\emtline{\textgreater{}1998,669,245,298,43,47,36;\ ...}
+\emtline{\textgreater{}2002,603,248,251,47,55,2;\ ...}
+\emtline{\textgreater{}2005,614,226,222,61,51,54;\ ...}
+\emtline{\textgreater{}2009,622,239,146,93,68,76;\ ...}
+\emtline{\textgreater{}2013,631,311,193,0,63,64];}
+\end{emtblock}
+
+Untuk partai-partai tersebut, kita menggunakan vektor string berisi nama partai.
+
+\begin{emtblock}
+\emtline{\textgreater{}P:=[\textquotedbl{}CDU/CSU\textquotedbl{},\textquotedbl{}SPD\textquotedbl{},\textquotedbl{}FDP\textquotedbl{},\textquotedbl{}Gr\textquotedbl{},\textquotedbl{}Li\textquotedbl{}];}
+\end{emtblock}
+
+Mari tampilkan persentasenya dengan rapi.
+
+Pertama, kita mengambil kolom yang diperlukan. Kolom 3 hingga 7 berisi kursi setiap partai, kolom 2 berisi jumlah seluruh kursi, dan kolom pertama berisi tahun pemilu.
+
+\begin{emtblock}
+\emtline{\textgreater{}BT:=BW[,3:7];\ BT:=BT/sum(BT);\ YT:=BW[,1]\textquotesingle{};}
+\end{emtblock}
+
+Kemudian statistik dicetak dalam bentuk tabel. Nama partai digunakan sebagai judul kolom dan tahun sebagai judul baris. Lebar kolom bawaan adalah wc=10, tetapi kita memilih tampilan yang lebih rapat. Lebar kolom akan disesuaikan dengan judul bila diperlukan.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(BT*100,wc=6,dc=0,\textgreater{}fixed,labc=P,labr=YT)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ CDU/CSU\ \ \ SPD\ \ \ FDP\ \ \ \ Gr\ \ \ \ Li}
+\emtline{\ \ 1990\ \ \ \ \ \ 48\ \ \ \ 36\ \ \ \ 12\ \ \ \ \ 1\ \ \ \ \ 3}
+\emtline{\ \ 1994\ \ \ \ \ \ 44\ \ \ \ 38\ \ \ \ \ 7\ \ \ \ \ 7\ \ \ \ \ 4}
+\emtline{\ \ 1998\ \ \ \ \ \ 37\ \ \ \ 45\ \ \ \ \ 6\ \ \ \ \ 7\ \ \ \ \ 5}
+\emtline{\ \ 2002\ \ \ \ \ \ 41\ \ \ \ 42\ \ \ \ \ 8\ \ \ \ \ 9\ \ \ \ \ 0}
+\emtline{\ \ 2005\ \ \ \ \ \ 37\ \ \ \ 36\ \ \ \ 10\ \ \ \ \ 8\ \ \ \ \ 9}
+\emtline{\ \ 2009\ \ \ \ \ \ 38\ \ \ \ 23\ \ \ \ 15\ \ \ \ 11\ \ \ \ 12}
+\emtline{\ \ 2013\ \ \ \ \ \ 49\ \ \ \ 31\ \ \ \ \ 0\ \ \ \ 10\ \ \ \ 10}
+\end{emtblock}
+
+Perkalian matriks berikut menghasilkan jumlah persentase dua partai besar, yang menunjukkan bahwa partai kecil semakin memperoleh kursi di parlemen hingga tahun 2009.
+
+\begin{emtblock}
+\emtline{\textgreater{}BT1:=(BT.[1;1;0;0;0])\textquotesingle{}*100}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[84.29,\ \ 81.25,\ \ 81.1659,\ \ 82.7529,\ \ 72.9642,\ \ 61.8971,\ \ 79.8732]}
+\end{emtblock}
+
+Tersedia juga grafik statistika sederhana. Kita menggunakannya untuk menampilkan garis dan titik secara bersamaan. Alternatifnya adalah memanggil plot2d dua kali dengan \textgreater{}add.
+
+\begin{emtblock}
+\emtline{\textgreater{}statplot(YT,BT1,\textquotedbl{}b\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-012.png}{92.75mm}
+
+Tentukan beberapa warna untuk setiap partai.
+
+\begin{emtblock}
+\emtline{\textgreater{}CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];}
+\end{emtblock}
+
+Sekarang kita dapat menggambarkan hasil pemilu 2009 dan perubahannya dalam satu gambar menggunakan figure. Vektor kolom dapat ditambahkan pada setiap grafik.
+
+\begin{emtblock}
+\emtline{\textgreater{}figure(2,1);\ \ ...}
+\emtline{\textgreater{}figure(1);\ columnsplot(BW[6,3:7],P,color=CP);\ ...}
+\emtline{\textgreater{}figure(2);\ columnsplot(BW[6,3:7]{-}BW[5,3:7],P,color=CP);\ \ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-013.png}{92.75mm}
+
+Grafik data menggabungkan baris-baris data statistika dalam satu grafik.
+
+\begin{emtblock}
+\emtline{\textgreater{}J:=BW[,1]\textquotesingle{};\ DP:=BW[,3:7]\textquotesingle{};\ ...}
+\emtline{\textgreater{}dataplot(YT,BT\textquotesingle{},color=CP);\ \ ...}
+\emtline{\textgreater{}labelbox(P,colors=CP,styles=\textquotedbl{}[]\textquotedbl{},\textgreater{}points,w=0.2,x=0.3,y=0.4):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-014.png}{92.75mm}
+
+Diagram batang 3D menampilkan baris data statistika dalam bentuk batang. Kita memberikan label untuk baris dan kolom. Parameter angle adalah sudut pandang.
+
+\begin{emtblock}
+\emtline{\textgreater{}columnsplot3d(BT,scols=P,srows=YT,\ ...}
+\emtline{\textgreater{}\ \ angle=30°,ccols=CP):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-015.png}{92.75mm}
+
+Representasi lain adalah diagram mosaik. Perhatikan bahwa kolom diagram mewakili kolom matriks. Karena label CDU/CSU cukup panjang, kita menggunakan jendela yang lebih kecil daripada biasanya.
+
+\begin{emtblock}
+\emtline{\textgreater{}shrinkwindow(\textgreater{}smaller);\ \ ...}
+\emtline{\textgreater{}mosaicplot(BT\textquotesingle{},srows=YT,scols=P,color=CP,style=\textquotedbl{}\#\textquotedbl{});\ ...}
+\emtline{\textgreater{}shrinkwindow():}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-016.png}{92.75mm}
+
+Kita juga dapat membuat diagram lingkaran. Karena partai berwarna hitam dan kuning membentuk koalisi, urutan elemennya diubah.
+
+\begin{emtblock}
+\emtline{\textgreater{}i=[1,3,5,4,2];\ piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-017.png}{92.75mm}
+
+Berikut jenis grafik lainnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}starplot(normal(1,10)+4,lab=1:10,\textgreater{}rays):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-018.png}{92.75mm}
+
+Beberapa jenis grafik dalam plot2d cocok untuk statistika. Berikut diagram impuls data acak yang berdistribusi seragam pada [0,1].
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(makeimpulse(1:10,random(1,10)),\textgreater{}bar):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-019.png}{92.75mm}
+
+Namun, untuk data berdistribusi eksponensial,\allowbreak{} mungkin diperlukan grafik logaritmik.
+
+\begin{emtblock}
+\emtline{\textgreater{}logimpulseplot(1:10,{-}log(random(1,10))*10):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-020.png}{92.75mm}
+
+Fungsi columnsplot() lebih mudah digunakan karena hanya memerlukan vektor nilai. Selain itu, label dapat ditentukan sesuai kebutuhan,\allowbreak{} sebagaimana telah diperlihatkan dalam tutorial ini.
+
+Berikut penerapan lain, yaitu menghitung kemunculan karakter dalam kalimat dan menggambarkan statistiknya.
+
+\begin{emtblock}
+\emtline{\textgreater{}v=strtochar(\textquotedbl{}the\ quick\ brown\ fox\ jumps\ over\ the\ lazy\ dog\textquotedbl{});\ ...}
+\emtline{\textgreater{}w=ascii(\textquotedbl{}a\textquotedbl{}):ascii(\textquotedbl{}z\textquotedbl{});\ x=getmultiplicities(w,v);\ ...}
+\emtline{\textgreater{}cw=[];\ for\ k=w;\ cw=cw|char(k);\ end;\ ...}
+\emtline{\textgreater{}columnsplot(x,lab=cw,width=0.05):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-021.png}{92.75mm}
+
+Sumbu koordinat juga dapat diatur secara manual.
+
+\begin{emtblock}
+\emtline{\textgreater{}n=10;\ p=0.4;\ i=0:n;\ x=bin(n,i)*p\textasciicircum{}i*(1{-}p)\textasciicircum{}(n{-}i);\ ...}
+\emtline{\textgreater{}columnsplot(x,lab=i,width=0.05,\textless{}frame,\textless{}grid);\ ...}
+\emtline{\textgreater{}yaxis(0,0:0.1:1,style=\textquotedbl{}{-}\textgreater{}\textquotedbl{},\textgreater{}left);\ xaxis(0,style=\textquotedbl{}.\textquotedbl{});\ ...}
+\emtline{\textgreater{}label(\textquotedbl{}p\textquotedbl{},0,0.25),\ label(\textquotedbl{}i\textquotedbl{},11,0);\ ...}
+\emtline{\textgreater{}textbox([\textquotedbl{}Binomial\ distribution\textquotedbl{},\textquotedbl{}with\ p=0.4\textquotedbl{}]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-022.png}{92.75mm}
+
+Berikut cara menggambarkan frekuensi bilangan dalam suatu vektor.
+
+Kita membuat vektor bilangan bulat acak dari 1 sampai 10.
+
+\begin{emtblock}
+\emtline{\textgreater{}v:=intrandom(1,10,10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[8,\ \ 5,\ \ 8,\ \ 8,\ \ 6,\ \ 8,\ \ 8,\ \ 3,\ \ 5,\ \ 5]}
+\end{emtblock}
+
+Kemudian ambil bilangan unik dalam v.
+
+\begin{emtblock}
+\emtline{\textgreater{}vu:=unique(v)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[3,\ \ 5,\ \ 6,\ \ 8]}
+\end{emtblock}
+
+Gambarkan frekuensinya dalam diagram batang.
+
+\begin{emtblock}
+\emtline{\textgreater{}columnsplot(getmultiplicities(vu,v),lab=vu,style=\textquotedbl{}/\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-023.png}{92.75mm}
+
+Kita ingin mendemonstrasikan fungsi distribusi empiris nilai-nilai data.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=normal(1,20);}
+\end{emtblock}
+
+Fungsi empdist(x,\allowbreak{}vs) memerlukan larik nilai yang terurut. Oleh karena itu, x harus diurutkan terlebih dahulu.
+
+\begin{emtblock}
+\emtline{\textgreater{}xs=sort(x);}
+\end{emtblock}
+
+Kemudian kita menggambarkan distribusi empiris dan beberapa batang kepadatan dalam satu gambar. Kali ini, grafik bergerigi digunakan sebagai pengganti diagram batang untuk distribusi tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}figure(2,1);\ ...}
+\emtline{\textgreater{}figure(1);\ plot2d(\textquotedbl{}empdist\textquotedbl{},{-}4,4;xs);\ ...}
+\emtline{\textgreater{}figure(2);\ plot2d(histo(x,v={-}4:0.2:4,\textless{}bar));\ \ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-024.png}{92.75mm}
+
+Diagram pencar mudah dibuat dalam Euler dengan grafik titik biasa. Grafik berikut menunjukkan bahwa X dan X+Y berkorelasi positif.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=normal(1,100);\ plot2d(x,x+rotright(x),\textgreater{}points,style=\textquotedbl{}..\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-025.png}{92.75mm}
+
+Sering kali kita ingin membandingkan dua sampel dari distribusi berbeda. Hal ini dapat dilakukan dengan diagram kuantil-kuantil (Q-Q).
+
+Sebagai percobaan,\allowbreak{} kita membandingkan distribusi t-Student dengan distribusi normal.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=randt(1,1000,5);\ y=randnormal(1,1000,mean(x),dev(x));\ ...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}x\textquotedbl{},r=6,style=\textquotedbl{}{-}{-}\textquotedbl{},yl=\textquotedbl{}normal\textquotedbl{},xl=\textquotedbl{}student{-}t\textquotedbl{},\textgreater{}vertical);\ ...}
+\emtline{\textgreater{}plot2d(sort(x),sort(y),\textgreater{}points,color=red,style=\textquotedbl{}x\textquotedbl{},\textgreater{}add):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-026.png}{92.75mm}
+
+Grafik memperlihatkan bahwa nilai berdistribusi normal cenderung lebih kecil secara absolut pada bagian ekor ekstrem.
+
+Jika dua sampel berbeda ukuran, kita dapat memperbesar sampel yang lebih kecil atau memperkecil sampel yang lebih besar. Fungsi berikut cocok untuk keduanya. Fungsi ini mengambil nilai kuantil dengan proporsi antara 0 dan 1.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ medianexpand\ (x,n)\ :=\ median(x,p=linspace(0,1,n{-}1));}
+\end{emtblock}
+
+Mari bandingkan dua sampel dari distribusi yang sama.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=random(1000);\ y=random(400);\ ...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}x\textquotedbl{},0,1,style=\textquotedbl{}{-}{-}\textquotedbl{});\ ...}
+\emtline{\textgreater{}plot2d(sort(medianexpand(x,\allowbreak{}400)\allowbreak{})\allowbreak{},\allowbreak{}sort(y)\allowbreak{},\allowbreak{}\textgreater{}points,\allowbreak{}color=\allowbreak{}red,\allowbreak{}style=\allowbreak{}\textquotedbl{}x\textquotedbl{},\allowbreak{}\textgreater{}add)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-027.png}{92.75mm}
+
+\section{\raggedright Regresi dan Korelasi}
+
+Regresi linear dapat dilakukan dengan fungsi polyfit() atau berbagai fungsi pencocokan lainnya.
+
+Sebagai permulaan,\allowbreak{} kita menentukan garis regresi untuk data dengan satu variabel penjelas menggunakan polyfit(x,\allowbreak{}y,\allowbreak{}1).
+
+\begin{emtblock}
+\emtline{\textgreater{}x=1:10;\ y=[2,3,1,5,6,3,7,8,9,8];\ writetable(x\textquotesingle{}|y\textquotesingle{},labc=[\textquotedbl{}x\textquotedbl{},\textquotedbl{}y\textquotedbl{}])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ x\ \ \ \ \ \ \ \ \ y}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ 6}
+\emtline{\ \ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ 7}
+\emtline{\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ \ 8}
+\emtline{\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ \ 9}
+\emtline{\ \ \ \ \ \ \ \ 10\ \ \ \ \ \ \ \ \ 8}
+\end{emtblock}
+
+Kita ingin membandingkan pencocokan tanpa bobot dan dengan bobot. Pertama, tentukan koefisien regresi linear.
+
+\begin{emtblock}
+\emtline{\textgreater{}p=polyfit(x,y,1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0.733333,\ \ 0.812121]}
+\end{emtblock}
+
+Sekarang tentukan koefisien dengan bobot yang lebih menekankan nilai-nilai terakhir.
+
+\begin{emtblock}
+\emtline{\textgreater{}w=\textquotedbl{}exp({-}(x{-}10)\textasciicircum{}2/10)\textquotedbl{};\ pw=polyfit(x,y,1,w=w(x))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[4.71566,\ \ 0.38319]}
+\end{emtblock}
+
+Kita menampilkan titik data dan garis regresi dalam satu grafik, serta bobot yang digunakan dalam grafik lainnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}figure(2,1);\ \ ...}
+\emtline{\textgreater{}figure(1);\ statplot(x,y,\textquotedbl{}b\textquotedbl{},xl=\textquotedbl{}Regression\textquotedbl{});\ ...}
+\emtline{\textgreater{}\ \ plot2d(\textquotedbl{}evalpoly(x,p)\textquotedbl{},\textgreater{}add,color=blue,style=\textquotedbl{}{-}{-}\textquotedbl{});\ ...}
+\emtline{\textgreater{}\ \ plot2d(\textquotedbl{}evalpoly(x,pw)\textquotedbl{},5,10,\textgreater{}add,color=red,style=\textquotedbl{}{-}{-}\textquotedbl{});\ ...}
+\emtline{\textgreater{}figure(2);\ plot2d(w,1,10,\textgreater{}filled,style=\textquotedbl{}/\textquotedbl{},fillcolor=red,xl=w);\ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-028.png}{92.75mm}
+
+Pada contoh lain, kita membaca hasil survei mahasiswa dari berkas, meliputi usia mahasiswa,\allowbreak{} usia orang tua, dan jumlah saudara kandung.
+
+Tabel ini berisi "m" dan "f" pada kolom kedua. Variabel tok2 digunakan untuk menentukan pemetaan yang sesuai, alih-alih membiarkan readtable() menentukan pemetaan tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{MS,hd\}:=readtable(\textquotedbl{}table1.dat\textquotedbl{},tok2:=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}]);\ \ ...}
+\emtline{\textgreater{}writetable(MS,labc=hd,tok2:=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}]);}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ Person\ \ \ \ \ \ \ Sex\ \ \ \ \ \ \ Age\ \ \ \ Mother\ \ \ \ Father\ \ Siblings}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 29\ \ \ \ \ \ \ \ 58\ \ \ \ \ \ \ \ 61\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 26\ \ \ \ \ \ \ \ 53\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 49\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 25\ \ \ \ \ \ \ \ 56\ \ \ \ \ \ \ \ 63\ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 25\ \ \ \ \ \ \ \ 49\ \ \ \ \ \ \ \ 53\ \ \ \ \ \ \ \ \ 0}
+\emtline{\ \ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ 48\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 27\ \ \ \ \ \ \ \ 56\ \ \ \ \ \ \ \ 58\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 25\ \ \ \ \ \ \ \ 57\ \ \ \ \ \ \ \ 59\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 10\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 50\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 11\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 26\ \ \ \ \ \ \ \ 61\ \ \ \ \ \ \ \ 65\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 50\ \ \ \ \ \ \ \ 52\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 13\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 29\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ 56\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 14\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 28\ \ \ \ \ \ \ \ 48\ \ \ \ \ \ \ \ 51\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ 15\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ 52\ \ \ \ \ \ \ \ 52\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 16\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 45\ \ \ \ \ \ \ \ 57\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 17\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 59\ \ \ \ \ \ \ \ 63\ \ \ \ \ \ \ \ \ 0}
+\emtline{\ \ \ \ \ \ \ \ 18\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ 52\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ 19\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ 61\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ 20\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 23\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ \ 1}
+\end{emtblock}
+
+Bagaimana hubungan antara usia-usia tersebut? Gambaran awal dapat diperoleh dari diagram pencar berpasangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}scatterplots(tablecol(MS,3:5),hd[3:5]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-029.png}{92.75mm}
+
+Terlihat bahwa usia ayah dan ibu saling berkaitan. Mari tentukan dan gambarkan garis regresinya.
+
+\begin{emtblock}
+\emtline{\textgreater{}cs:=MS[,4:5]\textquotesingle{};\ ps:=polyfit(cs[1],cs[2],1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[17.3789,\ \ 0.740964]}
+\end{emtblock}
+
+Model ini tampaknya kurang tepat. Garis regresinya adalah s=\allowbreak{}17+\allowbreak{}0.74t,\allowbreak{} dengan t usia ibu dan s usia ayah. Selisih usia mungkin sedikit bergantung pada usia, tetapi diperkirakan tidak sebesar itu.
+
+Sebaliknya,\allowbreak{} kita menduga bentuk fungsi s=a+t. Nilai a adalah rata-rata s-t, yaitu rata-rata selisih usia ayah dan ibu.
+
+\begin{emtblock}
+\emtline{\textgreater{}da:=mean(cs[2]{-}cs[1])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3.65}
+\end{emtblock}
+
+Mari gambarkan semuanya dalam satu diagram pencar.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(cs[1],cs[2],\textgreater{}points);\ \ ...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}evalpoly(x,ps)\textquotedbl{},color=red,style=\textquotedbl{}.\textquotedbl{},\textgreater{}add);\ \ ...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}x+da\textquotedbl{},color=blue,\textgreater{}add):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-030.png}{92.75mm}
+
+Berikut diagram kotak kedua kelompok usia. Diagram ini hanya memperlihatkan bahwa usia keduanya berbeda.
+
+\begin{emtblock}
+\emtline{\textgreater{}boxplot(cs,[\textquotedbl{}mothers\textquotedbl{},\textquotedbl{}fathers\textquotedbl{}]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-031.png}{92.75mm}
+
+Menariknya,\allowbreak{} selisih median tidak sebesar selisih rata-rata.
+
+\begin{emtblock}
+\emtline{\textgreater{}median(cs[2]){-}median(cs[1])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1.5}
+\end{emtblock}
+
+Koefisien korelasi menunjukkan hubungan positif.
+
+\begin{emtblock}
+\emtline{\textgreater{}correl(cs[1],cs[2])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.7588307236}
+\end{emtblock}
+
+Korelasi peringkat merupakan ukuran kesesuaian urutan dalam kedua vektor. Nilainya juga cukup positif.
+
+\begin{emtblock}
+\emtline{\textgreater{}rankcorrel(cs[1],cs[2])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.758925292358}
+\end{emtblock}
+
+\section{\raggedright Membuat Fungsi Baru}
+
+Bahasa EMT tentu dapat digunakan untuk memprogram fungsi baru. Sebagai contoh, kita mendefinisikan fungsi kemencengan (skewness).
+
+\emtformula{8}{\text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}}
+
+dengan m adalah rata-rata x.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ skew\ (x:vector)\ ...}
+\emtline{\$m=mean(x);}
+\emtline{\$return\ sqrt(cols(x))*sum((x{-}m)\textasciicircum{}3)/(sum((x{-}m)\textasciicircum{}2))\textasciicircum{}(3/2);}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Seperti terlihat, bahasa matriks memungkinkan implementasi yang sangat singkat dan efisien. Mari coba fungsi tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}data=normal(1,20);\ skew(data)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{{-}0.281873230765}
+\end{emtblock}
+
+Berikut fungsi lain yang disebut koefisien kemencengan Pearson.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ skew1\ (x)\ :=\ 3*(mean(x){-}median(x))/dev(x)}
+\emtline{\textgreater{}skew1(data)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{{-}0.0801873249135}
+\end{emtblock}
+
+\section{\raggedright Simulasi Monte Carlo}
+
+Euler dapat digunakan untuk menyimulasikan kejadian acak. Kita telah melihat contoh sederhana sebelumnya. Contoh berikut menyimulasikan 1000 percobaan pelemparan tiga dadu dan menentukan distribusi jumlah mata dadu.
+
+\begin{emtblock}
+\emtline{\textgreater{}ds:=sum(intrandom(1000,3,6))\textquotesingle{};\ \ fs=getmultiplicities(3:18,ds)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[5,\ \ 17,\ \ 34,\ \ 44,\ \ 75,\ \ 97,\ \ 113,\ \ 117,\ \ 144,\ \ 118,\ \ 104,\ \ 52,\ \ 39,}
+\emtline{22,\ \ 13,\ \ 6]}
+\end{emtblock}
+
+Sekarang kita dapat menggambarkannya.
+
+\begin{emtblock}
+\emtline{\textgreater{}columnsplot(fs,lab=3:18):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-032.png}{92.75mm}
+
+Menentukan distribusi teoretisnya tidak begitu mudah. Kita menggunakan rekursi yang lebih lanjut untuk tujuan ini.
+
+Fungsi berikut menghitung banyaknya cara bilangan k dapat dinyatakan sebagai jumlah n bilangan dari 1 sampai m. Fungsi ini bekerja secara rekursif.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ map\ countways\ (k;\ n,\ m)\ ...}
+\emtline{\$\ \ if\ n==1\ then\ return\ k\textgreater{}=1\ \&\&\ k\textless{}=m}
+\emtline{\$\ \ else}
+\emtline{\$\ \ \ \ sum=0;}
+\emtline{\$\ \ \ \ loop\ 1\ to\ m;\ sum=sum+countways(k{-}\#,n{-}1,m);\ end;}
+\emtline{\$\ \ \ \ return\ sum;}
+\emtline{\$\ \ end;}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Berikut hasil untuk tiga pelemparan dadu.
+
+\begin{emtblock}
+\emtline{\textgreater{}countways(5:25,5,5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 5,\ \ 15,\ \ 35,\ \ 70,\ \ 121,\ \ 185,\ \ 255,\ \ 320,\ \ 365,\ \ 381,\ \ 365,\ \ 320,}
+\emtline{255,\ \ 185,\ \ 121,\ \ 70,\ \ 35,\ \ 15,\ \ 5,\ \ 1]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}cw=countways(3:18,3,6)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 3,\ \ 6,\ \ 10,\ \ 15,\ \ 21,\ \ 25,\ \ 27,\ \ 27,\ \ 25,\ \ 21,\ \ 15,\ \ 10,\ \ 6,\ \ 3,}
+\emtline{1]}
+\end{emtblock}
+
+Kita menambahkan nilai harapan ke dalam grafik.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(cw/6\textasciicircum{}3*1000,\textgreater{}add);\ plot2d(cw/6\textasciicircum{}3*1000,\textgreater{}points,\textgreater{}add):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-033.png}{92.75mm}
+
+Pada simulasi lain, simpangan baku rata-rata n variabel acak normal standar adalah 1/\allowbreak{}sqrt(n).
+
+\begin{emtblock}
+\emtline{\textgreater{}longformat;\ 1/sqrt(10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.316227766017}
+\end{emtblock}
+
+Mari periksa melalui simulasi. Kita menghasilkan 10000 vektor acak, masing-masing berisi 10 nilai.
+
+\begin{emtblock}
+\emtline{\textgreater{}M=normal(10000,10);\ dev(mean(M)\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.319492516726}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(mean(M)\textquotesingle{},\textgreater{}distribution):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-034.png}{92.75mm}
+
+Median dari 10 bilangan acak normal standar mempunyai simpangan baku yang lebih besar.
+
+\begin{emtblock}
+\emtline{\textgreater{}dev(median(M)\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.374482071815}
+\end{emtblock}
+
+Karena lintasan acak dapat dihasilkan dengan mudah, kita dapat menyimulasikan proses Wiener. Kita mengambil 1000 langkah dari 1000 proses. Selanjutnya,\allowbreak{} simpangan baku dan rata-rata langkah ke-n digambarkan bersama nilai teoretis berwarna merah.
+
+\begin{emtblock}
+\emtline{\textgreater{}n=1000;\ m=1000;\ M=cumsum(normal(n,m)/sqrt(m));\ ...}
+\emtline{\textgreater{}t=(1:n)/n;\ figure(2,1);\ ...}
+\emtline{\textgreater{}figure(1);\ plot2d(t,mean(M\textquotesingle{})\textquotesingle{});\ plot2d(t,0,color=red,\textgreater{}add);\ ...}
+\emtline{\textgreater{}figure(2);\ plot2d(t,dev(M\textquotesingle{})\textquotesingle{});\ plot2d(t,sqrt(t),color=red,\textgreater{}add);\ ...}
+\emtline{\textgreater{}figure(0):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-035.png}{92.75mm}
+
+\section{\raggedright Uji Statistika}
+
+Uji merupakan alat penting dalam statistika. Euler menyediakan banyak uji. Uji tersebut mengembalikan nilai-p yang digunakan untuk menentukan keputusan penolakan hipotesis nol.
+
+Sebagai contoh, kita menguji keseragaman distribusi pelemparan dadu. Dari 600 pelemparan,\allowbreak{} diperoleh nilai berikut, yang dimasukkan ke dalam uji khi-kuadrat.
+
+\begin{emtblock}
+\emtline{\textgreater{}chitest([90,103,114,101,103,89],dup(100,6)\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.498830517952}
+\end{emtblock}
+
+Uji khi-kuadrat juga mempunyai mode simulasi Monte Carlo untuk menguji statistik. Hasilnya seharusnya hampir sama. Parameter \textgreater{}p menafsirkan vektor y sebagai vektor probabilitas.
+
+\begin{emtblock}
+\emtline{\textgreater{}chitest([90,103,114,101,103,89],dup(1/6,6)\textquotesingle{},\textgreater{}p,\textgreater{}montecarlo)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.518}
+\end{emtblock}
+
+Nilai-p ini terlalu besar untuk menolak hipotesis distribusi seragam. Hal tersebut tidak membuktikan bahwa dadu adil, tetapi kita tidak dapat menolak hipotesis itu.
+
+Selanjutnya,\allowbreak{} kita menghasilkan 6000 pelemparan dadu, dengan frekuensi harapan 1000 untuk setiap mata dadu, dan melakukan uji yang sama.
+
+\begin{emtblock}
+\emtline{\textgreater{}n=\allowbreak{}1000;\allowbreak{}\ \allowbreak{}t=\allowbreak{}intrandom(1,\allowbreak{}n*\allowbreak{}6,\allowbreak{}6)\allowbreak{};\allowbreak{}\ \allowbreak{}chitest(getmultiplicities(1:6,\allowbreak{}t)\allowbreak{},\allowbreak{}dup(n,\allowbreak{}6)\allowbreak{}\textquotesingle{})\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.487140800072}
+\end{emtblock}
+
+Mari uji rata-rata 200 dengan uji t.
+
+\begin{emtblock}
+\emtline{\textgreater{}s=200+normal([1,100])*10;\ ...}
+\emtline{\textgreater{}ttest(mean(s),dev(s),100,200)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0361538119845}
+\end{emtblock}
+
+Fungsi ttest() memerlukan rata-rata,\allowbreak{} simpangan baku, jumlah data, serta rata-rata yang diuji.
+
+Sekarang kita menguji apakah dua kelompok pengukuran memiliki rata-rata yang sama. Hipotesis kesamaan rata-rata ditolak jika hasilnya \textless{}0.05.
+
+\begin{emtblock}
+\emtline{\textgreater{}tcomparedata(normal(1,10),normal(1,10))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.292280603516}
+\end{emtblock}
+
+Jika ditambahkan bias pada salah satu distribusi,\allowbreak{} penolakan akan lebih sering terjadi. Ulangi simulasi beberapa kali untuk melihat pengaruhnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}tcomparedata(normal(1,10),normal(1,10)+2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{5.33172443296e{-}06}
+\end{emtblock}
+
+Pada contoh berikut, kita menyimulasikan 20 pelemparan dadu sebanyak 100 kali dan menghitung banyaknya mata dadu satu. Rata-rata yang diharapkan adalah 20/6=3.3.
+
+\begin{emtblock}
+\emtline{\textgreater{}R=random(100,20);\ R=sum(R*6\textless{}=1)\textquotesingle{};\ mean(R)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3.3}
+\end{emtblock}
+
+Sekarang kita membandingkan jumlah kemunculan mata dadu satu dengan distribusi binomial. Pertama, gambarkan distribusinya.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(R,distribution=max(R)+1,even=1,style=\textquotedbl{}\textbackslash{}/\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-036.png}{92.75mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}t=count(R,21);}
+\end{emtblock}
+
+Kemudian hitung nilai harapannya.
+
+\begin{emtblock}
+\emtline{\textgreater{}n=0:20;\ b=bin(20,n)*(1/6)\textasciicircum{}n*(5/6)\textasciicircum{}(20{-}n)*100;}
+\end{emtblock}
+
+Beberapa nilai perlu digabungkan agar kategori memiliki frekuensi harapan yang cukup besar.
+
+\begin{emtblock}
+\emtline{\textgreater{}t1=sum(t[1:2])|t[3:7]|sum(t[8:21]);\ ...}
+\emtline{\textgreater{}b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);}
+\end{emtblock}
+
+Uji khi-kuadrat menolak hipotesis bahwa distribusi data mengikuti distribusi binomial jika hasilnya \textless{}0.05.
+
+\begin{emtblock}
+\emtline{\textgreater{}chitest(t1,b1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.604804346651}
+\end{emtblock}
+
+Contoh berikut berisi hasil dua kelompok orang (misalnya laki-laki dan perempuan) yang memilih satu dari enam partai.
+
+\begin{emtblock}
+\emtline{\textgreater{}A=[23,37,43,52,64,74;27,39,41,49,63,76];\ \ ...}
+\emtline{\textgreater{}\ \ writetable(A,wc=6,labr=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}],labc=1:6)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ 2\ \ \ \ \ 3\ \ \ \ \ 4\ \ \ \ \ 5\ \ \ \ \ 6}
+\emtline{\ \ \ \ \ m\ \ \ \ 23\ \ \ \ 37\ \ \ \ 43\ \ \ \ 52\ \ \ \ 64\ \ \ \ 74}
+\emtline{\ \ \ \ \ f\ \ \ \ 27\ \ \ \ 39\ \ \ \ 41\ \ \ \ 49\ \ \ \ 63\ \ \ \ 76}
+\end{emtblock}
+
+Kita ingin menguji independensi pilihan partai terhadap jenis kelamin. Uji khi-kuadrat tabel kontingensi digunakan untuk tujuan ini. Nilai-p terlalu besar untuk menolak independensi. Jadi, berdasarkan data ini belum dapat dinyatakan bahwa pilihan partai bergantung pada jenis kelamin.
+
+\begin{emtblock}
+\emtline{\textgreater{}tabletest(A)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.990701632326}
+\end{emtblock}
+
+Berikut tabel frekuensi harapan berdasarkan frekuensi pilihan yang diamati.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(expectedtable(A),wc=6,dc=1,labr=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}],labc=1:6)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ 2\ \ \ \ \ 3\ \ \ \ \ 4\ \ \ \ \ 5\ \ \ \ \ 6}
+\emtline{\ \ \ \ \ m\ \ 24.9\ \ 37.9\ \ 41.9\ \ 50.3\ \ 63.3\ \ 74.7}
+\emtline{\ \ \ \ \ f\ \ 25.1\ \ 38.1\ \ 42.1\ \ 50.7\ \ 63.7\ \ 75.3}
+\end{emtblock}
+
+Kita dapat menghitung koefisien kontingensi terkoreksi. Karena nilainya sangat dekat dengan 0, data menunjukkan hubungan yang sangat lemah antara pilihan partai dan jenis kelamin.
+
+\begin{emtblock}
+\emtline{\textgreater{}contingency(A)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0427225484717}
+\end{emtblock}
+
+\section{\raggedright Beberapa Uji Lainnya}
+
+Selanjutnya,\allowbreak{} kita menggunakan analisis varians (uji F) untuk menguji kesamaan rata-rata tiga sampel data berdistribusi normal. Metode ini disebut ANOVA (analisis varians). Dalam Euler, fungsi varanalysis() digunakan.
+
+\begin{emtblock}
+\emtline{\textgreater{}x1=[109,111,98,119,91,118,109,99,115,109,94];\ mean(x1),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{106.545454545}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}x2=[120,124,115,139,114,110,113,120,117];\ mean(x2),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{119.111111111}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}x3=[120,112,115,110,105,134,105,130,121,111];\ mean(x3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{116.3}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}varanalysis(x1,x2,x3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0138048221371}
+\end{emtblock}
+
+Artinya, hipotesis kesamaan rata-rata ditolak dengan nilai-p sekitar 1.3\% pada hasil contoh tersebut.
+
+Terdapat pula uji median, yang membandingkan sampel berdasarkan median gabungan.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=[56,66,68,49,61,53,45,58,54];}
+\emtline{\textgreater{}b=[72,81,51,73,69,78,59,67,65,71,68,71];}
+\emtline{\textgreater{}mediantest(a,b)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0241724220052}
+\end{emtblock}
+
+Uji kesamaan lainnya adalah uji peringkat. Uji ini lebih peka daripada uji median.
+
+\begin{emtblock}
+\emtline{\textgreater{}ranktest(a,b)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.00199969612469}
+\end{emtblock}
+
+Pada contoh berikut, kedua distribusi mempunyai rata-rata yang sama.
+
+\begin{emtblock}
+\emtline{\textgreater{}ranktest(random(1,100),random(1,50)*3{-}1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0478114737372}
+\end{emtblock}
+
+Sekarang mari simulasikan dua perlakuan a dan b yang diterapkan pada orang-orang berbeda.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];}
+\emtline{\textgreater{}b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];}
+\end{emtblock}
+
+Uji tanda digunakan untuk menentukan apakah a lebih baik daripada b.
+
+\begin{emtblock}
+\emtline{\textgreater{}signtest(a,b)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0546875}
+\end{emtblock}
+
+Nilai-p terlalu besar untuk menolak hipotesis bahwa a sama baiknya dengan b.
+
+Uji Wilcoxon lebih peka daripada uji tanda, tetapi juga menggunakan besarnya selisih secara kuantitatif.
+
+\begin{emtblock}
+\emtline{\textgreater{}wilcoxon(a,b)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0296680599405}
+\end{emtblock}
+
+Mari coba dua uji lainnya menggunakan deret data yang dibangkitkan.
+
+\begin{emtblock}
+\emtline{\textgreater{}wilcoxon(normal(1,20),normal(1,20){-}1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.0044837997276}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}wilcoxon(normal(1,20),normal(1,20))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.382599222249}
+\end{emtblock}
+
+\section{\raggedright Bilangan Acak}
+
+Berikut pengujian pembangkit bilangan acak. Euler menggunakan pembangkit yang sangat baik, sehingga tidak diperkirakan terjadi masalah.
+
+Pertama, kita menghasilkan sepuluh juta bilangan acak pada [0,1].
+
+\begin{emtblock}
+\emtline{\textgreater{}n:=10000000;\ r:=random(1,n);}
+\end{emtblock}
+
+Selanjutnya,\allowbreak{} kita menghitung jarak antara dua bilangan yang kurang dari 0.05.
+
+\begin{emtblock}
+\emtline{\textgreater{}a:=0.05;\ d:=differences(nonzeros(r\textless{}a));}
+\end{emtblock}
+
+Terakhir, kita menggambarkan frekuensi setiap jarak dan membandingkannya dengan nilai harapan.
+
+\begin{emtblock}
+\emtline{\textgreater{}m=getmultiplicities(1:100,d);\ plot2d(m);\ ...}
+\emtline{\textgreater{}\ \ plot2d(\textquotedbl{}n*(1{-}a)\textasciicircum{}(x{-}1)*a\textasciicircum{}2\textquotedbl{},color=red,\textgreater{}add):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-037.png}{92.75mm}
+
+Bersihkan data.
+
+\begin{emtblock}
+\emtline{\textgreater{}remvalue\ n;}
+\end{emtblock}
+
+\section{\raggedright Pengantar bagi Pengguna R}
+
+EMT bukan pesaing R sebagai paket statistika. Namun, EMT juga menyediakan banyak prosedur dan fungsi statistika,\allowbreak{} sehingga dapat memenuhi kebutuhan dasar. EMT dilengkapi paket numerik serta sistem aljabar komputer.
+
+Notebook ini ditujukan bagi pengguna yang mengenal R tetapi perlu mengetahui perbedaan sintaks EMT dan R. Kita memberikan gambaran tentang hal-hal yang jelas maupun yang kurang jelas dan perlu diketahui.
+
+Selain itu, kita membahas cara pertukaran data antara kedua sistem.
+
+\begin{emtblock}
+\emtline{\textgreater{}//}
+\end{emtblock}
+
+Perhatikan bahwa materi ini masih dalam pengembangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}//}
+\end{emtblock}
+
+\section{\raggedright Sintaks Dasar}
+
+Hal pertama yang dipelajari dalam R adalah membuat vektor. Perbedaan utama dalam EMT adalah operator : dapat menerima ukuran langkah. Selain itu, operator tersebut memiliki prioritas rendah.
+
+\begin{emtblock}
+\emtline{\textgreater{}n=10;\ 0:n/20:n{-}1}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 0.5,\ \ 1,\ \ 1.5,\ \ 2,\ \ 2.5,\ \ 3,\ \ 3.5,\ \ 4,\ \ 4.5,\ \ 5,\ \ 5.5,\ \ 6,\ \ 6.5,}
+\emtline{7,\ \ 7.5,\ \ 8,\ \ 8.5,\ \ 9]}
+\end{emtblock}
+
+Fungsi c() tidak tersedia. Vektor dapat digunakan untuk menggabungkan elemen.
+
+Contoh berikut, seperti banyak contoh lainnya, berasal dari "Introduction to R" yang disertakan dalam proyek R. Jika membaca PDF tersebut, Anda akan melihat bahwa tutorial ini mengikuti alur buku tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}x=[10.4,\ 5.6,\ 3.1,\ 6.4,\ 21.7];\ [x,0,x]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7,\ \ 0,\ \ 10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7]}
+\end{emtblock}
+
+Operator titik dua dengan ukuran langkah dalam EMT digantikan oleh fungsi seq() dalam R. Kita dapat menulis fungsi tersebut dalam EMT.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ seq(a,b,c)\ :=\ a:b:c;\ ...}
+\emtline{\textgreater{}seq(0,{-}0.1,{-}1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.1,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.3,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.6,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.7,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.8,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}0.9,\allowbreak{}\ \allowbreak{}\ \allowbreak{}{-}\allowbreak{}1]}
+\end{emtblock}
+
+Fungsi rep() dalam R tidak tersedia dalam EMT. Untuk masukan vektor, fungsi ini dapat ditulis sebagai berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ rep(x:vector,n:index)\ :=\ flatten(dup(x,n));\ ...}
+\emtline{\textgreater{}rep(x,2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7,\ \ 10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7]}
+\end{emtblock}
+
+Perhatikan bahwa "=" atau ":=" digunakan untuk penugasan. Operator "-\textgreater{}" digunakan untuk satuan dalam EMT.
+
+\begin{emtblock}
+\emtline{\textgreater{}125km\ {-}\textgreater{}\ \textquotedbl{}\ miles\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{77.6713990297\ miles}
+\end{emtblock}
+
+Operator "\textless{}-" untuk penugasan dapat menimbulkan ambiguitas dalam R. Perintah berikut akan membandingkan a dengan -4 dalam EMT.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=2;\ a\textless{}{-}4}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\end{emtblock}
+
+Dalam R, "a\textless{}-4\textless{}3" bekerja, tetapi "a\textless{}-4\textless{}-3" tidak. Ambiguitas serupa pernah muncul dalam EMT dan telah diupayakan untuk dihilangkan secara bertahap.
+
+EMT dan R memiliki vektor bertipe Boolean. Namun, dalam EMT, bilangan 0 dan 1 digunakan untuk menyatakan salah dan benar. Dalam R, nilai benar dan salah juga dapat digunakan dalam aritmetika biasa seperti pada EMT.
+
+\begin{emtblock}
+\emtline{\textgreater{}x\textless{}5,\ \%*x}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 0,\ \ 1,\ \ 0,\ \ 0]}
+\emtline{[0,\ \ 0,\ \ 3.1,\ \ 0,\ \ 0]}
+\end{emtblock}
+
+EMT menghasilkan pesan kesalahan atau NAN bergantung pada pengaturan "errors".
+
+\begin{emtblock}
+\emtline{\textgreater{}errors\ off;\ 0/0,\ isNAN(sqrt({-}1)),\ errors\ on;}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{NAN}
+\emtline{1}
+\end{emtblock}
+
+String dalam R dan EMT serupa. Keduanya mengikuti pengaturan lokal yang sedang digunakan,\allowbreak{} bukan Unicode.
+
+R menyediakan paket Unicode. Dalam EMT, string dapat berupa string Unicode. String Unicode dapat dikonversi ke pengodean lokal dan sebaliknya. Selain itu, u"..." dapat memuat entitas HTML.
+
+\begin{emtblock}
+\emtline{\textgreater{}u\textquotedbl{}\&\#169;\ Ren\&eacute;\ Grothmann\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Â©\ RenÃ©\ Grothmann}
+\end{emtblock}
+
+Contoh berikut mungkin ditampilkan dengan benar atau tidak pada sistem Anda, sebagai huruf A dengan titik dan garis di atasnya. Hal ini bergantung pada font yang digunakan.
+
+\begin{emtblock}
+\emtline{\textgreater{}chartoutf([480])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Ç}
+\end{emtblock}
+
+Penggabungan string dilakukan dengan "+" atau "|". Penggabungan dapat menyertakan bilangan, yang dicetak menggunakan format aktif.
+
+\begin{emtblock}
+\emtline{\textgreater{}\textquotedbl{}pi\ =\ \textquotedbl{}+pi}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{pi\ =\ 3.14159265359}
+\end{emtblock}
+
+\section{\raggedright Pengindeksan}
+
+Dalam kebanyakan kasus, pengindeksan bekerja seperti dalam R.
+
+Namun, EMT menafsirkan indeks negatif dari bagian belakang vektor, sedangkan R menafsirkan indeks negatif sebagai penghilangan elemen terkait dari x.
+
+\begin{emtblock}
+\emtline{\textgreater{}x,\ x[1:3],\ x[{-}2]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7]}
+\emtline{[10.4,\ \ 5.6,\ \ 3.1]}
+\emtline{6.4}
+\end{emtblock}
+
+Perilaku R dapat diperoleh dalam EMT menggunakan drop().
+
+\begin{emtblock}
+\emtline{\textgreater{}drop(x,2)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 3.1,\ \ 6.4,\ \ 21.7]}
+\end{emtblock}
+
+Berbeda dengan R, vektor logika tidak diperlakukan secara khusus sebagai indeks dalam EMT. Elemen bukan nol harus diambil terlebih dahulu.
+
+\begin{emtblock}
+\emtline{\textgreater{}x,\ x\textgreater{}5,\ x[nonzeros(x\textgreater{}5)]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 5.6,\ \ 3.1,\ \ 6.4,\ \ 21.7]}
+\emtline{[1,\ \ 1,\ \ 0,\ \ 1,\ \ 1]}
+\emtline{[10.4,\ \ 5.6,\ \ 6.4,\ \ 21.7]}
+\end{emtblock}
+
+Sama seperti R, vektor indeks dapat memuat pengulangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}x[[1,2,2,1]]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 5.6,\ \ 5.6,\ \ 10.4]}
+\end{emtblock}
+
+Namun, pemberian nama pada indeks tidak tersedia dalam EMT. Dalam paket statistika,\allowbreak{} hal ini sering diperlukan untuk memudahkan akses elemen vektor.
+
+Untuk meniru perilaku tersebut, kita dapat mendefinisikan fungsi berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ statsel\ (v,i,s)\ :=\ v[indexof(s,i)];\ ...}
+\emtline{\textgreater{}s=[\textquotedbl{}first\textquotedbl{},\textquotedbl{}second\textquotedbl{},\textquotedbl{}third\textquotedbl{},\textquotedbl{}fourth\textquotedbl{}];\ statsel(x,[\textquotedbl{}first\textquotedbl{},\textquotedbl{}third\textquotedbl{}],s)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[10.4,\ \ 3.1]}
+\end{emtblock}
+
+\section{\raggedright Tipe Data}
+
+EMT mempunyai tipe data yang lebih tetap daripada R. Dalam R, terdapat vektor yang dapat bertambah ukurannya. Anda dapat mendefinisikan vektor numerik kosong v dan menetapkan nilai pada v[17]. Hal ini tidak dapat dilakukan dalam EMT.
+
+Cara berikut agak tidak efisien.
+
+\begin{emtblock}
+\emtline{\textgreater{}v=[];\ for\ i=1\ to\ 10000;\ v=v|i;\ end;}
+\end{emtblock}
+
+EMT akan membentuk vektor dengan menambahkan i pada v di tumpukan memori, kemudian menyalin vektor tersebut kembali ke variabel global v.
+
+Cara yang lebih efisien adalah mendefinisikan ukuran vektor terlebih dahulu.
+
+\begin{emtblock}
+\emtline{\textgreater{}v=zeros(10000);\ for\ i=1\ to\ 10000;\ v[i]=i;\ end;}
+\end{emtblock}
+
+Untuk mengubah tipe data dalam EMT, kita dapat menggunakan fungsi seperti complex().
+
+\begin{emtblock}
+\emtline{\textgreater{}complex(1:4)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[\ 1+0i\ ,\ \ 2+0i\ ,\ \ 3+0i\ ,\ \ 4+0i\ \ ]}
+\end{emtblock}
+
+Konversi ke string hanya dapat dilakukan untuk tipe data dasar. Format aktif digunakan dalam penggabungan string sederhana. Namun, tersedia fungsi seperti print() atau frac().
+
+Untuk vektor, kita dapat dengan mudah menulis fungsi sendiri.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ tostr\ (v)\ ...}
+\emtline{\$s=\textquotedbl{}[\textquotedbl{};}
+\emtline{\$loop\ 1\ to\ length(v);}
+\emtline{\$\ \ \ s=s+print(v[\#],2,0);}
+\emtline{\$\ \ \ if\ \#\textless{}length(v)\ then\ s=s+\textquotedbl{},\textquotedbl{};\ endif;}
+\emtline{\$end;}
+\emtline{\$return\ s+\textquotedbl{}]\textquotedbl{};}
+\emtline{\$endfunction}
+\emtline{\textgreater{}tostr(linspace(0,1,10))}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0.00,0.10,0.20,0.30,0.40,0.50,0.60,0.70,0.80,0.90,1.00]}
+\end{emtblock}
+
+Untuk berkomunikasi dengan Maxima, tersedia fungsi convertmxm(),\allowbreak{} yang juga dapat digunakan untuk memformat vektor sebagai keluaran.
+
+\begin{emtblock}
+\emtline{\textgreater{}convertmxm(1:10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,2,3,4,5,6,7,8,9,10]}
+\end{emtblock}
+
+Untuk LaTeX, perintah tex dapat digunakan untuk memperoleh perintah LaTeX. Ini merupakan ekspresi Maxima, berbeda dari perintah numerik Euler di atas.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ on}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ on\ (compatibility\ mode)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}tex([1,2,3],false)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \$\$\textbackslash{}left[\ 1\ ,\ 2\ ,\ 3\ \textbackslash{}right]\ \$\$}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\section{\raggedright Faktor dan Tabel}
+
+Dalam pengantar R terdapat contoh mengenai faktor.
+
+Berikut daftar wilayah dari 30 negara bagian.
+
+\begin{emtblock}
+\emtline{\textgreater{}austates\ =\ [\textquotedbl{}tas\textquotedbl{},\ \textquotedbl{}sa\textquotedbl{},\ \textquotedbl{}qld\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}nt\textquotedbl{},\ \textquotedbl{}wa\textquotedbl{},\ \textquotedbl{}wa\textquotedbl{},\ ...}
+\emtline{\textgreater{}\textquotedbl{}qld\textquotedbl{},\ \textquotedbl{}vic\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}vic\textquotedbl{},\ \textquotedbl{}qld\textquotedbl{},\ \textquotedbl{}qld\textquotedbl{},\ \textquotedbl{}sa\textquotedbl{},\ \textquotedbl{}tas\textquotedbl{},\ ...}
+\emtline{\textgreater{}\textquotedbl{}sa\textquotedbl{},\ \textquotedbl{}nt\textquotedbl{},\ \textquotedbl{}wa\textquotedbl{},\ \textquotedbl{}vic\textquotedbl{},\ \textquotedbl{}qld\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}wa\textquotedbl{},\ ...}
+\emtline{\textgreater{}\textquotedbl{}sa\textquotedbl{},\ \textquotedbl{}act\textquotedbl{},\ \textquotedbl{}nsw\textquotedbl{},\ \textquotedbl{}vic\textquotedbl{},\ \textquotedbl{}vic\textquotedbl{},\ \textquotedbl{}act\textquotedbl{}];}
+\end{emtblock}
+
+Misalkan tersedia data pendapatan yang bersesuaian untuk setiap negara bagian.
+
+\begin{emtblock}
+\emtline{\textgreater{}incomes\ =\ [60,\ 49,\ 40,\ 61,\ 64,\ 60,\ 59,\ 54,\ 62,\ 69,\ 70,\ 42,\ 56,\ ...}
+\emtline{\textgreater{}61,\ 61,\ 61,\ 58,\ 51,\ 48,\ 65,\ 49,\ 49,\ 41,\ 48,\ 52,\ 46,\ ...}
+\emtline{\textgreater{}59,\ 46,\ 58,\ 43];}
+\end{emtblock}
+
+Sekarang kita ingin menghitung rata-rata pendapatan pada setiap wilayah. Sebagai program statistika,\allowbreak{} R menyediakan factor() dan tapply() untuk tujuan ini.
+
+EMT dapat melakukannya dengan mencari indeks wilayah dalam daftar wilayah unik.
+
+\begin{emtblock}
+\emtline{\textgreater{}auterr=sort(unique(austates));\ f=indexofsorted(auterr,austates)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[6,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}3,\allowbreak{}\ \allowbreak{}\ \allowbreak{}8,\allowbreak{}\ \allowbreak{}\ \allowbreak{}8,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}7,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}7,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}6,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}3,\allowbreak{}}
+\emtline{8,\ \ 7,\ \ 4,\ \ 2,\ \ 2,\ \ 8,\ \ 5,\ \ 1,\ \ 2,\ \ 7,\ \ 7,\ \ 1]}
+\end{emtblock}
+
+Selanjutnya,\allowbreak{} kita dapat menulis fungsi perulangan sendiri untuk mengolah satu faktor saja.
+
+Atau kita dapat meniru fungsi tapply() dengan cara berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ map\ tappl\ (i;\ f\$:call,\ cat,\ x)\ ...}
+\emtline{\$u=sort(unique(cat));}
+\emtline{\$f=indexof(u,cat);}
+\emtline{\$return\ f\$(x[nonzeros(f==indexof(u,i))]);}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Cara ini agak tidak efisien karena menghitung wilayah unik untuk setiap i, tetapi tetap dapat digunakan.
+
+\begin{emtblock}
+\emtline{\textgreater{}tappl(auterr,\textquotedbl{}mean\textquotedbl{},austates,incomes)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[44.5,\ \ 57.3333333333,\ \ 55.5,\ \ 53.6,\ \ 55,\ \ 60.5,\ \ 56,\ \ 52.25]}
+\end{emtblock}
+
+Perhatikan bahwa cara tersebut bekerja untuk setiap vektor wilayah.
+
+\begin{emtblock}
+\emtline{\textgreater{}tappl([\textquotedbl{}act\textquotedbl{},\textquotedbl{}nsw\textquotedbl{}],\textquotedbl{}mean\textquotedbl{},austates,incomes)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[44.5,\ \ 57.3333333333]}
+\end{emtblock}
+
+{\raggedright Paket statistika EMT mendefinisikan tabel seperti dalam R. Fungsi readtable() dan writetable() dapat digunakan untuk masukan dan keluaran.\par}
+
+Dengan demikian, rata-rata pendapatan negara bagian pada setiap wilayah dapat dicetak dengan tampilan yang mudah dibaca.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(tappl(auterr,\textquotedbl{}mean\textquotedbl{},austates,incomes),labc=auterr,wc=7)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ act\ \ \ \ nsw\ \ \ \ \ nt\ \ \ \ qld\ \ \ \ \ sa\ \ \ \ tas\ \ \ \ vic\ \ \ \ \ wa}
+\emtline{\ \ \ 44.5\ \ 57.33\ \ \ 55.5\ \ \ 53.6\ \ \ \ \ 55\ \ \ 60.5\ \ \ \ \ 56\ \ 52.25}
+\end{emtblock}
+
+Kita juga dapat mencoba meniru perilaku R secara menyeluruh.
+
+Faktor sebaiknya disimpan dalam sebuah koleksi bersama tipe dan kategorinya (negara bagian dan wilayah dalam contoh ini). Dalam EMT, kita menambahkan indeks yang telah dihitung sebelumnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ makef\ (t)\ ...}
+\emtline{\$\#\#\ Data\ faktor}
+\emtline{\$\#\#\ Mengembalikan\ koleksi\ data\ t,\ data\ unik,\ dan\ indeks.}
+\emtline{\$\#\#\ Lihat:\ tapply}
+\emtline{\$u=sort(unique(t));}
+\emtline{\$return\ \{\{t,u,indexofsorted(u,t)\}\};}
+\emtline{\$endfunction}
+\emtline{\textgreater{}statef=makef(austates);}
+\end{emtblock}
+
+Sekarang elemen ketiga koleksi akan memuat indeks tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}statef[3]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[6,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}3,\allowbreak{}\ \allowbreak{}\ \allowbreak{}8,\allowbreak{}\ \allowbreak{}\ \allowbreak{}8,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}7,\allowbreak{}\ \allowbreak{}\ \allowbreak{}2,\allowbreak{}\ \allowbreak{}\ \allowbreak{}7,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}4,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}6,\allowbreak{}\ \allowbreak{}\ \allowbreak{}5,\allowbreak{}\ \allowbreak{}\ \allowbreak{}3,\allowbreak{}}
+\emtline{8,\ \ 7,\ \ 4,\ \ 2,\ \ 2,\ \ 8,\ \ 5,\ \ 1,\ \ 2,\ \ 7,\ \ 7,\ \ 1]}
+\end{emtblock}
+
+Sekarang kita dapat meniru tapply() dengan cara berikut. Fungsi ini mengembalikan tabel dalam bentuk koleksi data tabel dan judul kolom.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ tapply\ (t:vector,tf,f\$:call)\ ...}
+\emtline{\$\#\#\ Membuat\ tabel\ data\ dan\ faktor}
+\emtline{\$\#\#\ tf\ :\ keluaran\ makef()}
+\emtline{\$\#\#\ Lihat:\ makef}
+\emtline{\$uf=tf[2];\ f=tf[3];\ x=zeros(length(uf));}
+\emtline{\$for\ i=1\ to\ length(uf);}
+\emtline{\$\ \ \ ind=nonzeros(f==i);}
+\emtline{\$\ \ \ if\ length(ind)==0\ then\ x[i]=NAN;}
+\emtline{\$\ \ \ else\ x[i]=f\$(t[ind]);}
+\emtline{\$\ \ \ endif;}
+\emtline{\$end;}
+\emtline{\$return\ \{\{x,uf\}\};}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Di sini tidak banyak pemeriksaan tipe data yang ditambahkan. Satu-satunya tindakan pencegahan menyangkut kategori (faktor) tanpa data. Namun, panjang t dan kebenaran koleksi tf seharusnya juga diperiksa.
+
+Tabel ini dapat dicetak menggunakan writetable().
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(tapply(incomes,statef,\textquotedbl{}mean\textquotedbl{}),wc=7)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ act\ \ \ \ nsw\ \ \ \ \ nt\ \ \ \ qld\ \ \ \ \ sa\ \ \ \ tas\ \ \ \ vic\ \ \ \ \ wa}
+\emtline{\ \ \ 44.5\ \ 57.33\ \ \ 55.5\ \ \ 53.6\ \ \ \ \ 55\ \ \ 60.5\ \ \ \ \ 56\ \ 52.25}
+\end{emtblock}
+
+\section{\raggedright Larik}
+
+EMT hanya memiliki dua dimensi untuk larik. Tipe data tersebut disebut matriks. Namun, fungsi untuk dimensi lebih tinggi atau pustaka C dapat ditulis untuk tujuan ini.
+
+R memiliki larik dengan lebih dari dua dimensi. Dalam R, larik merupakan vektor dengan atribut dimensi.
+
+Dalam EMT, vektor adalah matriks dengan satu baris. Vektor dapat diubah menjadi matriks menggunakan redim().
+
+\begin{emtblock}
+\emtline{\textgreater{}shortformat;\ X=redim(1:20,4,5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ 10}
+\emtline{\ \ \ \ \ \ \ 11\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ 13\ \ \ \ \ \ \ \ 14\ \ \ \ \ \ \ \ 15}
+\emtline{\ \ \ \ \ \ \ 16\ \ \ \ \ \ \ \ 17\ \ \ \ \ \ \ \ 18\ \ \ \ \ \ \ \ 19\ \ \ \ \ \ \ \ 20}
+\end{emtblock}
+
+Pengambilan baris, kolom, atau submatriks hampir sama seperti dalam R.
+
+\begin{emtblock}
+\emtline{\textgreater{}X[,2:3]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ 7\ \ \ \ \ \ \ \ \ 8}
+\emtline{\ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ 13}
+\emtline{\ \ \ \ \ \ \ 17\ \ \ \ \ \ \ \ 18}
+\end{emtblock}
+
+Namun, dalam R, beberapa indeks tertentu dalam vektor dapat diberi suatu nilai sekaligus. Dalam EMT, hal yang sama dilakukan dengan perulangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ setmatrixvalue\ (M,\ i,\ j,\ v)\ ...}
+\emtline{\$loop\ 1\ to\ max(length(i),length(j),length(v))}
+\emtline{\$\ \ \ M[i\{\#\},j\{\#\}]\ =\ v\{\#\};}
+\emtline{\$end;}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Contoh ini menunjukkan bahwa matriks diteruskan melalui referensi dalam EMT. Jika tidak ingin mengubah matriks asli M, Anda perlu menyalinnya di dalam fungsi.
+
+\begin{emtblock}
+\emtline{\textgreater{}setmatrixvalue(X,1:3,3:{-}1:1,0);\ X,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ 10}
+\emtline{\ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ 13\ \ \ \ \ \ \ \ 14\ \ \ \ \ \ \ \ 15}
+\emtline{\ \ \ \ \ \ \ 16\ \ \ \ \ \ \ \ 17\ \ \ \ \ \ \ \ 18\ \ \ \ \ \ \ \ 19\ \ \ \ \ \ \ \ 20}
+\end{emtblock}
+
+Perkalian luar (outer product) dalam EMT hanya dapat dilakukan antara vektor. Prosesnya otomatis karena bahasa matriks. Satu vektor harus berupa vektor kolom dan lainnya berupa vektor baris.
+
+\begin{emtblock}
+\emtline{\textgreater{}(1:5)*(1:5)\textquotesingle{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5}
+\emtline{\ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ 10}
+\emtline{\ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 6\ \ \ \ \ \ \ \ \ 9\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ 15}
+\emtline{\ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ \ 12\ \ \ \ \ \ \ \ 16\ \ \ \ \ \ \ \ 20}
+\emtline{\ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ 10\ \ \ \ \ \ \ \ 15\ \ \ \ \ \ \ \ 20\ \ \ \ \ \ \ \ 25}
+\end{emtblock}
+
+Dalam PDF pengantar R, terdapat contoh yang menghitung distribusi ab-cd untuk a,b,c,d yang dipilih secara acak dari 0 sampai n. Penyelesaian dalam R adalah membentuk matriks empat dimensi dan menjalankan table() padanya.
+
+Hal ini dapat dicapai dengan perulangan. Namun, perulangan kurang efisien dalam EMT maupun R. Dalam EMT, perulangan dapat ditulis dalam C, yang merupakan solusi tercepat.
+
+Namun, kita ingin meniru perilaku R. Untuk itu, hasil perkalian ab perlu diratakan menjadi vektor dan dibentuk matriks ab-cd.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=0:6;\ b=a\textquotesingle{};\ p=flatten(a*b);\ q=flatten(p{-}p\textquotesingle{});\ ...}
+\emtline{\textgreater{}u=sort(unique(q));\ f=getmultiplicities(u,q);\ ...}
+\emtline{\textgreater{}statplot(u,f,\textquotedbl{}h\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-038.png}{92.75mm}
+
+Selain menghitung banyak kemunculan secara tepat, EMT dapat menghitung frekuensi dalam vektor.
+
+\begin{emtblock}
+\emtline{\textgreater{}getfrequencies(q,{-}50:10:50)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0,\ \ 23,\ \ 132,\ \ 316,\ \ 602,\ \ 801,\ \ 333,\ \ 141,\ \ 53,\ \ 0]}
+\end{emtblock}
+
+Cara termudah untuk menggambarkannya sebagai distribusi adalah sebagai berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(q,distribution=11):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-039.png}{92.75mm}
+
+Namun, frekuensi dalam interval terpilih juga dapat dihitung terlebih dahulu. Perintah berikut menggunakan getfrequencies() secara internal.
+
+Karena fungsi histo() mengembalikan frekuensi,\allowbreak{} nilainya perlu diskalakan agar integral di bawah diagram batang sama dengan 1.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{x,y\}=histo(q,v={-}55:10:55);\ y=y/sum(y)/differences(x);\ ...}
+\emtline{\textgreater{}plot2d(x,y,\textgreater{}bar,style=\textquotedbl{}/\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-040.png}{92.75mm}
+
+\section{\raggedright Daftar}
+
+EMT memiliki dua jenis daftar. Pertama adalah daftar global yang dapat diubah, dan kedua adalah tipe daftar yang tidak dapat diubah. Di sini kita tidak membahas daftar global.
+
+Tipe daftar yang tidak dapat diubah disebut koleksi dalam EMT. Perilakunya menyerupai struktur dalam C, tetapi elemennya diberi nomor, bukan nama.
+
+\begin{emtblock}
+\emtline{\textgreater{}L=\{\{\textquotedbl{}Fred\textquotedbl{},\textquotedbl{}Flintstone\textquotedbl{},40,[1990,1992]\}\}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Fred}
+\emtline{Flintstone}
+\emtline{40}
+\emtline{[1990,\ \ 1992]}
+\end{emtblock}
+
+Saat ini elemen tidak mempunyai nama, meskipun nama dapat ditetapkan untuk keperluan khusus. Elemen diakses menggunakan nomor.
+
+\begin{emtblock}
+\emtline{\textgreater{}(L[4])[2]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1992}
+\end{emtblock}
+
+\section{\raggedright Masukan dan Keluaran Berkas (Membaca dan Menulis Data)}
+
+Sering kali kita perlu mengimpor matriks data dari sumber lain ke EMT. Tutorial ini menjelaskan berbagai cara melakukannya. Fungsi sederhana yang tersedia adalah writematrix() dan readmatrix().
+
+Mari demonstrasikan cara membaca dan menulis vektor bilangan real ke dalam berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}a=random(1,100);\ mean(a),\ dev(a),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.48162}
+\emtline{0.28032}
+\end{emtblock}
+
+Untuk menulis data ke berkas, kita menggunakan fungsi writematrix().
+
+Karena materi pengantar ini kemungkinan berada dalam direktori yang tidak memberikan izin tulis kepada pengguna, data ditulis ke direktori home pengguna. Untuk notebook sendiri, hal ini tidak diperlukan karena berkas data akan ditulis ke direktori yang sama.
+
+\begin{emtblock}
+\emtline{\textgreater{}filename=\textquotedbl{}EMT4Statistika\_demo\_test.dat\textquotedbl{};}
+\end{emtblock}
+
+Sekarang kita menulis vektor kolom a' ke dalam berkas. Dengan demikian, setiap baris berkas memuat satu bilangan.
+
+\begin{emtblock}
+\emtline{\textgreater{}writematrix(a\textquotesingle{},filename);}
+\end{emtblock}
+
+Untuk membaca data, gunakan readmatrix().
+
+\begin{emtblock}
+\emtline{\textgreater{}a=readmatrix(filename)\textquotesingle{};}
+\end{emtblock}
+
+Kemudian hapus berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}fileremove(filename);}
+\emtline{\textgreater{}mean(a),\ dev(a),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.48162}
+\emtline{0.28032}
+\end{emtblock}
+
+Fungsi writematrix() atau writetable() dapat dikonfigurasi untuk pengaturan bahasa lain.
+
+Sebagai contoh, jika menggunakan sistem Indonesia (pemisah desimal berupa koma), Excel membutuhkan nilai dengan koma desimal yang dipisahkan oleh titik koma dalam berkas CSV (secara bawaan, nilai dipisahkan koma). Berkas "EMT4Statistika\_demo\_test.csv" berikut akan muncul pada folder aktif.
+
+\begin{emtblock}
+\emtline{\textgreater{}filename=\textquotedbl{}EMT4Statistika\_demo\_test.csv\textquotedbl{};\ ...}
+\emtline{\textgreater{}writematrix(random(5,3),file=filename,separator=\textquotedbl{},\textquotedbl{});}
+\end{emtblock}
+
+Sekarang berkas tersebut dapat dibuka langsung menggunakan Excel dengan pengaturan Indonesia.
+
+\begin{emtblock}
+\emtline{\textgreater{}fileremove(filename);}
+\end{emtblock}
+
+Kadang-kadang terdapat string yang berisi token seperti berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}s1:=\textquotedbl{}f\ m\ m\ f\ m\ m\ m\ f\ f\ f\ m\ m\ f\textquotedbl{};\ \ ...}
+\emtline{\textgreater{}s2:=\textquotedbl{}f\ f\ f\ m\ m\ f\ f\textquotedbl{};}
+\end{emtblock}
+
+Untuk memecahnya menjadi token, kita menentukan vektor token.
+
+\begin{emtblock}
+\emtline{\textgreater{}tok:=[\textquotedbl{}f\textquotedbl{},\textquotedbl{}m\textquotedbl{}]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{f}
+\emtline{m}
+\end{emtblock}
+
+Kemudian kita dapat menghitung frekuensi kemunculan setiap token dalam string dan memasukkan hasilnya ke dalam tabel.
+
+\begin{emtblock}
+\emtline{\textgreater{}M:=getmultiplicities(tok,strtokens(s1))\_\ ...}
+\emtline{\textgreater{}\ \ getmultiplicities(tok,strtokens(s2));}
+\end{emtblock}
+
+Tulis tabel dengan judul berupa token.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(M,labc=tok,labr=1:2,wc=8)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ m}
+\emtline{\ \ \ \ \ \ \ 1\ \ \ \ \ \ \ 6\ \ \ \ \ \ \ 7}
+\emtline{\ \ \ \ \ \ \ 2\ \ \ \ \ \ \ 5\ \ \ \ \ \ \ 2}
+\end{emtblock}
+
+Untuk statistika,\allowbreak{} EMT dapat membaca dan menulis tabel.
+
+\begin{emtblock}
+\emtline{\textgreater{}file=\textquotedbl{}EMT4Statistika\_demo\_test.dat\textquotedbl{};\ open(file,\textquotedbl{}w\textquotedbl{});\ ...}
+\emtline{\textgreater{}writeln(\textquotedbl{}A,B,C\textquotedbl{});\ writematrix(random(3,3));\ ...}
+\emtline{\textgreater{}close();}
+\end{emtblock}
+
+Isi berkas terlihat seperti berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}printfile(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{A,B,C}
+\emtline{0.9613459062363962,0.4139255626051094,0.9782946450426452}
+\emtline{0.2409814700872754,0.558900038016263,0.6984542945253732}
+\emtline{0.2560195102177832,0.701352349768835,0.7017325305600023}
+\end{emtblock}
+
+Dalam bentuk paling sederhana,\allowbreak{} fungsi readtable() dapat membaca berkas ini dan mengembalikan koleksi nilai dan baris judul.
+
+\begin{emtblock}
+\emtline{\textgreater{}L=readtable(file,\textgreater{}list);}
+\end{emtblock}
+
+Koleksi ini dapat dicetak dengan writetable() ke notebook atau ke berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(L,wc=10,dc=5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ A\ \ \ \ \ \ \ \ \ B\ \ \ \ \ \ \ \ \ C}
+\emtline{\ \ \ 0.96135\ \ \ 0.41393\ \ \ 0.97829}
+\emtline{\ \ \ 0.24098\ \ \ \ 0.5589\ \ \ 0.69845}
+\emtline{\ \ \ 0.25602\ \ \ 0.70135\ \ \ 0.70173}
+\end{emtblock}
+
+Matriks nilai merupakan elemen pertama L. Perhatikan bahwa mean() dalam EMT menghitung rata-rata setiap baris matriks.
+
+\begin{emtblock}
+\emtline{\textgreater{}mean(L[1])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ 0.78452}
+\emtline{\ \ 0.49945}
+\emtline{\ \ 0.55303}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}//}
+\end{emtblock}
+
+\section{\raggedright Berkas CSV}
+
+Pertama, mari tulis matriks ke dalam berkas. Untuk keluaran, kita membuat berkas di direktori kerja aktif.
+
+\begin{emtblock}
+\emtline{\textgreater{}file=\textquotedbl{}EMT4Statistika\_demo\_test.csv\textquotedbl{};\ \ ...}
+\emtline{\textgreater{}M=random(3,3);\ writematrix(M,file);}
+\end{emtblock}
+
+Berikut isi berkas tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}printfile(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.8873413430638677,0.6003998834798067,0.4526496834471929}
+\emtline{0.9753935634663575,0.542291415433758,0.2449892111234753}
+\emtline{0.5921916986518979,0.6323504721512041,0.4408846374019953}
+\end{emtblock}
+
+Berkas CSV ini dapat dibuka di Excel pada sistem berbahasa Inggris dengan klik ganda. Jika menerima berkas seperti ini pada sistem Jerman, data perlu diimpor ke Excel dengan memperhatikan pemisah desimal titik.
+
+Pemisah desimal titik juga merupakan format bawaan EMT. Matriks dapat dibaca dari berkas menggunakan readmatrix().
+
+\begin{emtblock}
+\emtline{\textgreater{}readmatrix(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ 0.88734\ \ \ \ 0.6004\ \ \ 0.45265}
+\emtline{\ \ 0.97539\ \ \ 0.54229\ \ \ 0.24499}
+\emtline{\ \ 0.59219\ \ \ 0.63235\ \ \ 0.44088}
+\end{emtblock}
+
+Beberapa matriks dapat ditulis ke satu berkas. Perintah open() dapat membuka berkas untuk penulisan dengan parameter "w". Parameter bawaan adalah "r" untuk membaca.
+
+\begin{emtblock}
+\emtline{\textgreater{}open(file,\textquotedbl{}w\textquotedbl{});\ writematrix(M);\ writematrix(M\textquotesingle{});\ close();}
+\end{emtblock}
+
+Matriks dipisahkan oleh baris kosong. Untuk membaca matriks, buka berkas dan panggil readmatrix() beberapa kali.
+
+\begin{emtblock}
+\emtline{\textgreater{}open(file);\ A=readmatrix();\ B=readmatrix();\ A==B,\ close();}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 0}
+\emtline{\ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 0}
+\emtline{\ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ 1}
+\end{emtblock}
+
+Dalam Excel atau program lembar kerja serupa, matriks dapat diekspor sebagai CSV (nilai dipisahkan koma). Dalam Excel 2007, gunakan "Save As" dan "Other Formats", lalu pilih "CSV". Pastikan tabel aktif hanya berisi data yang ingin diekspor.
+
+Berikut contohnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}printfile(\textquotedbl{}excel{-}data.csv\textquotedbl{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0;1000;1000}
+\emtline{1;1051,271096;1072,508181}
+\emtline{2;1105,170918;1150,273799}
+\emtline{3;1161,834243;1233,67806}
+\emtline{4;1221,402758;1323,129812}
+\emtline{5;1284,025417;1419,067549}
+\emtline{6;1349,858808;1521,961556}
+\emtline{7;1419,067549;1632,31622}
+\emtline{8;1491,824698;1750,6725}
+\emtline{9;1568,312185;1877,610579}
+\emtline{10;1648,721271;2013,752707}
+\end{emtblock}
+
+Seperti terlihat, sistem Jerman menggunakan titik koma sebagai pemisah nilai dan koma sebagai pemisah desimal. Pengaturan ini dapat diubah dalam sistem atau Excel, tetapi tidak diperlukan untuk membaca matriks ke EMT.
+
+Cara termudah membacanya ke Euler adalah menggunakan readmatrix(). Semua koma diganti dengan titik melalui parameter \textgreater{}comma. Untuk CSV berformat Inggris, cukup hilangkan parameter tersebut.
+
+\begin{emtblock}
+\emtline{\textgreater{}M=readmatrix(\textquotedbl{}excel{-}data.csv\textquotedbl{},\textgreater{}comma)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ 0\ \ \ \ \ \ 1000\ \ \ \ \ \ 1000}
+\emtline{\ \ \ \ \ \ \ \ 1\ \ \ \ 1051.3\ \ \ \ 1072.5}
+\emtline{\ \ \ \ \ \ \ \ 2\ \ \ \ 1105.2\ \ \ \ 1150.3}
+\emtline{\ \ \ \ \ \ \ \ 3\ \ \ \ 1161.8\ \ \ \ 1233.7}
+\emtline{\ \ \ \ \ \ \ \ 4\ \ \ \ 1221.4\ \ \ \ 1323.1}
+\emtline{\ \ \ \ \ \ \ \ 5\ \ \ \ \ \ 1284\ \ \ \ 1419.1}
+\emtline{\ \ \ \ \ \ \ \ 6\ \ \ \ 1349.9\ \ \ \ \ \ 1522}
+\emtline{\ \ \ \ \ \ \ \ 7\ \ \ \ 1419.1\ \ \ \ 1632.3}
+\emtline{\ \ \ \ \ \ \ \ 8\ \ \ \ 1491.8\ \ \ \ 1750.7}
+\emtline{\ \ \ \ \ \ \ \ 9\ \ \ \ 1568.3\ \ \ \ 1877.6}
+\emtline{\ \ \ \ \ \ \ 10\ \ \ \ 1648.7\ \ \ \ 2013.8}
+\end{emtblock}
+
+Mari gambarkan datanya.
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(M\textquotesingle{}[1],M\textquotesingle{}[2:3],\textgreater{}points,color=[red,green]\textquotesingle{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-041.png}{92.75mm}
+
+Terdapat cara yang lebih mendasar untuk membaca data dari berkas. Berkas dapat dibuka dan bilangan dibaca baris demi baris. Fungsi getvectorline() membaca bilangan dari satu baris data. Secara bawaan, fungsi ini menggunakan pemisah desimal titik, tetapi koma juga dapat digunakan dengan memanggil setdecimaldot(",\allowbreak{}") sebelum menggunakan fungsi tersebut.
+
+Fungsi berikut merupakan contohnya. Fungsi berhenti pada akhir berkas atau ketika menemukan baris kosong.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ myload\ (file)\ ...}
+\emtline{\$open(file);}
+\emtline{\$M=[];}
+\emtline{\$repeat}
+\emtline{\$\ \ \ until\ eof();}
+\emtline{\$\ \ \ v=getvectorline(3);}
+\emtline{\$\ \ \ if\ length(v)\textgreater{}0\ then\ M=M\_v;\ else\ break;\ endif;}
+\emtline{\$end;}
+\emtline{\$close();}
+\emtline{\$return\ M;}
+\emtline{\$endfunction}
+\emtline{\textgreater{}myload(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ 0.88734\ \ \ \ 0.6004\ \ \ 0.45265}
+\emtline{\ \ 0.97539\ \ \ 0.54229\ \ \ 0.24499}
+\emtline{\ \ 0.59219\ \ \ 0.63235\ \ \ 0.44088}
+\end{emtblock}
+
+Seluruh bilangan dalam berkas juga dapat dibaca menggunakan getvector().
+
+\begin{emtblock}
+\emtline{\textgreater{}open(file);\ v=getvector(10000);\ close();\ redim(v[1:9],3,3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ 0.88734\ \ \ \ 0.6004\ \ \ 0.45265}
+\emtline{\ \ 0.97539\ \ \ 0.54229\ \ \ 0.24499}
+\emtline{\ \ 0.59219\ \ \ 0.63235\ \ \ 0.44088}
+\end{emtblock}
+
+Dengan demikian, vektor nilai dapat disimpan dengan mudah, satu nilai pada setiap baris, dan kemudian dibaca kembali.
+
+\begin{emtblock}
+\emtline{\textgreater{}v=random(1000);\ mean(v)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.505}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writematrix(v\textquotesingle{},file);\ mean(readmatrix(file)\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.505}
+\end{emtblock}
+
+\section{\raggedright Menggunakan Tabel}
+
+Tabel dapat digunakan untuk membaca atau menulis data numerik. Sebagai contoh, kita menulis tabel dengan judul baris dan kolom ke dalam berkas.
+
+\begin{emtblock}
+\emtline{\textgreater{}file=\textquotedbl{}EMT4Statistika\_demo\_test.tab\textquotedbl{};\ M=random(3,3);\ \ ...}
+\emtline{\textgreater{}open(file,\textquotedbl{}w\textquotedbl{});\ \ ...}
+\emtline{\textgreater{}writetable(M,separator=\textquotedbl{},\textquotedbl{},labc=[\textquotedbl{}one\textquotedbl{},\textquotedbl{}two\textquotedbl{},\textquotedbl{}three\textquotedbl{}]);\ \ ...}
+\emtline{\textgreater{}close();\ ...}
+\emtline{\textgreater{}printfile(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{one,two,three}
+\emtline{\ \ \ \ \ \ 0.93,\ \ \ \ \ \ 0.25,\ \ \ \ \ \ 0.79}
+\emtline{\ \ \ \ \ \ 0.48,\ \ \ \ \ \ 0.02,\ \ \ \ \ \ 0.53}
+\emtline{\ \ \ \ \ \ 0.62,\ \ \ \ \ \ 0.77,\ \ \ \ \ \ 0.09}
+\end{emtblock}
+
+Berkas ini dapat diimpor ke Excel.
+
+Untuk membaca berkas dalam EMT, kita menggunakan readtable().
+
+\begin{emtblock}
+\emtline{\textgreater{}\{M,headings\}=readtable(file,\textgreater{}clabs);\ ...}
+\emtline{\textgreater{}writetable(M,labc=headings)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ one\ \ \ \ \ \ \ two\ \ \ \ \ three}
+\emtline{\ \ \ \ \ \ 0.93\ \ \ \ \ \ 0.25\ \ \ \ \ \ 0.79}
+\emtline{\ \ \ \ \ \ 0.48\ \ \ \ \ \ 0.02\ \ \ \ \ \ 0.53}
+\emtline{\ \ \ \ \ \ 0.62\ \ \ \ \ \ 0.77\ \ \ \ \ \ 0.09}
+\end{emtblock}
+
+\section{\raggedright Menganalisis Satu Baris Data}
+
+Setiap baris bahkan dapat dievaluasi secara manual. Misalkan terdapat baris dengan format berikut.
+
+\begin{emtblock}
+\emtline{\textgreater{}line=\textquotedbl{}2020{-}11{-}03,Tue,1\textquotesingle{}114.05\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{2020{-}11{-}03,Tue,1\textquotesingle{}114.05}
+\end{emtblock}
+
+Pertama, kita dapat memecah baris tersebut menjadi token.
+
+\begin{emtblock}
+\emtline{\textgreater{}vt=strtokens(line)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{2020{-}11{-}03}
+\emtline{Tue}
+\emtline{1\textquotesingle{}114.05}
+\end{emtblock}
+
+Kemudian setiap elemen baris dapat dievaluasi menggunakan metode evaluasi yang sesuai.
+
+\begin{emtblock}
+\emtline{\textgreater{}day(vt[1]),\ \ ...}
+\emtline{\textgreater{}indexof([\textquotedbl{}mon\textquotedbl{},\allowbreak{}\textquotedbl{}tue\textquotedbl{},\allowbreak{}\textquotedbl{}wed\textquotedbl{},\allowbreak{}\textquotedbl{}thu\textquotedbl{},\allowbreak{}\textquotedbl{}fri\textquotedbl{},\allowbreak{}\textquotedbl{}sat\textquotedbl{},\allowbreak{}\textquotedbl{}sun\textquotedbl{}],\allowbreak{}tolower(vt[2])\allowbreak{})\allowbreak{},\allowbreak{}\ \allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}strrepl(vt[3],\textquotedbl{}\textquotesingle{}\textquotedbl{},\textquotedbl{}\textquotedbl{})()}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{7.3816e+05}
+\emtline{2}
+\emtline{1114}
+\end{emtblock}
+
+Dengan ekspresi reguler, hampir semua informasi dapat diambil dari sebuah baris data.
+
+Misalkan kita mempunyai baris berikut dalam dokumen HTML.
+
+\begin{emtblock}
+\emtline{\textgreater{}line=\textquotedbl{}\textless{}tr\textgreater{}\textless{}td\textgreater{}1145.45\textless{}/td\textgreater{}\textless{}td\textgreater{}5.6\textless{}/td\textgreater{}\textless{}td\textgreater{}{-}4.5\textless{}/td\textgreater{}\textless{}tr\textgreater{}\textquotedbl{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textless{}tr\textgreater{}\textless{}td\textgreater{}1145.45\textless{}/td\textgreater{}\textless{}td\textgreater{}5.6\textless{}/td\textgreater{}\textless{}td\textgreater{}{-}4.5\textless{}/td\textgreater{}\textless{}tr\textgreater{}}
+\end{emtblock}
+
+Untuk mengambil data tersebut, gunakan ekspresi reguler yang mencari:
+
+\begin{itemize}
+\item tanda kurung sudut penutup \textgreater{},
+\item string tanpa tanda kurung sudut dengan subkecocokan "(...)",
+\item tanda kurung sudut pembuka dan penutup menggunakan kecocokan terpendek,\allowbreak{}
+\item string lain tanpa tanda kurung sudut,
+\item serta tanda kurung sudut pembuka \textless{}.
+\end{itemize}
+
+Ekspresi reguler agak sulit dipelajari,\allowbreak{} tetapi sangat berguna.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{pos,s,vt\}=strxfind(line,\textquotedbl{}\textgreater{}([\textasciicircum{}\textless{}\textgreater{}]+)\textless{}.+?\textgreater{}([\textasciicircum{}\textless{}\textgreater{}]+)\textless{}\textquotedbl{});}
+\end{emtblock}
+
+Hasilnya adalah posisi kecocokan,\allowbreak{} string yang cocok, dan vektor string untuk subkecocokan.
+
+\begin{emtblock}
+\emtline{\textgreater{}for\ k=1:length(vt);\ vt[k](),\ end;}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1145.5}
+\emtline{5.6}
+\end{emtblock}
+
+Berikut fungsi yang membaca semua unsur numerik di antara \textless{}td\textgreater{} dan \textless{}/td\textgreater{}.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ readtd\ (line)\ ...}
+\emtline{\$v=[];\ cp=0;}
+\emtline{\$repeat}
+\emtline{\$\ \ \ \{pos,s,vt\}=strxfind(line,\textquotedbl{}\textless{}td.*?\textgreater{}(.+?)\textless{}/td\textgreater{}\textquotedbl{},cp);}
+\emtline{\$\ \ \ until\ pos==0;}
+\emtline{\$\ \ \ if\ length(vt)\textgreater{}0\ then\ v=v|vt[1];\ endif;}
+\emtline{\$\ \ \ cp=pos+strlen(s);}
+\emtline{\$end;}
+\emtline{\$return\ v;}
+\emtline{\$endfunction}
+\emtline{\textgreater{}readtd(line+\textquotedbl{}\textless{}td\textgreater{}non{-}numerical\textless{}/td\textgreater{}\textquotedbl{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1145.45}
+\emtline{5.6}
+\emtline{{-}4.5}
+\emtline{non{-}numerical}
+\end{emtblock}
+
+\section{\raggedright Membaca Data dari Web}
+
+Situs web atau berkas dengan URL dapat dibuka dalam EMT dan dibaca baris demi baris.
+
+Dalam contoh ini, kita membaca versi terkini dari situs EMT. Ekspresi reguler digunakan untuk mencari "Version ..." pada judul.
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ readversion\ ()\ ...}
+\emtline{\$urlopen(\textquotedbl{}https://eumat.sourceforge.net/Programs/Changes.html\textquotedbl{});}
+\emtline{\$result=\textquotedbl{}Version\ heading\ not\ found\textquotedbl{};}
+\emtline{\$loop\ 1\ to\ 10000;}
+\emtline{\$\ \ if\ urleof()\ then\ break;\ endif;}
+\emtline{\$\ \ s=urlgetline();}
+\emtline{\$\ \ k=strfind(s,\textquotedbl{}Version\ \textquotedbl{},1);}
+\emtline{\$\ \ if\ k\textgreater{}0\ then}
+\emtline{\$\ \ \ \ j=strfind(s,\textquotedbl{}\textless{}\textquotedbl{},k);}
+\emtline{\$\ \ \ \ if\ j\textgreater{}k\ then\ result=substring(s,k,j{-}1);\ break;\ endif;}
+\emtline{\$\ \ endif;}
+\emtline{\$end;}
+\emtline{\$urlclose();}
+\emtline{\$return\ result;}
+\emtline{\$endfunction}
+\end{emtblock}
+
+Akses web bergantung pada koneksi internet dan dukungan TLS dalam EMT. Status bukan nol menunjukkan kesalahan.
+
+\begin{emtblock}
+\emtline{\textgreater{}\{webstatus,\allowbreak{}webresult\}=\allowbreak{}errorlevel(\textquotedbl{}readversion()\allowbreak{}\textquotedbl{})\allowbreak{};\allowbreak{}\ \allowbreak{}webstatus,\allowbreak{}\ \allowbreak{}webresult,\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\emtline{Version\ 2024{-}01{-}12}
+\end{emtblock}
+
+\section{\raggedright Masukan dan Keluaran Variabel}
+
+Variabel dapat ditulis dalam bentuk definisi Euler ke dalam berkas atau pada baris perintah.
+
+\begin{emtblock}
+\emtline{\textgreater{}writevar(pi,\textquotedbl{}mypi\textquotedbl{});}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{mypi\ =\ 3.141592653589793;}
+\end{emtblock}
+
+Sebagai percobaan,\allowbreak{} kita membuat berkas Euler dalam direktori kerja EMT.
+
+\begin{emtblock}
+\emtline{\textgreater{}file=\textquotedbl{}EMT4Statistika\_demo\_test.e\textquotedbl{};\ ...}
+\emtline{\textgreater{}writevar(random(2,2),\textquotedbl{}M\textquotedbl{},file);\ ...}
+\emtline{\textgreater{}printfile(file,3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{M\ =\ [\ ..}
+\emtline{0.2018229850358114,\ 0.1390461869625961;}
+\emtline{0.1252557605722638,\ 0.6012469907784808];}
+\end{emtblock}
+
+Sekarang berkas dapat dimuat. Berkas tersebut akan mendefinisikan matriks M.
+
+\begin{emtblock}
+\emtline{\textgreater{}load(file);\ show\ M,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{M\ =}
+\emtline{\ \ 0.20182\ \ \ 0.13905}
+\emtline{\ \ 0.12526\ \ \ 0.60125}
+\end{emtblock}
+
+Sebagai tambahan, jika writevar() digunakan pada variabel, fungsi ini akan mencetak definisi variabel beserta namanya.
+
+\begin{emtblock}
+\emtline{\textgreater{}writevar(M);\ writevar(inch\$)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{M\ =\ [\ ..}
+\emtline{0.2018229850358114,\ 0.1390461869625961;}
+\emtline{0.1252557605722638,\ 0.6012469907784808];}
+\emtline{inch\$\ =\ 0.0254;}
+\end{emtblock}
+
+Kita juga dapat membuka berkas baru atau menambahkan data pada berkas yang sudah ada. Dalam contoh ini, data ditambahkan pada berkas yang telah dibuat sebelumnya.
+
+\begin{emtblock}
+\emtline{\textgreater{}open(file,\textquotedbl{}a\textquotedbl{});\ ...}
+\emtline{\textgreater{}writevar(random(2,2),\textquotedbl{}M1\textquotedbl{});\ ...}
+\emtline{\textgreater{}writevar(random(3,1),\textquotedbl{}M2\textquotedbl{});\ ...}
+\emtline{\textgreater{}close();}
+\emtline{\textgreater{}load(file);\ show\ M1;\ show\ M2;}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{M1\ =}
+\emtline{\ \ 0.63273\ \ \ 0.37727}
+\emtline{\ \ 0.71566\ \ \ 0.50514}
+\emtline{M2\ =}
+\emtline{\ \ 0.18647}
+\emtline{\ 0.085731}
+\emtline{\ \ 0.38568}
+\end{emtblock}
+
+Untuk menghapus berkas, gunakan fileremove().
+
+\begin{emtblock}
+\emtline{\textgreater{}fileremove(file);}
+\end{emtblock}
+
+Vektor baris dalam berkas tidak memerlukan koma jika setiap bilangan berada pada baris baru. Mari buat berkas semacam itu dengan menulis setiap baris satu per satu menggunakan writeln().
+
+\begin{emtblock}
+\emtline{\textgreater{}open(file,\textquotedbl{}w\textquotedbl{});\ writeln(\textquotedbl{}M\ =\ [\textquotedbl{});\ ...}
+\emtline{\textgreater{}for\ i=1\ to\ 5;\ writeln(\textquotedbl{}\textquotedbl{}+random());\ end;\ ...}
+\emtline{\textgreater{}writeln(\textquotedbl{}];\textquotedbl{});\ close();\ ...}
+\emtline{\textgreater{}printfile(file)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{M\ =\ [}
+\emtline{0.856408726328}
+\emtline{0.391287854062}
+\emtline{0.864831054821}
+\emtline{0.712822980522}
+\emtline{0.195234090832}
+\emtline{];}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}load(file);\ M}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[0.85641,\ \ 0.39129,\ \ 0.86483,\ \ 0.71282,\ \ 0.19523]}
+\end{emtblock}
+
+\section{\raggedright LATIHAN TAMBAHAN STATISTIKA DENGAN EMT}
+
+DAFTAR LATIHAN TAMBAHAN
+
+\par\noindent\hangindent=1em 01. Penyimpanan data dalam matriks\par
+
+\par\noindent\hangindent=1em 02. Simulasi data acak\par
+
+\par\noindent\hangindent=1em 03. Membaca data dari berkas\par
+
+\par\noindent\hangindent=1em 04. Membaca data dari Internet\par
+
+\par\noindent\hangindent=1em 05. Statistika deskriptif\par
+
+\par\noindent\hangindent=1em 06. Visualisasi statistika\par
+
+\par\noindent\hangindent=1em 07. Menampilkan tabel data frame\par
+
+\par\noindent\hangindent=1em 08. Uji statistika\par
+
+\par\noindent\hangindent=1em 09. Menyimpan data dan hasil analisis\par
+
+Setiap latihan memiliki tiga bagian: teori, penyelesaian dengan EMT, dan penjelasan hasil. Nomor seperti 2.2.a menunjukkan subsoal a pada bagian penyelesaian Latihan 2.
+
+Sembilan latihan berikut disusun berdasarkan topik tugas. Uraian teori ditulis secara mandiri; buku khusus dari dosen tidak digunakan karena tidak tersedia. Referensi teknis: dokumentasi EMT (\url{https://eumat.sourceforge.net/reference/statistics.html}) dan contoh pada notebook ini. Jalankan secara berurutan. Semua perintah tambahan menggunakan kernel numerik Euler. Simpan notebook dan berkas pendukung dalam folder yang sama. Nama variabel st... digunakan untuk mengurangi benturan dengan contoh sebelumnya. Berkas keluaran latihan boleh ditimpa saat latihan dijalankan ulang.
+
+\begin{emtblock}
+\emtline{\textgreater{}maximamode\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Maxima\ mode\ is\ off}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}changedir(home());}
+\emtline{\textgreater{}load\ over\ statistics;}
+\emtline{\textgreater{}longformat;}
+\end{emtblock}
+
+\subsection*{\raggedright LATIHAN 01 - PENYIMPANAN DATA DALAM MATRIKS}
+
+\subsubsection*{\raggedright 1.1  URAIAN MATERI (TEORI)}
+
+Matriks data berukuran n x p memuat n observasi pada baris dan p variabel pada kolom. Rata-rata aritmetika adalah jumlah seluruh nilai dibagi banyaknya nilai. Rata-rata per baris menggambarkan prestasi setiap mahasiswa,\allowbreak{} sedangkan rata-rata per kolom menggambarkan mata kuliah.
+
+\subsubsection*{\raggedright 1.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+Lima mahasiswa A, B, C, D, E memiliki nilai Kalkulus, Geometri, dan Statistika sebagai berikut.
+
+\par\smallskip\noindent\textbf{1.2.a  Simpan data dalam bentuk matriks dan tampilkan tabel nilai.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stNilaiM=[80,75,85;75,80,78;90,85,92;70,78,74;85,88,90];}
+\emtline{\textgreater{}stNamaM=\allowbreak{}[\textquotedbl{}A\textquotedbl{},\allowbreak{}\textquotedbl{}B\textquotedbl{},\allowbreak{}\textquotedbl{}C\textquotedbl{},\allowbreak{}\textquotedbl{}D\textquotedbl{},\allowbreak{}\textquotedbl{}E\textquotedbl{}];\allowbreak{}\ \allowbreak{}stMK=\allowbreak{}[\textquotedbl{}Kalkulus\textquotedbl{},\allowbreak{}\textquotedbl{}Geometri\textquotedbl{},\allowbreak{}\textquotedbl{}Statistika\textquotedbl{}];\allowbreak{}}
+\emtline{\textgreater{}writetable(stNilaiM,labc=stMK,labr=stNamaM)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ Kalkulus\ \ Geometri\ Statistika}
+\emtline{\ \ \ \ \ \ \ \ \ A\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ \ B\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ \ 78}
+\emtline{\ \ \ \ \ \ \ \ \ C\ \ \ \ \ \ \ \ 90\ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ \ 92}
+\emtline{\ \ \ \ \ \ \ \ \ D\ \ \ \ \ \ \ \ 70\ \ \ \ \ \ \ \ 78\ \ \ \ \ \ \ \ \ 74}
+\emtline{\ \ \ \ \ \ \ \ \ E\ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ 88\ \ \ \ \ \ \ \ \ 90}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{1.2.b  Tentukan ukuran matriks.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}size(stNilaiM)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[5,\ \ 3]}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{1.2.c  Tampilkan seluruh nilai mahasiswa C.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stNilaiM[3]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[90,\ \ 85,\ \ 92]}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{1.2.d  Tampilkan seluruh nilai Statistika.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stNilaiM[,3]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 78}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 92}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 74}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 90}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{1.2.e  Hitung rata-rata per mahasiswa dan per mata kuliah.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stRBaris=mean(stNilaiM);\ stRKolom=mean(stNilaiM\textquotesingle{})\textquotesingle{};}
+\emtline{\textgreater{}writetable(stRBaris,labr=stNamaM,labc=[\textquotedbl{}Rata{-}rata\textquotedbl{}])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ Rata{-}rata}
+\emtline{\ \ \ \ \ \ \ \ \ A\ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ \ B\ \ \ \ \ 77.67}
+\emtline{\ \ \ \ \ \ \ \ \ C\ \ \ \ \ \ \ \ 89}
+\emtline{\ \ \ \ \ \ \ \ \ D\ \ \ \ \ \ \ \ 74}
+\emtline{\ \ \ \ \ \ \ \ \ E\ \ \ \ \ 87.67}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stRKolom,labc=stMK)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ Kalkulus\ \ Geometri\ Statistika}
+\emtline{\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ 81.2\ \ \ \ \ \ \ 83.8}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{1.2.f  Tambahkan kolom rata-rata setiap mahasiswa.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stNilaiM|stRBaris,labc=stMK|[\textquotedbl{}Rata{-}rata\textquotedbl{}],labr=stNamaM)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ Kalkulus\ \ Geometri\ Statistika\ Rata{-}rata}
+\emtline{\ \ \ \ \ \ \ \ \ A\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ \ B\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ \ 78\ \ \ \ \ 77.67}
+\emtline{\ \ \ \ \ \ \ \ \ C\ \ \ \ \ \ \ \ 90\ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ \ 92\ \ \ \ \ \ \ \ 89}
+\emtline{\ \ \ \ \ \ \ \ \ D\ \ \ \ \ \ \ \ 70\ \ \ \ \ \ \ \ 78\ \ \ \ \ \ \ \ \ 74\ \ \ \ \ \ \ \ 74}
+\emtline{\ \ \ \ \ \ \ \ \ E\ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ 88\ \ \ \ \ \ \ \ \ 90\ \ \ \ \ 87.67}
+\end{emtblock}
+
+\subsubsection*{\raggedright 1.3  PENJELASAN HASIL PENYELESAIAN}
+
+Matriks berukuran 5 x 3. Nilai C adalah 90, 85, 92. Nilai Statistika adalah 85, 78, 92, 74, 90. Rata-rata mahasiswa A sampai E berturut-turut 80; 77,6667; 89; 74; 87,6667. Rata-rata Kalkulus, Geometri, Statistika berturut-turut 80; 81,2; 83,8. Mahasiswa C memiliki rata-rata tertinggi. Matriks dengan kolom rata-rata memiliki ukuran 5 x 4.
+
+\subsection*{\raggedright LATIHAN 02 - SIMULASI DATA ACAK}
+
+\subsubsection*{\raggedright 2.1  URAIAN MATERI (TEORI)}
+
+Distribusi uniform diskret memberi peluang yang sama pada setiap hasil. Distribusi normal memiliki parameter rata-rata mu dan simpangan baku sigma. Untuk X\textasciitilde{}Binomial(n,\allowbreak{}p),\allowbreak{} E(X)=np dan Var(X)=\allowbreak{}np(1-p). Distribusi eksponensial dengan rata-rata mu mempunyai peluang ekor P(X\textgreater{}t)=\allowbreak{}exp(-t/\allowbreak{}mu). Frekuensi relatif merupakan perkiraan peluang berdasarkan sampel.
+
+\subsubsection*{\raggedright 2.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\par\smallskip\noindent\textbf{2.2.a  Lempar dadu 6000 kali, ulangi tiga kali; bandingkan frekuensi dengan peluang 1/6.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stDadu=intrandom(3,6000,6);\ stFDadu=[];}
+\emtline{\textgreater{}for\ \allowbreak{}stI=\allowbreak{}1\ \allowbreak{}to\ \allowbreak{}3;\allowbreak{}\ \allowbreak{}stFDadu=\allowbreak{}stFDadu\ \allowbreak{}\_\ \allowbreak{}getmultiplicities(1:6,\allowbreak{}stDadu[stI])\allowbreak{};\allowbreak{}\ \allowbreak{}end;\allowbreak{}}
+\emtline{\textgreater{}writetable(stFDadu,labc=1:6,labr=1:3)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ 6}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ 998\ \ \ \ \ \ 1002\ \ \ \ \ \ 1005\ \ \ \ \ \ 1009\ \ \ \ \ \ \ 961\ \ \ \ \ \ 1025}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ 1021\ \ \ \ \ \ \ 996\ \ \ \ \ \ 1004\ \ \ \ \ \ 1055\ \ \ \ \ \ \ 983\ \ \ \ \ \ \ 941}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 1031\ \ \ \ \ \ \ 981\ \ \ \ \ \ 1014\ \ \ \ \ \ \ 989\ \ \ \ \ \ \ 968\ \ \ \ \ \ 1017}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stFDadu/6000,labc=1:6,labr=1:3,dc=5,\textgreater{}fixed)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ 6}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ 0.16633\ \ \ 0.16700\ \ \ 0.16750\ \ \ 0.16817\ \ \ 0.16017\ \ \ 0.17083}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ 0.17017\ \ \ 0.16600\ \ \ 0.16733\ \ \ 0.17583\ \ \ 0.16383\ \ \ 0.15683}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ 0.17183\ \ \ 0.16350\ \ \ 0.16900\ \ \ 0.16483\ \ \ 0.16133\ \ \ 0.16950}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}columnsplot(stFDadu[1],lab=1:6);\ ygrid(1000,color=red):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-042.png}{92.75mm}
+
+\par\smallskip\noindent\textbf{2.2.b  Tiga simulasi normal, masing-masing 1000 data dengan mu=75 dan sigma=10.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stNormal=75+10*normal(3,1000);}
+\emtline{\textgreater{}writetable(mean(stNormal)\allowbreak{}|dev(stNormal)\allowbreak{},\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Rata{-}\allowbreak{}rata\textquotedbl{},\allowbreak{}\textquotedbl{}Simpangan\ \allowbreak{}baku\textquotedbl{}],\allowbreak{}labr=\allowbreak{}1:3)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ Rata{-}rata\ Simpangan\ baku}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ 75.18\ \ \ \ \ \ \ \ \ \ 10.23}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ \ \ \ \ \ 10}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ 75.18\ \ \ \ \ \ \ \ \ \ 10.04}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stNormal[1],\allowbreak{}distribution=\allowbreak{}20,\allowbreak{}style=\allowbreak{}\textquotedbl{}/\allowbreak{}\textquotedbl{})\allowbreak{};\allowbreak{}\ \allowbreak{}plot2d(\textquotedbl{}qnormal(x,\allowbreak{}75,\allowbreak{}10)\allowbreak{}\textquotedbl{},\allowbreak{}\textgreater{}add,\allowbreak{}color=\allowbreak{}red)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-043.png}{92.75mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stNormal[2],\allowbreak{}distribution=\allowbreak{}20,\allowbreak{}style=\allowbreak{}\textquotedbl{}/\allowbreak{}\textquotedbl{})\allowbreak{};\allowbreak{}\ \allowbreak{}plot2d(\textquotedbl{}qnormal(x,\allowbreak{}75,\allowbreak{}10)\allowbreak{}\textquotedbl{},\allowbreak{}\textgreater{}add,\allowbreak{}color=\allowbreak{}red)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-044.png}{92.75mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stNormal[3],\allowbreak{}distribution=\allowbreak{}20,\allowbreak{}style=\allowbreak{}\textquotedbl{}/\allowbreak{}\textquotedbl{})\allowbreak{};\allowbreak{}\ \allowbreak{}plot2d(\textquotedbl{}qnormal(x,\allowbreak{}75,\allowbreak{}10)\allowbreak{}\textquotedbl{},\allowbreak{}\textgreater{}add,\allowbreak{}color=\allowbreak{}red)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-045.png}{92.75mm}
+
+\par\smallskip\noindent\textbf{2.2.c  Tiga simulasi binomial, masing-masing 1000 percobaan,\allowbreak{} n=20 dan p=0,6.}\par\nopagebreak[4]
+
+Setiap baris matriks uniform adalah 20 percobaan Bernoulli;\allowbreak{} jumlah keberhasilan adalah binomial.
+
+\begin{emtblock}
+\emtline{\textgreater{}stBin=\allowbreak{}[];\allowbreak{}\ \allowbreak{}for\ \allowbreak{}stI=\allowbreak{}1\ \allowbreak{}to\ \allowbreak{}3;\allowbreak{}\ \allowbreak{}stBin=\allowbreak{}stBin\ \allowbreak{}\_\ \allowbreak{}(sum(random(1000,\allowbreak{}20)\allowbreak{}\textless{}0.6)\allowbreak{}\textquotesingle{})\allowbreak{};\allowbreak{}\ \allowbreak{}end;\allowbreak{}}
+\emtline{\textgreater{}writetable(mean(stBin)\allowbreak{}|dev(stBin)\allowbreak{}\textasciicircum{}2,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Rata{-}\allowbreak{}rata\textquotedbl{},\allowbreak{}\textquotedbl{}Varians\ \allowbreak{}sampel\textquotedbl{}],\allowbreak{}labr=\allowbreak{}1:3)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ Rata{-}rata\ Varians\ sampel}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ 11.93\ \ \ \ \ \ \ \ \ \ \ 4.72}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ 11.99\ \ \ \ \ \ \ \ \ \ \ 4.76}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ 12.03\ \ \ \ \ \ \ \ \ \ \ 4.62}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}20*0.6,\ 20*0.6*0.4,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{12}
+\emtline{4.8}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{2.2.d  Tiga simulasi eksponensial masing-masing 1000 waktu tunggu dengan rata-rata 5 menit.}\par\nopagebreak[4]
+
+Metode transformasi invers: X=\allowbreak{}-5*\allowbreak{}ln(1-U),\allowbreak{} dengan U uniform pada [0,1).
+
+\begin{emtblock}
+\emtline{\textgreater{}stEks={-}5*log(1{-}random(3,1000));}
+\emtline{\textgreater{}writetable(mean(stEks)\allowbreak{}|mean(stEks\textgreater{}10)\allowbreak{},\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Rata{-}\allowbreak{}rata\textquotedbl{},\allowbreak{}\textquotedbl{}Proporsi\ \allowbreak{}\textgreater{}\ \allowbreak{}10\textquotedbl{}],\allowbreak{}labr=\allowbreak{}1:3)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ Rata{-}rata\ Proporsi\ \textgreater{}\ 10}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ 4.98\ \ \ \ \ \ \ \ \ \ 0.13}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ 4.68\ \ \ \ \ \ \ \ \ \ 0.12}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 5.11\ \ \ \ \ \ \ \ \ \ 0.14}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}exp({-}10/5)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.135335283237}
+\end{emtblock}
+
+\subsubsection*{\raggedright 2.3  PENJELASAN HASIL PENYELESAIAN}
+
+Dadu ideal memiliki frekuensi harapan 1000 per mata dadu. Hasil tiga simulasi tidak identik karena variasi acak. Histogram normal berfluktuasi di sekitar kurva teoretis; rata-rata dan simpangan baku mendekati 75 dan 10. Binomial mendekati rata-rata 12 dan varians 4,8. Proporsi waktu tunggu melebihi 10 menit mendekati exp(-2)=\allowbreak{}0,\allowbreak{}135335 atau 13,53 persen. Tekan Enter lagi pada pembentukan sampel, lalu jalankan tabel dan grafik setelahnya untuk membandingkan hasil baru. Tidak ada satu hasil numerik tetap untuk simulasi acak.
+
+\subsection*{\raggedright LATIHAN 03 - MEMBACA DATA DARI BERKAS}
+
+\subsubsection*{\raggedright 3.1  URAIAN MATERI (TEORI)}
+
+Berkas teks dapat memuat data dipisahkan spasi; CSV menggunakan koma. Kolom kategori dapat dikodekan dengan token numerik. Untuk analisis, data harus dibaca sesuai pemisah, judul kolom, jenis variabel, dan urutan observasi. Harga historis bukan harga saat ini.
+
+\subsubsection*{\raggedright 3.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\par\smallskip\noindent\textbf{3.2.a  Baca table1.dat;\allowbreak{} tampilkan judul kolom dan lima baris pertama; hitung rata-rata usia mahasiswa,\allowbreak{} ibu, ayah, selisih usia ayah dan ibu, serta jumlah mahasiswa per jenis kelamin.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stUmur,stHdUmur\}=readtable(\textquotedbl{}table1.dat\textquotedbl{},tok2:=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}]);}
+\emtline{\textgreater{}stHdUmur}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Person}
+\emtline{Sex}
+\emtline{Age}
+\emtline{Mother}
+\emtline{Father}
+\emtline{Siblings}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stUmur[1:5],labc=stHdUmur,tok2:=[\textquotedbl{}m\textquotedbl{},\textquotedbl{}f\textquotedbl{}])}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ Person\ \ \ \ \ \ \ Sex\ \ \ \ \ \ \ Age\ \ \ \ Mother\ \ \ \ Father\ \ Siblings}
+\emtline{\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 29\ \ \ \ \ \ \ \ 58\ \ \ \ \ \ \ \ 61\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 26\ \ \ \ \ \ \ \ 53\ \ \ \ \ \ \ \ 54\ \ \ \ \ \ \ \ \ 2}
+\emtline{\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ m\ \ \ \ \ \ \ \ 24\ \ \ \ \ \ \ \ 49\ \ \ \ \ \ \ \ 55\ \ \ \ \ \ \ \ \ 1}
+\emtline{\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 25\ \ \ \ \ \ \ \ 56\ \ \ \ \ \ \ \ 63\ \ \ \ \ \ \ \ \ 3}
+\emtline{\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ f\ \ \ \ \ \ \ \ 25\ \ \ \ \ \ \ \ 49\ \ \ \ \ \ \ \ 53\ \ \ \ \ \ \ \ \ 0}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}mean(stUmur[,3:5]\textquotesingle{})\textquotesingle{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[24.95,\ \ 53,\ \ 56.65]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}mean((stUmur[,5]{-}stUmur[,4])\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3.65}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stJk=\allowbreak{}getmultiplicities(1:2,\allowbreak{}stUmur[,\allowbreak{}2]\textquotesingle{})\allowbreak{};\allowbreak{}\ \allowbreak{}writetable(stJk,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Laki{-}\allowbreak{}laki\textquotedbl{},\allowbreak{}\textquotedbl{}Perempuan\textquotedbl{}])\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ Laki{-}laki\ Perempuan}
+\emtline{\ \ \ \ \ \ \ \ 11\ \ \ \ \ \ \ \ \ 9}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{3.2.b  Baca GOOG.csv. Kolom tanggal disimpan sebagai nilai tanggal Euler; judul Adj Close mengandung spasi, sehingga pemisah kolom ditentukan secara eksplisit sebagai koma.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stSaham,stHdSaham\}=readtable(\textquotedbl{}GOOG.csv\textquotedbl{},separator=\textquotedbl{},\textquotedbl{},date=1);}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Variable\ null\ not\ found!}
+\emtline{Use\ global\ variables\ or\ parameters\ for\ string\ evaluation.}
+\emtline{Error\ in\ expression:\ null}
+\emtline{Try\ \textquotedbl{}trace\ errors\textquotedbl{}\ to\ inspect\ local\ variables\ after\ errors.}
+\emtline{readtable:}
+\emtline{\ \ \ \ x=line[start+j]();}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stHdSaham}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Variable\ stHdSaham\ not\ found!}
+\emtline{Error\ in:}
+\emtline{stHdSaham\ ...}
+\emtline{\ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stSaham[1:5],labc=stHdSaham,date=1)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{stSaham\ is\ not\ a\ variable!}
+\emtline{Error\ in:}
+\emtline{writetable(stSaham[1:5],labc=stHdSaham,date=1)\ ...}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stClose=stSaham[,5]\textquotesingle{};\ min(stClose),\ max(stClose),\ mean(stClose),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{stSaham\ is\ not\ a\ variable!}
+\emtline{Error\ in:}
+\emtline{stClose=stSaham[,5]\textquotesingle{};\ min(stClose),\ max(stClose),\ mean(stClose\ ...}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stDate,stUrut\}=sort(stSaham[,1]\textquotesingle{});}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{stSaham\ is\ not\ a\ variable!}
+\emtline{Error\ in:}
+\emtline{\{stDate,stUrut\}=sort(stSaham[,1]\textquotesingle{});\ ...}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(1:cols(stClose)\allowbreak{},\allowbreak{}stClose[stUrut],\allowbreak{}xl=\allowbreak{}\textquotedbl{}Urutan\ \allowbreak{}minggu\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Harga\ \allowbreak{}penutupan\textquotedbl{},\allowbreak{}title=\allowbreak{}\textquotedbl{}GOOG\ \allowbreak{}{-}\allowbreak{}\ \allowbreak{}harga\ \allowbreak{}historis\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{Variable\ or\ function\ stClose\ not\ found.}
+\emtline{Error\ in:}
+\emtline{plot2d(1:cols(stClose),stClose[stUrut],xl=\textquotedbl{}Urutan\ minggu\textquotedbl{},yl=\textquotedbl{}\ ...}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textasciicircum{}}
+\end{emtblock}
+
+\subsubsection*{\raggedright 3.3  PENJELASAN HASIL PENYELESAIAN}
+
+table1.dat berisi 20 responden. Rata-rata usia mahasiswa 24,95 tahun, ibu 53 tahun, ayah 56,65 tahun; rata-rata selisih ayah dan ibu 3,65 tahun. Ada 11 laki-laki dan 9 perempuan. GOOG.csv memuat 53 observasi. Harga penutupan minimum 1072,\allowbreak{}319946,\allowbreak{} maksimum 1644,\allowbreak{}410034,\allowbreak{} dan rata-rata sekitar 1414,\allowbreak{}678296. Grafik mengikuti urutan waktu, bukan prediksi harga.
+
+\subsection*{\raggedright LATIHAN 04 - MEMBACA DATA DARI INTERNET}
+
+\subsubsection*{\raggedright 4.1  URAIAN MATERI (TEORI)}
+
+Dataset Iris mempunyai 150 observasi,\allowbreak{} empat pengukuran numerik dalam cm dan satu variabel kategori spesies. Data publik dapat dibaca melalui URL. Diagram pencar membantu mengamati hubungan dua variabel; korelasi tidak membuktikan hubungan sebab-akibat.
+
+\subsubsection*{\raggedright 4.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\par\smallskip\noindent\textbf{4.2.a  Unduh CSV Iris dari repositori seaborn-data dengan urlopen dan urlgetline. Jika akses HTTPS gagal, gunakan berkas latihan\_iris\_cadangan.csv yang disertakan (salinan data Iris}\par\nopagebreak[4]
+
+dari scikit-learn dengan nama kolom disesuaikan). Simpan berkas cadangan di folder notebook.
+
+{\raggedright Sumber URL: \url{https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv}\par}
+
+\begin{emtblock}
+\emtline{\textgreater{}function\ stUnduhIris\ ()\ ...}
+\emtline{\$urlopen(\textquotedbl{}https:/\allowbreak{}/\allowbreak{}raw.githubusercontent.com/\allowbreak{}mwaskom/\allowbreak{}seaborn{-}\allowbreak{}data/\allowbreak{}master/\allowbreak{}iris.csv\textquotedbl{})\allowbreak{};\allowbreak{}}
+\emtline{\$h=urlgetline();}
+\emtline{\$if\ \allowbreak{}h!=\allowbreak{}\textquotedbl{}sepal\_length,\allowbreak{}sepal\_width,\allowbreak{}petal\_length,\allowbreak{}petal\_width,\allowbreak{}species\textquotedbl{}\ \allowbreak{}then}
+\emtline{\$\ \ urlclose();\ return\ 0;}
+\emtline{\$endif;}
+\emtline{\$open(\textquotedbl{}latihan\_iris\_internet.csv\textquotedbl{},\textquotedbl{}w\textquotedbl{});\ writeln(h);\ n=0;}
+\emtline{\$repeat}
+\emtline{\$\ \ until\ urleof();}
+\emtline{\$\ \ s=urlgetline();}
+\emtline{\$\ \ if\ length(strtokens(s,\textquotedbl{},\textquotedbl{}))==5\ then\ writeln(s);\ n=n+1;\ endif;}
+\emtline{\$end;}
+\emtline{\$close();\ urlclose();\ return\ n;}
+\emtline{\$endfunction}
+\emtline{\textgreater{}\{stWebErr,stWebN\}=errorlevel(\textquotedbl{}stUnduhIris()\textquotedbl{});\ stWebErr,\ stWebN,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\emtline{150}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stIrisFile=\textquotedbl{}latihan\_iris\_cadangan.csv\textquotedbl{};}
+\emtline{\textgreater{}if\ \allowbreak{}stWebErr=\allowbreak{}=\allowbreak{}0\ \allowbreak{}then\ \allowbreak{}if\ \allowbreak{}stWebN=\allowbreak{}=\allowbreak{}150\ \allowbreak{}then\ \allowbreak{}stIrisFile=\allowbreak{}\textquotedbl{}latihan\_iris\_internet.csv\textquotedbl{};\allowbreak{}\ \allowbreak{}endif;\allowbreak{}\ \allowbreak{}endif;\allowbreak{}}
+\emtline{\textgreater{}stIrisFile}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{latihan\_iris\_internet.csv}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{4.2.b  Tampilkan lima baris pertama data Iris.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stIris,\allowbreak{}stIrisHd,\allowbreak{}stIrisTok\}=\allowbreak{}readtable(stIrisFile,\allowbreak{}separator=\allowbreak{}\textquotedbl{},\allowbreak{}\textquotedbl{},\allowbreak{}ctok=\allowbreak{}[5])\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}writetable(stIris[1:5],labc=stIrisHd,ctok=[5],tok=stIrisTok)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ sepal\_length\ sepal\_width\ petal\_length\ petal\_width\ \ \ species}
+\emtline{\ \ \ \ \ \ \ \ \ \ 5.1\ \ \ \ \ \ \ \ \ 3.5\ \ \ \ \ \ \ \ \ \ 1.4\ \ \ \ \ \ \ \ \ 0.2\ \ \ \ setosa}
+\emtline{\ \ \ \ \ \ \ \ \ \ 4.9\ \ \ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ \ \ \ \ 1.4\ \ \ \ \ \ \ \ \ 0.2\ \ \ \ setosa}
+\emtline{\ \ \ \ \ \ \ \ \ \ 4.7\ \ \ \ \ \ \ \ \ 3.2\ \ \ \ \ \ \ \ \ \ 1.3\ \ \ \ \ \ \ \ \ 0.2\ \ \ \ setosa}
+\emtline{\ \ \ \ \ \ \ \ \ \ 4.6\ \ \ \ \ \ \ \ \ 3.1\ \ \ \ \ \ \ \ \ \ 1.5\ \ \ \ \ \ \ \ \ 0.2\ \ \ \ setosa}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ \ \ \ 3.6\ \ \ \ \ \ \ \ \ \ 1.4\ \ \ \ \ \ \ \ \ 0.2\ \ \ \ setosa}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{4.2.c  Tentukan jumlah observasi dan variabel.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}size(stIris)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[150,\ \ 5]}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{4.2.d  Hitung rata-rata panjang dan lebar sepal.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}mean(stIris[,1]\textquotesingle{}),\ mean(stIris[,2]\textquotesingle{}),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{5.84333333333}
+\emtline{3.05733333333}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{4.2.e  Gambarkan diagram pencar panjang sepal terhadap panjang petal.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stIris[,\allowbreak{}1]\textquotesingle{},\allowbreak{}stIris[,\allowbreak{}3]\textquotesingle{},\allowbreak{}\textgreater{}points,\allowbreak{}style=\allowbreak{}\textquotedbl{}o\textquotedbl{},\allowbreak{}xl=\allowbreak{}\textquotedbl{}Panjang\ \allowbreak{}sepal\ \allowbreak{}(cm)\allowbreak{}\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Panjang\ \allowbreak{}petal\ \allowbreak{}(cm)\allowbreak{}\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-046.png}{92.75mm}
+
+\par\smallskip\noindent\textbf{4.2.f  Ukur korelasi untuk membantu menjelaskan pola hubungan.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}correl(stIris[,1]\textquotesingle{},stIris[,3]\textquotesingle{})}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.871753775887}
+\end{emtblock}
+
+\subsubsection*{\raggedright 4.3  PENJELASAN HASIL PENYELESAIAN}
+
+Data Iris standar berukuran 150 x 5. Rata-rata panjang sepal sekitar 5,8433 cm dan lebar sepal sekitar 3,0573 cm. Panjang sepal dan petal memiliki korelasi positif kuat, sekitar 0,872. Apabila stIrisFile menunjukkan berkas cadangan, analisis dilakukan pada data lokal; pengambilan langsung dari Internet belum berhasil dan perlu dicoba ulang saat koneksi tersedia.
+
+\subsection*{\raggedright LATIHAN 05 - STATISTIKA DESKRIPTIF}
+
+\subsubsection*{\raggedright 5.1  URAIAN MATERI (TEORI)}
+
+Frekuensi adalah banyaknya kemunculan nilai. Frekuensi relatif = frekuensi/\allowbreak{}n;\allowbreak{} frekuensi kumulatif adalah penjumlahan frekuensi sampai nilai tertentu. Mean = sum(x)/n; median adalah nilai tengah data terurut; modus adalah nilai dengan frekuensi terbesar. Varians sampel = sum((x-mean)\textasciicircum{}2)/\allowbreak{}(n-1),\allowbreak{} simpangan baku = akar varians. Q1 dan Q3 diambil sebagai median separuh bawah dan atas (untuk n genap). IQR=\allowbreak{}Q3-Q1,\allowbreak{} jangkauan=\allowbreak{}max-min,\allowbreak{} CV=\allowbreak{}100*\allowbreak{}s/\allowbreak{}mean untuk data dengan rata-rata positif. Pencilan berada di luar Q1-1,5 IQR hingga Q3+1,5 IQR. Konvensi kuartil dapat berbeda antar perangkat lunak.
+
+\subsubsection*{\raggedright 5.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+Diketahui nilai ujian 20 mahasiswa berikut.
+
+5.2.a-b  Tentukan distribusi frekuensi,\allowbreak{} frekuensi relatif dan kumulatif.
+
+\begin{emtblock}
+\emtline{\textgreater{}stX=[65,70,75,80,85,90,75,80,85,95,60,70,80,85,90,75,65,85,90,100];}
+\emtline{\textgreater{}stN=cols(stX);\ stU=unique(stX);\ stF=getmultiplicities(stU,stX);}
+\emtline{\textgreater{}stTabelF=stU\textquotesingle{}|stF\textquotesingle{}|(stF/stN)\textquotesingle{}|cumsum(stF)\textquotesingle{}|cumsum(stF/stN)\textquotesingle{};}
+\emtline{\textgreater{}writetable(stTabelF,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}\textquotedbl{}Frekuensi\textquotedbl{},\allowbreak{}\textquotedbl{}Relatif\textquotedbl{},\allowbreak{}\textquotedbl{}Kumulatif\textquotedbl{},\allowbreak{}\textquotedbl{}Rel.\ \allowbreak{}kum.\textquotedbl{}],\allowbreak{}dc=\allowbreak{}4,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ Nilai\ Frekuensi\ \ \ Relatif\ Kumulatif\ Rel.\ kum.}
+\emtline{\ \ \ 60.0000\ \ \ \ 1.0000\ \ \ \ 0.0500\ \ \ \ 1.0000\ \ \ \ 0.0500}
+\emtline{\ \ \ 65.0000\ \ \ \ 2.0000\ \ \ \ 0.1000\ \ \ \ 3.0000\ \ \ \ 0.1500}
+\emtline{\ \ \ 70.0000\ \ \ \ 2.0000\ \ \ \ 0.1000\ \ \ \ 5.0000\ \ \ \ 0.2500}
+\emtline{\ \ \ 75.0000\ \ \ \ 3.0000\ \ \ \ 0.1500\ \ \ \ 8.0000\ \ \ \ 0.4000}
+\emtline{\ \ \ 80.0000\ \ \ \ 3.0000\ \ \ \ 0.1500\ \ \ 11.0000\ \ \ \ 0.5500}
+\emtline{\ \ \ 85.0000\ \ \ \ 4.0000\ \ \ \ 0.2000\ \ \ 15.0000\ \ \ \ 0.7500}
+\emtline{\ \ \ 90.0000\ \ \ \ 3.0000\ \ \ \ 0.1500\ \ \ 18.0000\ \ \ \ 0.9000}
+\emtline{\ \ \ 95.0000\ \ \ \ 1.0000\ \ \ \ 0.0500\ \ \ 19.0000\ \ \ \ 0.9500}
+\emtline{\ \ 100.0000\ \ \ \ 1.0000\ \ \ \ 0.0500\ \ \ 20.0000\ \ \ \ 1.0000}
+\end{emtblock}
+
+5.2.c-e  Hitung rata-rata,\allowbreak{} median, dan modus.
+
+\begin{emtblock}
+\emtline{\textgreater{}stMean=\allowbreak{}mean(stX)\allowbreak{};\allowbreak{}\ \allowbreak{}stMed=\allowbreak{}median(stX)\allowbreak{};\allowbreak{}\ \allowbreak{}stMode=\allowbreak{}stU[nonzeros(stF=\allowbreak{}=\allowbreak{}max(stF)\allowbreak{})\allowbreak{}];\allowbreak{}}
+\emtline{\textgreater{}stMean,\ stMed,\ stMode,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{80}
+\emtline{80}
+\emtline{85}
+\end{emtblock}
+
+5.2.f-g  Hitung varians sampel dan simpangan baku sampel.
+
+\begin{emtblock}
+\emtline{\textgreater{}stVar=sum((stX{-}stMean)\textasciicircum{}2)/(stN{-}1);\ stSD=sqrt(stVar);\ stVar,\ stSD,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{113.157894737}
+\emtline{10.6375699639}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{5.2.h  Tentukan kuartil pertama, kedua, dan ketiga.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stXs=\allowbreak{}sort(stX)\allowbreak{};\allowbreak{}\ \allowbreak{}stQ1=\allowbreak{}median(stXs[1:10])\allowbreak{};\allowbreak{}\ \allowbreak{}stQ2=\allowbreak{}stMed;\allowbreak{}\ \allowbreak{}stQ3=\allowbreak{}median(stXs[11:20])\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}stQ1,\ stQ2,\ stQ3,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{72.5}
+\emtline{80}
+\emtline{87.5}
+\end{emtblock}
+
+5.2.i-k  Hitung jangkauan,\allowbreak{} IQR, dan koefisien variasi.
+
+\begin{emtblock}
+\emtline{\textgreater{}stRange=max(stX){-}min(stX);\ stIQR=stQ3{-}stQ1;\ stCV=100*stSD/stMean;}
+\emtline{\textgreater{}stRange,\ stIQR,\ stCV,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{40}
+\emtline{15}
+\emtline{13.2969624549}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{5.2.l  Tentukan pencilan berdasarkan aturan 1,5 IQR.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stLo=stQ1{-}1.5*stIQR;\ stHi=stQ3+1.5*stIQR;\ stLo,\ stHi,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{50}
+\emtline{110}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stOut=nonzeros((stX\textless{}stLo)||(stX\textgreater{}stHi));\ cols(stOut)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\end{emtblock}
+
+\subsubsection*{\raggedright 5.3  PENJELASAN HASIL PENYELESAIAN}
+
+Rata-rata dan median 80, modus 85 (4 kali), varians sampel 113,\allowbreak{}157895,\allowbreak{} simpangan baku 10,\allowbreak{}637570,\allowbreak{} Q1=72,5, Q2=80, Q3=87,5. Jangkauan 40, IQR 15, CV sekitar 13,297 persen. Batas pencilan 50 dan 110; tidak ada pencilan. Frekuensi relatif berjumlah 1, sedangkan frekuensi kumulatif terakhir 20. Mean dan median sama, tetapi tidak menjamin distribusi normal.
+
+\subsection*{\raggedright LATIHAN 06 - VISUALISASI STATISTIKA}
+
+\subsubsection*{\raggedright 6.1  URAIAN MATERI (TEORI)}
+
+Diagram kotak merangkum kuartil, median, kumis dan pencilan; diagram batang membandingkan kategori, diagram lingkaran menunjukkan proporsi, diagram bintang membandingkan indikator,\allowbreak{} diagram impuls menunjukkan besaran di posisi diskret, histogram menunjukkan frekuensi dalam interval. PDF menunjukkan kerapatan,\allowbreak{} sedangkan CDF menunjukkan P(X\textless{}=x). Diagram titik memperlihatkan observasi,\allowbreak{} grafik garis menghubungkan urutan, dan regresi linear menaksir hubungan y=a+bx dengan kuadrat terkecil. Korelasi Pearson r mengukur kekuatan hubungan linear; R\textasciicircum{}2 mengukur bagian variasi y yang diterangkan model linear dengan intersep.
+
+\subsubsection*{\raggedright 6.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\par\smallskip\noindent\textbf{6.2.a  Diagram kotak nilai ujian Latihan 5.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}boxplot(stX,[\textquotedbl{}Nilai\ ujian\textquotedbl{}]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-047.png}{92.75mm}
+
+Median berada pada 80 dan tidak ada pencilan menurut batas 1,5 IQR.
+
+\par\smallskip\noindent\textbf{6.2.b  Diagram batang jumlah mahasiswa lima program studi: 40,\allowbreak{}35,\allowbreak{}50,\allowbreak{}25,\allowbreak{}30.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stProdi=\allowbreak{}[\textquotedbl{}Prodi\ \allowbreak{}A\textquotedbl{},\allowbreak{}\textquotedbl{}Prodi\ \allowbreak{}B\textquotedbl{},\allowbreak{}\textquotedbl{}Prodi\ \allowbreak{}C\textquotedbl{},\allowbreak{}\textquotedbl{}Prodi\ \allowbreak{}D\textquotedbl{},\allowbreak{}\textquotedbl{}Prodi\ \allowbreak{}E\textquotedbl{}];\allowbreak{}\ \allowbreak{}stJml=\allowbreak{}[40,\allowbreak{}35,\allowbreak{}50,\allowbreak{}25,\allowbreak{}30];\allowbreak{}}
+\emtline{\textgreater{}columnsplot(stJml,lab=stProdi,color=blue):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-048.png}{92.75mm}
+
+Prodi C paling banyak (50), Prodi D paling sedikit (25).
+
+\par\smallskip\noindent\textbf{6.2.c  Diagram lingkaran data yang sama.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}100*stJml/sum(stJml)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[22.2222222222,\ \ 19.4444444444,\ \ 27.7777777778,\ \ 13.8888888889,}
+\emtline{16.6666666667]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}piechart(stJml,lab=stProdi,color=[red,green,blue,yellow,lightgray]):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-049.png}{92.75mm}
+
+Prodi C menyumbang 27,78 persen dari total 180 mahasiswa.
+
+\par\smallskip\noindent\textbf{6.2.d  Diagram bintang enam kompetensi dengan skor 80,\allowbreak{}75,\allowbreak{}90,\allowbreak{}85,\allowbreak{}70,\allowbreak{}95.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stKom=\allowbreak{}[80,\allowbreak{}75,\allowbreak{}90,\allowbreak{}85,\allowbreak{}70,\allowbreak{}95];\allowbreak{}\ \allowbreak{}starplot(stKom,\allowbreak{}lab=\allowbreak{}[\textquotedbl{}K1\textquotedbl{},\allowbreak{}\textquotedbl{}K2\textquotedbl{},\allowbreak{}\textquotedbl{}K3\textquotedbl{},\allowbreak{}\textquotedbl{}K4\textquotedbl{},\allowbreak{}\textquotedbl{}K5\textquotedbl{},\allowbreak{}\textquotedbl{}K6\textquotedbl{}],\allowbreak{}\textgreater{}rays)\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-050.png}{92.75mm}
+
+K6 memperoleh skor tertinggi dan K5 terendah.
+
+\par\smallskip\noindent\textbf{6.2.e  Diagram impuls pengunjung tujuh hari: 25,\allowbreak{}40,\allowbreak{}35,\allowbreak{}50,\allowbreak{}45,\allowbreak{}60,\allowbreak{}70.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stVisit=\allowbreak{}[25,\allowbreak{}40,\allowbreak{}35,\allowbreak{}50,\allowbreak{}45,\allowbreak{}60,\allowbreak{}70];\allowbreak{}\ \allowbreak{}plot2d(makeimpulse(1:7,\allowbreak{}stVisit)\allowbreak{},\allowbreak{}\textgreater{}bar,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Hari\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Pengunjung\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-051.png}{92.75mm}
+
+Hari ketujuh paling ramai, hari pertama paling sepi.
+
+\par\smallskip\noindent\textbf{6.2.f  Histogram nilai ujian dengan kelas lebar 10, tepi 55 sampai 105.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stEdges=55:10:105;\ stHF=getfrequencies(stX,stEdges);\ stHF,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[1,\ \ 4,\ \ 6,\ \ 7,\ \ 2]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stEdges,\allowbreak{}stHF,\allowbreak{}\textgreater{}bar,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Frekuensi\textquotedbl{},\allowbreak{}title=\allowbreak{}\textquotedbl{}Histogram\ \allowbreak{}nilai\ \allowbreak{}ujian\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-052.png}{92.75mm}
+
+Kelas [85,95) memiliki frekuensi 7; kelas [75,85) memiliki frekuensi 6.
+
+\par\smallskip\noindent\textbf{6.2.g  PDF distribusi normal dengan rata-rata 75 dan simpangan baku 10.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}qnormal(x,\allowbreak{}75,\allowbreak{}10)\allowbreak{}\textquotedbl{},\allowbreak{}35,\allowbreak{}115,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Kerapatan\textquotedbl{},\allowbreak{}title=\allowbreak{}\textquotedbl{}PDF\ \allowbreak{}Normal\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-053.png}{92.75mm}
+
+Kurva simetris dan memuncak pada 75; luas total di bawah kurva adalah 1.
+
+\par\smallskip\noindent\textbf{6.2.h  CDF distribusi normal yang sama.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(\textquotedbl{}normaldis(x,\allowbreak{}75,\allowbreak{}10)\allowbreak{}\textquotedbl{},\allowbreak{}35,\allowbreak{}115,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Probabilitas\ \allowbreak{}kumulatif\textquotedbl{},\allowbreak{}title=\allowbreak{}\textquotedbl{}CDF\ \allowbreak{}Normal\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-054.png}{92.75mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}normaldis(75,75,10)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.5}
+\end{emtblock}
+
+Kurva meningkat dari mendekati 0 menuju 1; pada x=75, probabilitas kumulatif 0,5.
+
+\par\smallskip\noindent\textbf{6.2.i  Diagram titik dengan susunan bertingkat untuk menampilkan pengulangan nilai.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stDotX=[];\ stDotY=[];\ ...}
+\emtline{\textgreater{}for\ \allowbreak{}stI=\allowbreak{}1\ \allowbreak{}to\ \allowbreak{}cols(stU)\allowbreak{};\allowbreak{}\ \allowbreak{}stDotX=\allowbreak{}stDotX|(ones(1,\allowbreak{}stF[stI])\allowbreak{}*\allowbreak{}stU[stI])\allowbreak{};\allowbreak{}\ \allowbreak{}stDotY=\allowbreak{}stDotY|(1:stF[stI])\allowbreak{};\allowbreak{}\ \allowbreak{}end;\allowbreak{}}
+\emtline{\textgreater{}plot2d(stDotX,\allowbreak{}stDotY,\allowbreak{}\textgreater{}points,\allowbreak{}style=\allowbreak{}\textquotedbl{}o\textquotedbl{},\allowbreak{}a=\allowbreak{}55,\allowbreak{}b=\allowbreak{}105,\allowbreak{}c=\allowbreak{}0,\allowbreak{}d=\allowbreak{}5,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Tingkat\ \allowbreak{}frekuensi\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-055.png}{92.75mm}
+
+Nilai 85 memiliki tumpukan empat titik, tertinggi dibandingkan nilai lain.
+
+\par\smallskip\noindent\textbf{6.2.j  Diagram garis jumlah pengunjung tujuh hari.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}statplot(1:7,stVisit,\textquotedbl{}b\textquotedbl{},xl=\textquotedbl{}Hari\textquotedbl{},yl=\textquotedbl{}Pengunjung\textquotedbl{}):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-056.png}{92.75mm}
+
+Jumlah pengunjung cenderung meningkat,\allowbreak{} dengan penurunan pada hari 3 dan 5.
+
+\par\smallskip\noindent\textbf{6.2.k  Regresi linear waktu belajar 1 sampai 8 jam dengan nilai 55,\allowbreak{}60,\allowbreak{}68,\allowbreak{}70,\allowbreak{}78,\allowbreak{}85,\allowbreak{}87,\allowbreak{}95.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stJam=\allowbreak{}1:8;\allowbreak{}\ \allowbreak{}stY=\allowbreak{}[55,\allowbreak{}60,\allowbreak{}68,\allowbreak{}70,\allowbreak{}78,\allowbreak{}85,\allowbreak{}87,\allowbreak{}95];\allowbreak{}\ \allowbreak{}stReg=\allowbreak{}polyfit(stJam,\allowbreak{}stY,\allowbreak{}1)\allowbreak{};\allowbreak{}\ \allowbreak{}stReg,\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[49.3571428571,\ \ 5.64285714286]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stR=correl(stJam,stY);\ stR2=stR\textasciicircum{}2;\ stR,\ stR2,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0.994753957929}
+\emtline{0.989535436816}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stJam,\allowbreak{}stY,\allowbreak{}\textgreater{}points,\allowbreak{}style=\allowbreak{}\textquotedbl{}o\textquotedbl{},\allowbreak{}xl=\allowbreak{}\textquotedbl{}Waktu\ \allowbreak{}belajar\ \allowbreak{}(jam)\allowbreak{}\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Nilai\ \allowbreak{}ujian\textquotedbl{})\allowbreak{};\allowbreak{}\ \allowbreak{}...}
+\emtline{\textgreater{}plot2d(\textquotedbl{}evalpoly(x,stReg)\textquotedbl{},1,8,\textgreater{}add,color=red,thickness=2):}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-057.png}{92.75mm}
+
+\subsubsection*{\raggedright 6.3  PENJELASAN HASIL PENYELESAIAN}
+
+Penjelasan setiap grafik ditulis langsung setelah perintah terkait. Regresi menghasilkan y=\allowbreak{}49,\allowbreak{}357143+\allowbreak{}5,\allowbreak{}642857x,\allowbreak{} r=\allowbreak{}0,\allowbreak{}994754 dan R\textasciicircum{}2 sekitar 0,989535. Kenaikan satu jam berkaitan dengan kenaikan nilai taksiran sekitar 5,64 poin. Hubungan linear sangat kuat pada sampel, tetapi bukan bukti sebab-akibat dan tidak boleh diekstrapolasi sembarangan.
+
+\subsection*{\raggedright LATIHAN 07 - MENAMPILKAN TABEL DATA FRAME}
+
+\subsubsection*{\raggedright 7.1  URAIAN MATERI (TEORI)}
+
+Data frame menyimpan beberapa variabel dengan tipe berbeda pada observasi yang sama. Dalam EMT, tabel campuran dapat direpresentasikan sebagai koleksi matriks numerik, judul kolom dan token kategori, lalu ditampilkan dengan writetable. Pemfilteran memilih baris yang memenuhi syarat, pengurutan mengubah urutan baris, dan pengelompokan merangkum data sesuai kategori.
+
+\subsubsection*{\raggedright 7.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+Data enam mahasiswa: Andi L 20 3,50; Budi L 21 3,25; Citra P 19 3,80; Dewi P 20 3,65; Eka L 22 3,40; Fitri P 21 3,90.
+
+7.2.a-b  Bentuk dan tampilkan data frame dengan kolom nama, jenis kelamin, usia dan IPK.
+
+\begin{emtblock}
+\emtline{\textgreater{}stNama=\allowbreak{}[\textquotedbl{}Andi\textquotedbl{},\allowbreak{}\textquotedbl{}Budi\textquotedbl{},\allowbreak{}\textquotedbl{}Citra\textquotedbl{},\allowbreak{}\textquotedbl{}Dewi\textquotedbl{},\allowbreak{}\textquotedbl{}Eka\textquotedbl{},\allowbreak{}\textquotedbl{}Fitri\textquotedbl{}];\allowbreak{}\ \allowbreak{}stGender=\allowbreak{}[\textquotedbl{}L\textquotedbl{},\allowbreak{}\textquotedbl{}P\textquotedbl{}];\allowbreak{}}
+\emtline{\textgreater{}stDF=\allowbreak{}[1,\allowbreak{}1,\allowbreak{}20,\allowbreak{}3.50;\allowbreak{}2,\allowbreak{}1,\allowbreak{}21,\allowbreak{}3.25;\allowbreak{}3,\allowbreak{}2,\allowbreak{}19,\allowbreak{}3.80;\allowbreak{}4,\allowbreak{}2,\allowbreak{}20,\allowbreak{}3.65;\allowbreak{}5,\allowbreak{}1,\allowbreak{}22,\allowbreak{}3.40;\allowbreak{}6,\allowbreak{}2,\allowbreak{}21,\allowbreak{}3.90];\allowbreak{}}
+\emtline{\textgreater{}stHead=\allowbreak{}[\textquotedbl{}Nama\textquotedbl{},\allowbreak{}\textquotedbl{}Jenis\ \allowbreak{}kelamin\textquotedbl{},\allowbreak{}\textquotedbl{}Usia\textquotedbl{},\allowbreak{}\textquotedbl{}IPK\textquotedbl{}];\allowbreak{}\ \allowbreak{}stFrame=\allowbreak{}\{\{stDF,\allowbreak{}stHead\}\};\allowbreak{}}
+\emtline{\textgreater{}writetable(stFrame,tok1:=stNama,tok2:=stGender,wc=12,dc=2,\textgreater{}fixed)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ Nama\ Jenis\ kelamin\ \ \ \ \ \ \ \ Usia\ \ \ \ \ \ \ \ \ IPK}
+\emtline{\ \ \ \ \ \ \ \ Andi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 20.00\ \ \ \ \ \ \ \ 3.50}
+\emtline{\ \ \ \ \ \ \ \ Budi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 21.00\ \ \ \ \ \ \ \ 3.25}
+\emtline{\ \ \ \ \ \ \ Citra\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 19.00\ \ \ \ \ \ \ \ 3.80}
+\emtline{\ \ \ \ \ \ \ \ Dewi\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 20.00\ \ \ \ \ \ \ \ 3.65}
+\emtline{\ \ \ \ \ \ \ \ \ Eka\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 22.00\ \ \ \ \ \ \ \ 3.40}
+\emtline{\ \ \ \ \ \ \ Fitri\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 21.00\ \ \ \ \ \ \ \ 3.90}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{7.2.c  Pilih mahasiswa dengan IPK lebih dari 3,50 (bukan lebih dari atau sama dengan).}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stFilter=nonzeros(stDF[,4]\textquotesingle{}\textgreater{}3.50);}
+\emtline{\textgreater{}writetable(stDF[stFilter],\allowbreak{}labc=\allowbreak{}stHead,\allowbreak{}tok1:=\allowbreak{}stNama,\allowbreak{}tok2:=\allowbreak{}stGender,\allowbreak{}dc=\allowbreak{}2,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ Nama\ Jenis\ kelamin\ \ \ \ \ \ Usia\ \ \ \ \ \ \ IPK}
+\emtline{\ \ \ \ \ Citra\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 19.00\ \ \ \ \ \ 3.80}
+\emtline{\ \ \ \ \ \ Dewi\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 20.00\ \ \ \ \ \ 3.65}
+\emtline{\ \ \ \ \ Fitri\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 21.00\ \ \ \ \ \ 3.90}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{7.2.d  Urutkan IPK secara menurun.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stSortIPK,stIdx\}=sort({-}stDF[,4]\textquotesingle{});}
+\emtline{\textgreater{}writetable(stDF[stIdx],\allowbreak{}labc=\allowbreak{}stHead,\allowbreak{}tok1:=\allowbreak{}stNama,\allowbreak{}tok2:=\allowbreak{}stGender,\allowbreak{}dc=\allowbreak{}2,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ Nama\ Jenis\ kelamin\ \ \ \ \ \ Usia\ \ \ \ \ \ \ IPK}
+\emtline{\ \ \ \ \ Fitri\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 21.00\ \ \ \ \ \ 3.90}
+\emtline{\ \ \ \ \ Citra\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 19.00\ \ \ \ \ \ 3.80}
+\emtline{\ \ \ \ \ \ Dewi\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ 20.00\ \ \ \ \ \ 3.65}
+\emtline{\ \ \ \ \ \ Andi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ 20.00\ \ \ \ \ \ 3.50}
+\emtline{\ \ \ \ \ \ \ Eka\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ 22.00\ \ \ \ \ \ 3.40}
+\emtline{\ \ \ \ \ \ Budi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ 21.00\ \ \ \ \ \ 3.25}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{7.2.e  Rata-rata IPK berdasarkan jenis kelamin.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stIPK=stDF[,4]\textquotesingle{};\ stJK=stDF[,2]\textquotesingle{};}
+\emtline{\textgreater{}mean(stIPK[nonzeros(stJK==1)]),\ mean(stIPK[nonzeros(stJK==2)]),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3.38333333333}
+\emtline{3.78333333333}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{7.2.f  Tambahkan kategori prestasi: IPK minimal 3,50 adalah Tinggi, sisanya Sedang.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stKategori=1+(stDF[,4]\textgreater{}=3.50);\ stDF2=stDF|stKategori;}
+\emtline{\textgreater{}stFrame2=\{\{stDF2,stHead|[\textquotedbl{}Prestasi\textquotedbl{}]\}\};}
+\emtline{\textgreater{}writetable(stFrame2,\allowbreak{}tok1:=\allowbreak{}stNama,\allowbreak{}tok2:=\allowbreak{}stGender,\allowbreak{}tok5:=\allowbreak{}[\textquotedbl{}Sedang\textquotedbl{},\allowbreak{}\textquotedbl{}Tinggi\textquotedbl{}],\allowbreak{}wc=\allowbreak{}12,\allowbreak{}dc=\allowbreak{}2,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ Nama\ Jenis\ kelamin\ \ \ \ \ \ \ \ Usia\ \ \ \ \ \ \ \ \ IPK\ \ \ \ Prestasi}
+\emtline{\ \ \ \ \ \ \ \ Andi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 20.00\ \ \ \ \ \ \ \ 3.50\ \ \ \ \ \ Tinggi}
+\emtline{\ \ \ \ \ \ \ \ Budi\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 21.00\ \ \ \ \ \ \ \ 3.25\ \ \ \ \ \ Sedang}
+\emtline{\ \ \ \ \ \ \ Citra\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 19.00\ \ \ \ \ \ \ \ 3.80\ \ \ \ \ \ Tinggi}
+\emtline{\ \ \ \ \ \ \ \ Dewi\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 20.00\ \ \ \ \ \ \ \ 3.65\ \ \ \ \ \ Tinggi}
+\emtline{\ \ \ \ \ \ \ \ \ Eka\ \ \ \ \ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ \ 22.00\ \ \ \ \ \ \ \ 3.40\ \ \ \ \ \ Sedang}
+\emtline{\ \ \ \ \ \ \ Fitri\ \ \ \ \ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ \ 21.00\ \ \ \ \ \ \ \ 3.90\ \ \ \ \ \ Tinggi}
+\end{emtblock}
+
+\subsubsection*{\raggedright 7.3  PENJELASAN HASIL PENYELESAIAN}
+
+IPK \textgreater{}3,50 dimiliki Citra, Dewi dan Fitri. Urutan menurun: Fitri, Citra, Dewi, Andi, Eka, Budi. Rata-rata IPK L sekitar 3,3833 dan P sekitar 3,7833. Andi, Citra, Dewi, Fitri masuk kategori Tinggi. Budi dan Eka masuk kategori Sedang. Perbandingan ini hanya mendeskripsikan enam mahasiswa,\allowbreak{} bukan kesimpulan inferensial tentang populasi.
+
+\subsection*{\raggedright LATIHAN 08 - UJI STATISTIKA}
+
+\subsubsection*{\raggedright 8.1  URAIAN MATERI (TEORI)}
+
+Pengujian hipotesis menggunakan H0, H1, statistik uji dan p-value. Pada taraf alfa 0,05, H0 ditolak jika p-value \textless{}0,05. Jika tidak, H0 gagal ditolak (bukan terbukti benar). Uji t memerlukan observasi independen (atau pasangan independen pada uji berpasangan),\allowbreak{} dengan asumsi normalitas yang relevan terutama untuk sampel kecil. Uji Welch tidak mensyaratkan kesamaan varians. Uji chi-kuadrat independensi menggunakan frekuensi harapan berdasarkan total baris dan kolom. Uji Pearson memerlukan hubungan linear serta asumsi inferensial yang sesuai, termasuk tidak adanya pencilan ekstrem.
+
+\subsubsection*{\raggedright 8.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\begin{emtblock}
+\emtline{\textgreater{}stAlpha=0.05;}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{8.2.a  Uji t satu sampel. Data 78,\allowbreak{}82,\allowbreak{}75,\allowbreak{}80,\allowbreak{}77,\allowbreak{}85,\allowbreak{}79,\allowbreak{}81,\allowbreak{}76,\allowbreak{}83. H0: mu=75; H1: mu!=75.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stA=[78,82,75,80,77,85,79,81,76,83];\ stNA=cols(stA);}
+\emtline{\textgreater{}stTA=(mean(stA){-}75)/(dev(stA)/sqrt(stNA));\ stDFA=stNA{-}1;}
+\emtline{\textgreater{}stPA=2*(1{-}tdis(abs(stTA),stDFA));\ stTA,\ stDFA,\ stPA,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{4.53986669522}
+\emtline{9}
+\emtline{0.00140618210488}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{8.2.b  Uji Welch dua sampel independen. H0: muA=muB; H1: muA!=muB.}\par\nopagebreak[4]
+
+Metode A: 75,\allowbreak{}80,\allowbreak{}78,\allowbreak{}85,\allowbreak{}82,\allowbreak{}79,\allowbreak{}88,\allowbreak{}84;\allowbreak{} metode B: 70,\allowbreak{}72,\allowbreak{}75,\allowbreak{}78,\allowbreak{}74,\allowbreak{}76,\allowbreak{}80,\allowbreak{}73.
+
+\begin{emtblock}
+\emtline{\textgreater{}stB1=[75,80,78,85,82,79,88,84];\ stB2=[70,72,75,78,74,76,80,73];}
+\emtline{\textgreater{}stN1=\allowbreak{}cols(stB1)\allowbreak{};\allowbreak{}\ \allowbreak{}stN2=\allowbreak{}cols(stB2)\allowbreak{};\allowbreak{}\ \allowbreak{}stV1=\allowbreak{}dev(stB1)\allowbreak{}\textasciicircum{}2/\allowbreak{}stN1;\allowbreak{}\ \allowbreak{}stV2=\allowbreak{}dev(stB2)\allowbreak{}\textasciicircum{}2/\allowbreak{}stN2;\allowbreak{}}
+\emtline{\textgreater{}stTB=(mean(stB1){-}mean(stB2))/sqrt(stV1+stV2);}
+\emtline{\textgreater{}stDFB=(stV1+stV2)\textasciicircum{}2/(stV1\textasciicircum{}2/(stN1{-}1)+stV2\textasciicircum{}2/(stN2{-}1));}
+\end{emtblock}
+
+Derajat bebas Welch tidak bulat. tdis pada EMT menerima derajat bebas bulat; agar tidak membulatkan,\allowbreak{} gunakan integral distribusi t setelah substitusi t=\allowbreak{}sqrt(nu)*\allowbreak{}tan(theta). p dua sisi = integral cos(theta)\textasciicircum{}(nu-1) dari atan(|t|/\allowbreak{}sqrt(nu)) sampai pi/2 dibagi integral fungsi yang sama dari 0 sampai pi/2. Parameter nu diteruskan pada koleksi pemanggilan.
+
+\begin{emtblock}
+\emtline{\textgreater{}stWelchFun=\{\{\textquotedbl{}cos(x)\textasciicircum{}(nu{-}1)\textquotedbl{},nu=stDFB\}\};}
+\emtline{\textgreater{}stPB=\allowbreak{}integrate(stWelchFun,\allowbreak{}atan(abs(stTB)\allowbreak{}/\allowbreak{}sqrt(stDFB)\allowbreak{})\allowbreak{},\allowbreak{}pi/\allowbreak{}2)\allowbreak{}/\allowbreak{}integrate(stWelchFun,\allowbreak{}0,\allowbreak{}pi/\allowbreak{}2)\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}stTB,\ stDFB,\ stPB,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{3.52885508903}
+\emtline{13.1438156384}
+\emtline{0.0036461675573}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{8.2.c  Uji t berpasangan satu sisi: H0: mu(sel. sesudah-sebelum)\textless{}=\allowbreak{}0;\allowbreak{} H1: mu(sel.)\textgreater{}0.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stPre=[60,65,70,68,72,75,66,70];\ stPost=[70,75,78,80,85,82,76,79];}
+\emtline{\textgreater{}stD=\allowbreak{}stPost{-}\allowbreak{}stPre;\allowbreak{}\ \allowbreak{}stND=\allowbreak{}cols(stD)\allowbreak{};\allowbreak{}\ \allowbreak{}stTC=\allowbreak{}mean(stD)\allowbreak{}/\allowbreak{}(dev(stD)\allowbreak{}/\allowbreak{}sqrt(stND)\allowbreak{})\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}stDFC=stND{-}1;\ stPC=1{-}tdis(stTC,stDFC);\ mean(stD),\ stTC,\ stDFC,\ stPC,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{9.875}
+\emtline{14.2546606006}
+\emtline{7}
+\emtline{9.93731231302e{-}07}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{8.2.d  Uji chi-kuadrat independensi jenis kelamin dan preferensi daring/\allowbreak{}luring.}\par\nopagebreak[4]
+
+H0: kedua variabel independen;\allowbreak{} H1: kedua variabel tidak independen.
+
+\begin{emtblock}
+\emtline{\textgreater{}stObs=[30,20;15,35];}
+\end{emtblock}
+
+Bentuk frekuensi harapan melalui fungsi EMT agar orientasi baris dan kolom tepat.
+
+\begin{emtblock}
+\emtline{\textgreater{}stExpected=\allowbreak{}expectedtable(stObs)\allowbreak{};\allowbreak{}\ \allowbreak{}writetable(stExpected,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Daring\textquotedbl{},\allowbreak{}\textquotedbl{}Luring\textquotedbl{}],\allowbreak{}labr=\allowbreak{}[\textquotedbl{}L\textquotedbl{},\allowbreak{}\textquotedbl{}P\textquotedbl{}])\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ \ \ \ \ \ \ \ \ \ Daring\ \ \ \ Luring}
+\emtline{\ \ \ \ \ \ \ \ \ L\ \ \ \ \ \ 22.5\ \ \ \ \ \ 27.5}
+\emtline{\ \ \ \ \ \ \ \ \ P\ \ \ \ \ \ 22.5\ \ \ \ \ \ 27.5}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}stChi=\allowbreak{}sum(flatten((stObs{-}\allowbreak{}stExpected)\allowbreak{}\textasciicircum{}2/\allowbreak{}stExpected)\allowbreak{})\allowbreak{};\allowbreak{}\ \allowbreak{}stDFChi=\allowbreak{}(rows(stObs)\allowbreak{}{-}\allowbreak{}1)\allowbreak{}*\allowbreak{}(cols(stObs)\allowbreak{}{-}\allowbreak{}1)\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}stPChi=chicdis(stChi,stDFChi);\ stChi,\ stDFChi,\ stPChi,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{9.09090909091}
+\emtline{1}
+\emtline{0.00256883152702}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{8.2.e  Uji korelasi Pearson waktu belajar dan nilai pada Latihan 6.}\par\nopagebreak[4]
+
+H0: rho=0; H1: rho!=0. t=\allowbreak{}r*\allowbreak{}sqrt((n-2)/\allowbreak{}(1-r\textasciicircum{}2)).
+
+\begin{emtblock}
+\emtline{\textgreater{}stNr=cols(stJam);\ stTr=stR*sqrt((stNr{-}2)/(1{-}stR\textasciicircum{}2));\ stDFr=stNr{-}2;}
+\emtline{\textgreater{}stPr=2*(1{-}tdis(abs(stTr),stDFr));\ stTr,\ stDFr,\ stPr,}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{23.8193962216}
+\emtline{6}
+\emtline{3.5952161026e{-}07}
+\end{emtblock}
+
+Tabel ringkasan: 1=t satu sampel, 2=Welch, 3=t berpasangan,\allowbreak{} 4=\allowbreak{}chi-kuadrat,\allowbreak{} 5=\allowbreak{}Pearson.
+
+\begin{emtblock}
+\emtline{\textgreater{}stPV=[stPA,stPB,stPC,stPChi,stPr];}
+\emtline{\textgreater{}stUji=\allowbreak{}[stTA,\allowbreak{}stTB,\allowbreak{}stTC,\allowbreak{}stChi,\allowbreak{}stTr]\textquotesingle{}|[stDFA,\allowbreak{}stDFB,\allowbreak{}stDFC,\allowbreak{}stDFChi,\allowbreak{}stDFr]\textquotesingle{}|stPV\textquotesingle{}|(stPV\textquotesingle{}\textless{}stAlpha)\allowbreak{};\allowbreak{}}
+\emtline{\textgreater{}writetable(stUji,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Statistik\ \allowbreak{}uji\textquotedbl{},\allowbreak{}\textquotedbl{}Derajat\ \allowbreak{}bebas\textquotedbl{},\allowbreak{}\textquotedbl{}p{-}\allowbreak{}value\textquotedbl{},\allowbreak{}\textquotedbl{}Tolak\ \allowbreak{}H0\textquotedbl{}],\allowbreak{}labr=\allowbreak{}[\textquotedbl{}t\ \allowbreak{}satu\ \allowbreak{}sampel\textquotedbl{},\allowbreak{}\textquotedbl{}Welch\textquotedbl{},\allowbreak{}\textquotedbl{}Berpasangan\textquotedbl{},\allowbreak{}\textquotedbl{}Chi{-}\allowbreak{}kuadrat\textquotedbl{},\allowbreak{}\textquotedbl{}Pearson\textquotedbl{}],\allowbreak{}wc=\allowbreak{}15)\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Statistik\ \allowbreak{}uji\ \allowbreak{}\ \allowbreak{}Derajat\ \allowbreak{}bebas\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}p{-}\allowbreak{}value\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Tolak\ \allowbreak{}H0}
+\emtline{\ \allowbreak{}\ \allowbreak{}t\ \allowbreak{}satu\ \allowbreak{}sampel\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}4.54\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}9\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}0\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1}
+\emtline{\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Welch\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}3.53\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}13.14\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}0\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1}
+\emtline{\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Berpasangan\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}14.25\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}7\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}0\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1}
+\emtline{\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Chi{-}\allowbreak{}kuadrat\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}9.09\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}0\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1}
+\emtline{\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}Pearson\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}23.82\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}6\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}0\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}\ \allowbreak{}1}
+\end{emtblock}
+
+\subsubsection*{\raggedright 8.3  PENJELASAN HASIL PENYELESAIAN}
+
+8.3.a  t=\allowbreak{}4,\allowbreak{}539867;\allowbreak{} df=9; p sekitar 0,001406. Tolak H0: rata-rata nilai berbeda dari 75.
+
+8.3.b  t=\allowbreak{}3,\allowbreak{}528855;\allowbreak{} df=\allowbreak{}13,\allowbreak{}143816;\allowbreak{} p sekitar 0,003646. Tolak H0: rata-rata metode A dan B berbeda signifikan;\allowbreak{} pada sampel ini metode A lebih tinggi. Uji yang digunakan adalah Welch.
+
+8.3.c  t=\allowbreak{}14,\allowbreak{}254661;\allowbreak{} df=7; p sekitar 0,\allowbreak{}000000994 (satu sisi). Tolak H0: terdapat bukti peningkatan nilai sesudah pelatihan pada sampel berpasangan.
+
+8.3.d  Chi-kuadrat=\allowbreak{}9,\allowbreak{}090909;\allowbreak{} df=1; p sekitar 0,002569 (Pearson tanpa koreksi kontinuitas). Tolak H0: terdapat hubungan jenis kelamin dan preferensi pada data survei.
+
+8.3.e  r=\allowbreak{}0,\allowbreak{}994754;\allowbreak{} p sekitar 0,\allowbreak{}000000360. Tolak H0: terdapat korelasi linear positif signifikan. Semua kesimpulan bergantung pada asumsi uji dan representativitas sampel.
+
+\subsection*{\raggedright LATIHAN 09 - MENYIMPAN DATA DAN HASIL ANALISIS}
+
+\subsubsection*{\raggedright 9.1  URAIAN MATERI (TEORI)}
+
+Data dan hasil analisis dapat disimpan dalam berkas teks, CSV, DAT, serta grafik PNG. Pemeriksaan pembacaan ulang penting untuk memastikan jumlah baris, kolom dan nilai tetap konsisten. Gunakan nama berkas khusus latihan agar berkas sumber tidak berubah.
+
+\subsubsection*{\raggedright 9.2  PENYELESAIAN MASALAH/\allowbreak{}SOAL MENGGUNAKAN EMT}
+
+\par\smallskip\noindent\textbf{9.2.a  Simpan nilai mentah dalam CSV, satu kolom dengan judul.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stX\textquotesingle{},\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Nilai\textquotedbl{}],\allowbreak{}file=\allowbreak{}\textquotedbl{}latihan\_nilai.csv\textquotedbl{},\allowbreak{}separator=\allowbreak{}\textquotedbl{},\allowbreak{}\textquotedbl{},\allowbreak{}dc=\allowbreak{}0,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{9.2.b  Simpan tabel distribusi frekuensi dalam DAT dengan ketelitian cukup.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stFHd=[\textquotedbl{}Nilai\textquotedbl{},\textquotedbl{}Frek\textquotedbl{},\textquotedbl{}Relatif\textquotedbl{},\textquotedbl{}Kumulatif\textquotedbl{},\textquotedbl{}RelKum\textquotedbl{}];}
+\emtline{\textgreater{}writetable(stTabelF,\allowbreak{}labc=\allowbreak{}stFHd,\allowbreak{}file=\allowbreak{}\textquotedbl{}latihan\_frekuensi.dat\textquotedbl{},\allowbreak{}wc=\allowbreak{}14,\allowbreak{}dc=\allowbreak{}6,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{9.2.c  Simpan ringkasan statistika deskriptif dalam TXT.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}stRingkas=\allowbreak{}[stN,\allowbreak{}stMean,\allowbreak{}stMed,\allowbreak{}stMode[1],\allowbreak{}stVar,\allowbreak{}stSD,\allowbreak{}stQ1,\allowbreak{}stQ2,\allowbreak{}stQ3,\allowbreak{}stRange,\allowbreak{}stIQR,\allowbreak{}stCV,\allowbreak{}cols(stOut)\allowbreak{}]\textquotesingle{};\allowbreak{}}
+\emtline{\textgreater{}stRingkasLab=\allowbreak{}[\textquotedbl{}N\textquotedbl{},\allowbreak{}\textquotedbl{}Mean\textquotedbl{},\allowbreak{}\textquotedbl{}Median\textquotedbl{},\allowbreak{}\textquotedbl{}Modus\textquotedbl{},\allowbreak{}\textquotedbl{}Varians\textquotedbl{},\allowbreak{}\textquotedbl{}Simpangan\_baku\textquotedbl{},\allowbreak{}\textquotedbl{}Q1\textquotedbl{},\allowbreak{}\textquotedbl{}Q2\textquotedbl{},\allowbreak{}\textquotedbl{}Q3\textquotedbl{},\allowbreak{}\textquotedbl{}Jangkauan\textquotedbl{},\allowbreak{}\textquotedbl{}IQR\textquotedbl{},\allowbreak{}\textquotedbl{}CV\_persen\textquotedbl{},\allowbreak{}\textquotedbl{}Pencilan\textquotedbl{}];\allowbreak{}}
+\emtline{\textgreater{}writetable(stRingkas,\allowbreak{}labr=\allowbreak{}stRingkasLab,\allowbreak{}labc=\allowbreak{}[\textquotedbl{}Hasil\textquotedbl{}],\allowbreak{}file=\allowbreak{}\textquotedbl{}latihan\_hasil.txt\textquotedbl{},\allowbreak{}wc=\allowbreak{}18,\allowbreak{}dc=\allowbreak{}6,\allowbreak{}\textgreater{}fixed)\allowbreak{}}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{9.2.d  Simpan histogram sebagai PNG.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}plot2d(stEdges,\allowbreak{}stHF,\allowbreak{}\textgreater{}bar,\allowbreak{}xl=\allowbreak{}\textquotedbl{}Nilai\textquotedbl{},\allowbreak{}yl=\allowbreak{}\textquotedbl{}Frekuensi\textquotedbl{},\allowbreak{}title=\allowbreak{}\textquotedbl{}Histogram\ \allowbreak{}nilai\ \allowbreak{}ujian\textquotedbl{})\allowbreak{}:}
+\end{emtblock}
+
+\emtplot{../images/EMT4Statistika_Indonesia_Latihan_Terstruktur-058.png}{92.75mm}
+
+\begin{emtblock}
+\emtline{\textgreater{}savepng(\textquotedbl{}latihan\_histogram.png\textquotedbl{});}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{9.2.e  Baca kembali CSV dan DAT.}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}\{stReadX,stReadXHd\}=readtable(\textquotedbl{}latihan\_nilai.csv\textquotedbl{},separator=\textquotedbl{},\textquotedbl{});}
+\emtline{\textgreater{}\{stReadF,stReadFHd\}=readtable(\textquotedbl{}latihan\_frekuensi.dat\textquotedbl{});}
+\emtline{\textgreater{}writetable(stReadX,labc=stReadXHd)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ Nilai}
+\emtline{\ \ \ \ \ \ \ \ 65}
+\emtline{\ \ \ \ \ \ \ \ 70}
+\emtline{\ \ \ \ \ \ \ \ 75}
+\emtline{\ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ 90}
+\emtline{\ \ \ \ \ \ \ \ 75}
+\emtline{\ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ 95}
+\emtline{\ \ \ \ \ \ \ \ 60}
+\emtline{\ \ \ \ \ \ \ \ 70}
+\emtline{\ \ \ \ \ \ \ \ 80}
+\emtline{\ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ 90}
+\emtline{\ \ \ \ \ \ \ \ 75}
+\emtline{\ \ \ \ \ \ \ \ 65}
+\emtline{\ \ \ \ \ \ \ \ 85}
+\emtline{\ \ \ \ \ \ \ \ 90}
+\emtline{\ \ \ \ \ \ \ 100}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}writetable(stReadF,labc=stReadFHd)}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\ \ \ \ \ Nilai\ \ \ \ \ \ Frek\ \ \ Relatif\ Kumulatif\ \ \ \ RelKum}
+\emtline{\ \ \ \ \ \ \ \ 60\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ 0.05\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ 0.05}
+\emtline{\ \ \ \ \ \ \ \ 65\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ 0.1\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 0.15}
+\emtline{\ \ \ \ \ \ \ \ 70\ \ \ \ \ \ \ \ \ 2\ \ \ \ \ \ \ 0.1\ \ \ \ \ \ \ \ \ 5\ \ \ \ \ \ 0.25}
+\emtline{\ \ \ \ \ \ \ \ 75\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 0.15\ \ \ \ \ \ \ \ \ 8\ \ \ \ \ \ \ 0.4}
+\emtline{\ \ \ \ \ \ \ \ 80\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 0.15\ \ \ \ \ \ \ \ 11\ \ \ \ \ \ 0.55}
+\emtline{\ \ \ \ \ \ \ \ 85\ \ \ \ \ \ \ \ \ 4\ \ \ \ \ \ \ 0.2\ \ \ \ \ \ \ \ 15\ \ \ \ \ \ 0.75}
+\emtline{\ \ \ \ \ \ \ \ 90\ \ \ \ \ \ \ \ \ 3\ \ \ \ \ \ 0.15\ \ \ \ \ \ \ \ 18\ \ \ \ \ \ \ 0.9}
+\emtline{\ \ \ \ \ \ \ \ 95\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ 0.05\ \ \ \ \ \ \ \ 19\ \ \ \ \ \ 0.95}
+\emtline{\ \ \ \ \ \ \ 100\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ 0.05\ \ \ \ \ \ \ \ 20\ \ \ \ \ \ \ \ \ 1}
+\end{emtblock}
+
+\par\smallskip\noindent\textbf{9.2.f  Verifikasi ukuran dan selisih nilai dengan toleransi pembulatan 10\textasciicircum{}(-6).}\par\nopagebreak[4]
+
+\begin{emtblock}
+\emtline{\textgreater{}size(stReadX),\ size(stReadF),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{[20,\ \ 1]}
+\emtline{[9,\ \ 5]}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}max(abs(flatten(stReadX{-}stX\textquotesingle{}))),\ max(abs(flatten(stReadF{-}stTabelF))),}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{0}
+\emtline{0}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{\textgreater{}max(abs(flatten(stReadX{-}\allowbreak{}stX\textquotesingle{})\allowbreak{})\allowbreak{})\allowbreak{}\textless{}1e{-}\allowbreak{}6,\allowbreak{}\ \allowbreak{}max(abs(flatten(stReadF{-}\allowbreak{}stTabelF)\allowbreak{})\allowbreak{})\allowbreak{}\textless{}1e{-}\allowbreak{}6,\allowbreak{}}
+\end{emtblock}
+
+\begin{emtblock}
+\emtline{1}
+\emtline{1}
+\end{emtblock}
+
+\subsubsection*{\raggedright 9.3  PENJELASAN HASIL PENYELESAIAN}
+
+Berkas CSV berisi 20 nilai, DAT berisi 9 baris frekuensi,\allowbreak{} TXT berisi ringkasan statistika,\allowbreak{} dan PNG berisi histogram. Hasil pembacaan ulang seharusnya berukuran 20 x 1 dan 9 x 5. Selisih maksimum harus lebih kecil dari 10\textasciicircum{}(-6). Nilai 1 pada pemeriksaan terakhir menunjukkan syarat terpenuhi. Empat berkas tersebut dihasilkan saat perintah dijalankan.
+
+\enlargethispage{2\baselineskip}
+\section{\raggedright Akhir latihan tambahan}
+
+{\small\raggedright Referensi teknis: Euler Math Toolbox, Statistics with Euler Math Toolbox; Elementary File Input and Output; Plot Functions. \url{https://eumat.sourceforge.net/reference/index.html}
+
+Data Iris: \url{https://github.com/mwaskom/seaborn-data/blob/master/iris.csv}
+
+Data cadangan: scikit-learn,\allowbreak{} load\_iris (dataset Iris klasik; nama kolom disesuaikan).
+
+Buku Statistika yang disediakan dosen belum dapat diakses, sehingga tidak diklaim sebagai sumber latihan atau uraian teori. Soal tambahan disusun sendiri berdasarkan topik tugas.\par}
+
+\end{document}
